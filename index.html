@@ -139,9 +139,9 @@ function section(id,action,render){
     catch(e){el.innerHTML='<p class="msg err"></p>';el.firstChild.textContent=e.message+' ';const b=document.createElement('button');b.className='btn';b.textContent='Retry';b.onclick=run;el.firstChild.append(b)}};
   run()}
 
-const COL=['#1e88e5,#42a5f5','#8e24aa,#ab47bc','#2e7d32,#66bb6a','#ef6c00,#ffa726','#d81b60,#f06292','#00838f,#26c6da'];
+const COL=['#0a8fd1,#48c8f5','#f15a24,#ff8a5c'];
 section('pk','packages',(d,el)=>{
-  el.innerHTML=d.map((p,i)=>`<article class="pk"><div class="pkh" style="background:linear-gradient(135deg,${COL[i%6]})"><h3>${esc(p.title)}</h3><div class="pr"><b>${inr(p.price)}/-</b>${p.mrp>p.price?`<s>MRP ${inr(p.mrp)}/-</s>`:''}</div></div><div class="lab">🔬 Lab Partner: <b>${esc(p.lab||'—')}</b></div><ul class="tests">${p.tests.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="btn" data-i="${i}">Book Now</button></article>`).join('');
+  el.innerHTML=d.map((p,i)=>`<article class="pk"><div class="pkh" style="background:linear-gradient(135deg,${COL[i%2]})"><h3>${esc(p.title)}</h3><div class="pr"><b>${inr(p.price)}/-</b>${p.mrp>p.price?`<s>MRP ${inr(p.mrp)}/-</s>`:''}</div></div><div class="lab">🔬 Lab Partner: <b>${esc(p.lab||'—')}</b></div><ul class="tests">${p.tests.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="btn" data-i="${i}">Book Now</button></article>`).join('');
   el.onclick=e=>{const b=e.target.closest('[data-i]');if(b)start('book',d[b.dataset.i])}});
 section('tms','testimonials',(d,el)=>{el.innerHTML=d.map(t=>`<figure class="tm"><div class="av">${t.photo?`<img src="${url(t.photo)}" alt="" loading="lazy">`:esc((t.name||'?')[0])}</div><div class="stars">★★★★★</div><blockquote>“${esc(t.review)}”</blockquote><figcaption><b>${esc(t.name)}</b></figcaption></figure>`).join('')});
 section('bro','brochures',(d,el)=>{el.innerHTML=d.map(b=>`<a class="bro" href="${url(b.link)}" target="_blank" rel="noopener">${b.image?`<img src="${url(b.image)}" alt="${esc(b.title)}" loading="lazy">`:''}<span>${esc(b.title)}</span><b>View / Open</b></a>`).join('')});
