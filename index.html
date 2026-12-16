@@ -188,16 +188,21 @@ async function slots(){
     el.onclick=e=>{const b=e.target.closest('.slot');if(!b)return;F.slot=b.dataset.s;el.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===b))}}
   catch(e){el.innerHTML='<p class="msg err"></p>';el.firstChild.textContent=e.message}}
 
+function locate(){const s=$('#locs');
+  if(!navigator.geolocation){s.textContent='Location is not supported on this device.';return}
+  s.textContent='Getting your location…';
+  navigator.geolocation.getCurrentPosition(p=>{F.loc={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6)};s.textContent='✓ Location saved (accuracy about '+Math.round(p.coords.accuracy)+' m)'},
+    e=>{s.textContent=e.code===1?'Location permission denied. You can still continue.':'Could not get your location. You can still continue.'},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
 function draw(){
   const {kind,step,p,v}=F,B=kind==='book',amt=B?p.price:+C.MembershipPrice||369,d=$('#dbody'),
     T=t=>X+'<h2>'+t+'</h2>',
     title=B?'Book: '+esc(p.title):'HS 369 Membership';
   if(step===1){
-    d.innerHTML=T(title)+`<form id="f1" novalidate>${FIELDS[kind].map(([n,l,t])=>`<label>${l}${t==='area'?`<textarea name="${n}" rows="2">${esc(v[n])}</textarea>`:`<input name="${n}" type="${t||'text'}" value="${esc(v[n])}"${t==='tel'?' inputmode="numeric" maxlength="10"':''}${n==='pincode'?' inputmode="numeric" maxlength="6"':''}>`}</label>`).join('')}${B?`<label>Collection Date<input type="date" name="date" min="${ist()}" max="${ist(+C.MaxAdvanceDays||15)}" value="${esc(v.date)}"></label><div id="slots" class="slots"></div>`:''}<p class="err" id="ferr"></p><button class="btn full">Continue</button></form>`;
+    d.innerHTML=T(title)+`<form id="f1" novalidate>${FIELDS[kind].map(([n,l,t])=>`<label>${l}${t==='area'?`<textarea name="${n}" rows="2">${esc(v[n])}</textarea>`:`<input name="${n}" type="${t||'text'}" value="${esc(v[n])}"${t==='tel'?' inputmode="numeric" maxlength="10"':''}${n==='pincode'?' inputmode="numeric" maxlength="6"':''}>`}</label>`).join('')}${B?`<button type="button" class="btn o2 full" id="loc">📍 Share my current location</button><p class="note" id="locs">${F.loc?'✓ Location saved':'Optional, but helps our phlebotomist find you exactly.'}</p><label>Collection Date<input type="date" name="date" min="${ist()}" max="${ist(+C.MaxAdvanceDays||15)}" value="${esc(v.date)}"></label><div id="slots" class="slots"></div>`:''}<p class="err" id="ferr"></p><button class="btn full">Continue</button></form>`;
     $('#f1').onsubmit=e=>{e.preventDefault();F.v=Object.fromEntries(new FormData(e.target));const m=check();m?err(m):(F.step=B?2:3,draw())};
-    if(B){$('#f1').date.onchange=()=>{F.slot=null;slots()};if(v.date)slots()}
+    if(B){$('#f1').date.onchange=()=>{F.slot=null;slots()};if(v.date)slots();$('#loc').onclick=locate}
   }else if(step===2){
-    d.innerHTML=T('Booking Summary')+`<dl class="sum"><dt>Package</dt><dd>${esc(p.title)}</dd><dt>Patient</dt><dd>${esc(v.name)} · ${esc(v.mobile)}</dd><dt>Address</dt><dd>${esc([v.address,v.landmark,v.pincode].filter(Boolean).join(', '))}</dd><dt>Date</dt><dd>${esc(v.date)}</dd><dt>Time</dt><dd>${esc(F.slot)}</dd><dt>Amount</dt><dd><b>${inr(amt)}</b></dd></dl><button class="btn full" id="go">Proceed to Payment</button><button class="btn full o2" id="bk">Edit details</button>`;
+    d.innerHTML=T('Booking Summary')+`<dl class="sum"><dt>Package</dt><dd>${esc(p.title)}</dd><dt>Patient</dt><dd>${esc(v.name)} · ${esc(v.mobile)}</dd><dt>Address</dt><dd>${esc([v.address,v.landmark,v.pincode].filter(Boolean).join(', '))}</dd><dt>Date</dt><dd>${esc(v.date)}</dd><dt>Time</dt><dd>${esc(F.slot)}</dd><dt>Location</dt><dd>${F.loc?'✓ Shared':'Not shared'}</dd><dt>Amount</dt><dd><b>${inr(amt)}</b></dd></dl><button class="btn full" id="go">Proceed to Payment</button><button class="btn full o2" id="bk">Edit details</button>`;
     $('#go').onclick=()=>{F.step=3;draw()};$('#bk').onclick=()=>{F.step=1;draw()};
   }else if(step===3){
     const link=`upi://pay?pa=${C.UpiId}&pn=${encodeURIComponent(C.UpiName)}&am=${amt}&cu=INR&tn=${encodeURIComponent(B?p.title:'HS 369 Membership')}`;
@@ -212,7 +217,7 @@ async function submit(){
   const u=$('#utr').value.replace(/\s/g,''),B=F.kind==='book';
   if(!/^\d{12}$/.test(u))return err('Enter the 12-digit UTR shown in your UPI app.');
   const b=$('#sub');b.disabled=true;b.textContent='Submitting…';err('');
-  try{F.r=await api(B?'book':'membership',{...F.v,...(B?{packageId:F.p.id,slot:F.slot}:{}),utr:u,requestId:F.rid},true);F.utr=u;F.step=4;draw()}
+  try{F.r=await api(B?'book':'membership',{...F.v,...(B?{packageId:F.p.id,slot:F.slot,...(F.loc||{})}:{}),utr:u,requestId:F.rid},true);F.utr=u;F.step=4;draw()}
   catch(e){
     if(e.code==='SLOT_FULL'){F.step=1;F.slot=null;draw();err(e.message);return}
     b.disabled=false;b.textContent='Submit '+(B?'Booking':'Membership');err(e.message+(e.code?'':' Tapping Submit again is safe.'))}}
