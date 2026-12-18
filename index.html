@@ -94,53 +94,86 @@ input,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line)
 .sp .btn{margin:auto 8px 8px;padding:6px 4px;font-size:.72rem;border-radius:8px}
 .spb{padding:10px;font-size:.9rem;margin-bottom:12px}.cats{gap:6px;margin-bottom:12px}.cats button{padding:5px 11px;font-size:.8rem}
 @media(min-width:700px){#sp{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.spi{height:130px}.spn{font-size:.88rem;margin:6px 12px 0}.sp .spd{display:block;margin:2px 12px 0;font-size:.76rem;height:2.5em}.spp{margin:6px 12px 8px}.spp b{font-size:1.1rem}.off{font-size:.68rem}.sp .btn{margin:auto 12px 12px;font-size:.85rem;padding:8px}}
+/* ---- banners, HS369 highlight, info windows, login ---- */
+.bnw{position:relative;background:#0b1d4d}
+.bn{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.bn::-webkit-scrollbar{display:none}
+.bs{flex:0 0 100%;scroll-snap-align:start;min-height:240px;padding:28px 20px 40px;color:#fff;position:relative;overflow:hidden;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px}
+.bs>*{position:relative;z-index:1;max-width:min(560px,78%)}
+.bs h2{font-size:clamp(1.45rem,5.6vw,2.4rem);line-height:1.15;margin:0}.bs p{margin:0;opacity:.96}
+.bs .ic{position:absolute;right:14px;bottom:26px;font-size:clamp(3.4rem,16vw,6.5rem);opacity:.92;max-width:none;z-index:0}
+.bs .btn{background:#fff;color:#2b3990;margin-top:6px;padding:10px 18px}
+.bs.g0{background-image:linear-gradient(120deg,#1a1033,#5b2a86 55%,#f15a24)}.bs.g1{background-image:linear-gradient(120deg,#0b4fa8,#0aa5d6)}.bs.g2{background-image:linear-gradient(120deg,#0a6e4a,#27b57a)}.bs.g3{background-image:linear-gradient(120deg,#2b3990,#0a8fd1)}
+.bt{display:inline-block;background:#ffd34d;color:#3a2a00;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.78rem}
+.bd{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:2}.bd i{width:8px;height:8px;border-radius:99px;background:#ffffff77;transition:.2s}.bd i.on{background:#fff;width:22px}
+.intro{background:#fff;text-align:center;padding:18px 0 6px}.intro h1{font-size:clamp(1.25rem,4.4vw,1.9rem);margin:0 0 4px;color:var(--navy)}.intro p{margin:0 0 10px;color:var(--mut);font-size:.92rem}
+.intro .btn{margin:3px;padding:10px 16px}.intro .b2{border:2px solid var(--blue);color:var(--blue)}.intro .b1{background:var(--blue);color:#fff}
+.memS{padding:30px 0;background:linear-gradient(180deg,#fff,#fff6ee)}
+.mem.hl{max-width:760px;background:linear-gradient(135deg,#1a1033,#5b2a86 60%,#c2410c);border:3px solid #ffd34d;box-shadow:0 10px 34px #5b2a8655;padding:26px 20px;position:relative}
+.mem.hl h3{font-size:1.7rem;margin:8px 0 2px}.mem.hl .big{font-size:2.8rem;font-weight:800;margin:6px 0}.mem.hl .big small{font-size:1rem;font-weight:600}
+.mem.hl ul{list-style:none;padding:0;margin:10px auto;max-width:420px;text-align:left}.mem.hl li{padding:5px 0;font-weight:600}.mem.hl li b{color:#ffd34d}
+.mem.hl .btn{background:#ffd34d;color:#3a2a00;font-size:1.05rem;padding:13px 26px;margin:4px}.mem.hl .b3{background:none;border:2px solid #fff;color:#fff}
+#memnote{margin:8px 0 0;font-size:.92rem;background:#ffffff22;border-radius:10px;padding:6px 10px}
+.card.sv{cursor:pointer;transition:.15s}.card.sv:hover{transform:translateY(-3px);border-color:var(--blue)}.card.sv u{display:block;margin-top:8px;color:var(--blue);font-weight:700;text-decoration:none;font-size:.88rem}
+#info{width:min(96vw,620px);padding:0}#ibody{padding:22px 18px 18px;position:relative}#info h2{font-size:1.35rem;margin:0 34px 6px 0}#info .lead{color:var(--mut);margin:0 0 12px}
+#info ul.bl{padding-left:20px;margin:8px 0}#info ul.bl li{margin:5px 0}
+.aw{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}.aw>div{flex:0 0 78%;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:14px;background:#f4f8fc}.aw b{display:block;color:var(--navy);margin-bottom:4px}.aw span{font-size:.88rem;color:var(--ink)}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0}.mini>div{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.mini b{display:block;color:var(--navy)}.mini s{color:var(--mut);font-size:.8rem}.mini em{font-style:normal;color:var(--org);font-weight:800}
+.dx{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.dx i{font-style:normal;font-size:1.6rem}.dx b{color:var(--navy)}.dx span{display:block;font-size:.88rem;color:var(--mut)}
+#info .btn{margin:6px 6px 0 0}#info .btn.o2{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.spx{display:flex;gap:14px;align-items:center}.spx img{width:110px;height:110px;object-fit:contain;background:#f4f8fc;border-radius:12px}.spx .pp b{font-size:1.4rem}.spx .pp s{color:var(--mut);margin-left:6px}
+.mp{background:#e6f6ec;color:#146c3a;border-radius:8px;padding:2px 8px;font-size:.72rem;font-weight:700;display:inline-block}
+.sp{cursor:pointer}.sp .mp{margin:0 8px 2px;font-size:.62rem;padding:1px 6px}
+#lg{border:0;cursor:pointer;font:inherit;font-weight:700}
+.tabs{display:flex;gap:6px;margin:6px 0 10px}.tabs button{flex:1;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-weight:700;cursor:pointer}.tabs button.on{border-color:var(--blue);color:var(--blue);background:#eef7fd}
+.hint{background:#fff6ee;border:1px solid #fbd9bd;border-radius:10px;padding:8px 10px;font-size:.88rem;margin:0 0 10px}.hint a{color:var(--org);font-weight:700}
+.acc dt{color:var(--mut);font-size:.82rem}.acc dd{margin:0 0 8px;font-weight:700}
 </style>
 </head>
 <body>
 <header><div class="w bar">
   <button class="burger" aria-label="Menu">☰</button>
   <a class="brand" href="#home"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABVCAMAAAC2ExxlAAAAkFBMVEUAAABJyPXyWyTy9vXFFwezFwrsimfxdkyZ2eym7PWv3ezmtafoo42K1/D6rKz6dnZ29vY9yfPb2dnxsG92uPv/BAQA//+5dHSKVlz/dBFqsdTqxrdttrZ1kqqwsP/mlXe4Kioyuv+qqqrvnYMAf/9/f38AAP9+0+2xYxWxsWMftLR/AAB9d42dm6H//wD//6GY4WH+AAAAMHRSTlMA/v4S/v7r/KEFZWie1gUCA/xKBAMBAQP+Av5XA/8DtAMDA9MCAgGrAwMDAv/+AQS6ULylAAAEhUlEQVR42q1a2ZaiQAwNRAuUVRR7bB177559/v/vpgBHWQrI0vXQD30O5JrcmxRJAEbPew4YekkSIuxAejDdppnw2ROsveas4Qll77ir/2aip1dX+54XAuSSdxwAi+hozaPOvkWAcOa/I4PIBH5gYoSUb3/ltU+C9l98+4FfH4OwZXIH0PP6CJhU3F7tWwRHKDnPvr1j4vVPATmy+IfG91sIDvSncQ+hNzxr+JFzfNiy7/tBTKcintBlvxYD9R3ZAV98v4uATMUVuO1vPHJOKkuI/f55Qcg09jliyCAOBgCIYugmgMFBSkpKWwLoICBQ8TQQ4ICKs3n5bsQ+hYqn6d9PomLaE0DnWCo+sxKQm4pTRMjKCfs1Ee5Gn7UFOPHmzyQCLDH2p44pRuU4mgA4YnALoIfALQb8ATT7FkEBqz+zFYDpg/1unoBtMbwjSwAdBJG9KnATQJ+Ka9g/z1aAUQTHYRRY9msq/h0QgWq/jkJPCzuufQcV8UC1X/ugw4PzfAJwImjXpj9biH3yMfgTlfb7l5SMRMBbTmzVRmICcorhmpeZ9v0gugYBdzYBbST2rRjwgiAFOgH+B6FsiLg/kxOQmwhnlgBu5+GihEqAGxWCE7yV/SsYJQjNBQWFBOzk5ZIjgJsLsEqIOykBO1SU2PeD474KQKEJwAUBTwAtKQKi0gEN+N8i+9XtZMVPwQ4A919kAIIjPMGH1v8WAyxlAOoYePrzVWrfN6DJQTf7CzmAT3DA/VLsgE8BcP9F7gA/0Gqgtq8CoKbAr+VCbt8CSPQEVDjAckBvfyGnoB5ARUCNA+yVQAfA2tcwwPcjUNpXArBXEq0AtBEAJQHVEQBVBl4slyoH2OuAPA9UAqgAaBwQ20tpqCPgQueAEsW1oLa/XCgd8Ci+j3xtBKB0QPV1iAoB6LKg/TasP4xCmQDqo3LAAzazJJQKoNLAQhUAbFqj/Fvx74aAqjpoFfC9aQ3s+Too4BIAuQNM+r85IPgysp6LAx0D2h2iFZcFBeAjRIEqC0ftHtmOJ4R1NTC4AwwUGqwzUGtExXFBiHVbyiKIxb//BR+x26IsGO2QV7z0JCGKjSIDdrv05Cb1bdyAP0HQFmrs/+23aYk02Hid3ujz1saB3ZhwtsotDQh9uqpBvesPZyLDrgCZeFQSDrrT9l2FYdpPx4Y1IVEAXd9lvDDEuMXRcVU4S8DcOSMDehgecHzihq/Tt6PEEsU9JPpGDoPBqYkfPk0iWI/Pqb4Rw2DmxtfjZWEzZb8OAwGBJeD3mZnruBjC6bE5HuaJYO3Pj67PTgSbcQK0BDmXFmPq+oArJRFm5pUagukKSNp+yPcOKpJm9lBOhcFewagbVUMxrIkrPDYMLyIBzlBxTV4hsrXBXaINb5Vp1UGQMFaY0J0WRyvABIIrFRPM3xgbUI8ONZAEOJBjeK0Ab6xH02FajIG/0YdWDB/NrgJ3E+65H4aYs0TVrk3VN4NkEw/L7hYXHmQrjavXeqIlebR9VzMI0pVKyHPhIuVNDYER7BJ+xsGqRBvzEOFMBfwHle5Q21DVB9QAAAAASUVORK5CYII=" width="51" height="34" alt="Health Space logo">Health<span style="font-weight:400">Space</span></a>
-  <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#supplements">Supplements</a><a href="#membership">Membership</a><a href="#reviews">Testimonials</a><a href="#brochures">Brochures</a><a href="#contact">Contact</a></nav>
-  <a class="callb" href="tel:9096522533">📞 Call</a>
+  <nav><a href="#home">Home</a><a href="#membership">HS 369</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#supplements">Supplements</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+  <a class="callb" href="tel:9096522533">📞 Call</a><button class="callb" id="lg" type="button">👤 Login</button>
 </div></header>
 
 <main>
-<section id="home" class="hero"><div class="w">
-  <span class="pill">Premium Lab Services</span>
-  <h1>Accurate Health Testing at Your Doorstep</h1>
-  <p>Home sample collection in Nashik · Expert analysis · Quick reports · Affordable pricing</p>
-  <button class="btn b1" id="hb" type="button">Book Home Collection</button><a class="btn b2" href="#packages">Explore Packages</a>
-</div></section>
+<section id="home" style="padding:0"><div class="bnw"><div class="bn" id="bn" aria-label="Offers"></div><div class="bd" id="bd"></div></div>
+<div class="intro"><div class="w"><h1>Accurate Health Testing at Your Doorstep</h1><p>Home sample collection in Nashik · Expert analysis · Quick reports · Affordable pricing</p>
+<button class="btn b1" id="hb" type="button">Book Home Collection</button><a class="btn b2" href="#packages">Explore Packages</a></div></div></section>
+
+<section id="membership" class="memS"><div class="w"><div class="mem hl">
+  <span class="bt">💎 MEMBERS SAVE MORE</span>
+  <h3>HS 369 Membership</h3><p>Your Gateway to Affordable Diagnostics</p>
+  <div class="big"><span id="mp">₹369</span>/- <small>for 1 year</small></div>
+  <ul><li><b>✔</b> 25% OFF on Individual Tests</li><li><b>✔</b> 10% OFF on Health Packages</li><li><b>✔</b> 25% OFF on Nutritional Supplements</li><li><b>✔</b> 10% OFF on Radiology</li></ul>
+  <p style="margin:4px 0">Login with your mobile number — discounts apply automatically on every booking for a full year.</p>
+  <button class="btn" id="buym">Buy Membership</button><button class="btn b3" id="mlogin" type="button">Login</button>
+  <p id="memnote"></p><p style="font-size:.8rem;margin:8px 0 0">*Terms and conditions apply</p>
+</div></div></section>
 
 <section id="services"><div class="w"><h2 class="t">Our Services</h2><p class="sub">Comprehensive healthcare solutions designed for your convenience</p>
 <div class="grid">
-  <div class="card"><i>🏠</i><h3>Home Sample Collection</h3><p>Professional sample collection at your doorstep by trained phlebotomists.</p></div>
-  <div class="card"><i>🩸</i><h3>Blood Tests</h3><p>Accurate tests processed by trusted lab partners.</p></div>
-  <div class="card"><i>📋</i><h3>Health Checkup Packages</h3><p>Value packages for diabetes, heart, bone and more.</p></div>
-  <div class="card"><i>🏢</i><h3>Corporate Health Camps</h3><p>On-site screening camps for your team.</p></div>
-  <div class="card"><i>🔬</i><h3>Diagnostic Services</h3><p>Complete diagnostics with quick, reliable reports.</p></div>
+  <div class="card sv" data-s="home"><i>🏠</i><h3>Home Sample Collection</h3><p>Professional sample collection at your doorstep by trained phlebotomists.</p><u>Know more ›</u></div>
+  <div class="card sv" data-s="blood"><i>🩸</i><h3>Blood Tests</h3><p>Accurate tests processed by trusted lab partners.</p><u>Know more ›</u></div>
+  <div class="card sv" data-s="check"><i>📋</i><h3>Health Checkup Packages</h3><p>Value packages for diabetes, heart, bone and more.</p><u>Know more ›</u></div>
+  <div class="card sv" data-s="corp"><i>🏢</i><h3>Corporate Health Camps</h3><p>On-site screening camps for your team.</p><u>Know more ›</u></div>
+  <div class="card sv" data-s="diag"><i>🔬</i><h3>Diagnostic Services</h3><p>Complete diagnostics with quick, reliable reports.</p><u>Know more ›</u></div>
 </div></div></section>
 
 <section id="packages" style="background:var(--bg)"><div class="w"><h2 class="t">Our Health Packages</h2><p class="sub">Comprehensive health checkup packages tailored to your needs</p>
 <div id="pk" class="grid"></div></div></section>
 
 <section id="supplements" style="background:var(--bg)"><div class="w"><h2 class="t">Nutritional Supplements</h2><p class="sub">Wellness products from Health Space</p>
-<div class="spb">Flat <span class="off">25% OFF</span> on all nutritional supplements</div>
+<div class="spb"><span class="off">25% OFF</span> for HS 369 members on all nutritional supplements · <a href="#membership" style="color:inherit;font-weight:700">Join / Login</a></div>
 <div id="spc" class="cats"></div><div id="sp" class="grid"></div>
-<p class="note c" style="margin-top:14px">Dietary supplements are not intended to diagnose, treat, cure or prevent any disease.</p></div></section>
+<p class="note c" style="margin-top:14px">Nutritional supplements are not intended to diagnose, treat, cure or prevent any disease. Product details are as provided by the manufacturer, Netsurf.</p></div></section>
 
-<section id="membership"><div class="w"><div class="mem">
-  <h3>HS 369 Membership</h3><p>Your Gateway to Affordable Diagnostics</p>
-  <div class="big"><span id="mp">₹369</span>/-</div>
-  <p>✔ 25% OFF on Individual Tests</p><p>✔ 10% OFF on Health Packages</p><p>✔ 10% OFF on Radiology</p><p><i>Valid for 1 Year</i></p>
-  <button class="btn b1 full" id="buym">Buy Membership</button><p style="font-size:.8rem">*Terms and conditions apply</p>
-</div></div></section>
-
-<section id="reviews" style="background:var(--bg)"><div class="w"><h2 class="t">What Our Customers Say</h2><p class="sub"></p>
+<section id="reviews" style="background:var(--bg)"><div class="w"><h2 class="t">What Our Customers Say</h2><p class="sub">Real feedback from our patients</p>
 <div id="tms" class="slider"></div>
 <div class="arrows"><button aria-label="Previous" onclick="slide(-1)">‹</button><button aria-label="Next" onclick="slide(1)">›</button></div></div></section>
 
-<section id="brochures"><div class="w"><h2 class="t">Brochures</h2><p class="sub"></p><div id="bro" class="grid"></div></div></section>
+
 </main>
 
 <footer id="contact"><div class="w grid">
@@ -150,6 +183,7 @@ input,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line)
 </div><div class="w copy">© 2026 Health Space Healthcare Services, Nashik. All rights reserved.</div></footer>
 
 <dialog id="dlg"><div id="dbody"></div></dialog>
+<dialog id="info"><div id="ibody"></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -161,16 +195,17 @@ const $=s=>document.querySelector(s),
   esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
   url=u=>/^https?:\/\//.test(u)?esc(u):'#', inr=n=>'₹'+Number(n).toLocaleString('en-IN'),
   ist=(add=0)=>new Date(Date.now()+add*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
-let C=null,F={};
+let C=null,F={},AU=null,PKG=[];
 
 async function api(action,data={},post=false){
+  if(AU&&['quote','book','bookCustom','pMe'].includes(action))data={...data,ptoken:AU.token};
   if(CFG.API.includes('PASTE'))throw new Error('App not configured: set CFG.API to your Apps Script /exec URL.');
   let r,j;
   try{r=post?await fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,data})})
             :await fetch(CFG.API+'?'+new URLSearchParams({action,...data}))}
   catch(e){throw new Error('Network problem. Please check your internet and try again.')}
   try{j=await r.json()}catch(e){throw new Error('Server sent an invalid response. Check the Apps Script deployment URL and that access is set to "Anyone". Test link: '+CFG.API+'?action=ping')}
-  if(!j.ok)throw Object.assign(new Error(j.error||'Request failed'),{code:j.code});
+  if(!j.ok){if(AU&&(j.code==='AUTH'||j.code==='SESSION_EXPIRED')){AU=null;saveAU();paintAU();j.error='Your login expired. Please login again.'}throw Object.assign(new Error(j.error||'Request failed'),{code:j.code})}
   return j.data}
 async function cfg(){if(!C){C=await api('config');$('#mp').textContent=inr(C.MembershipPrice||369)}return C}
 
@@ -182,15 +217,14 @@ function section(id,action,render){
 
 const COL=['#1e88e5,#42a5f5','#8e24aa,#ab47bc','#2e7d32,#66bb6a','#ef6c00,#ffa726','#d81b60,#f06292','#00838f,#26c6da'];
 section('pk','packages',(d,el)=>{
-  el.innerHTML=d.map((p,i)=>`<article class="pk c${i%2}"><div class="pkh"><h3 title="${esc(p.title)}">${esc(p.title)}</h3><div class="pr"><b>${inr(p.price)}/-</b>${p.mrp>p.price?`<s>MRP ${inr(p.mrp)}/-</s>`:''}</div></div><div class="lab">🔬 Lab Partner: <b>${esc(p.lab||'—')}</b></div><ul class="tests">${p.tests.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="btn" data-i="${i}">Book Now</button></article>`).join('');
+  PKG=d;el.innerHTML=d.map((p,i)=>`<article class="pk c${i%2}"><div class="pkh"><h3 title="${esc(p.title)}">${esc(p.title)}</h3><div class="pr"><b>${inr(p.price)}/-</b>${p.mrp>p.price?`<s>MRP ${inr(p.mrp)}/-</s>`:''}</div></div><div class="lab">🔬 Lab Partner: <b>${esc(p.lab||'—')}</b></div><ul class="tests">${p.tests.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="btn" data-i="${i}">Book Now</button></article>`).join('');
   el.onclick=e=>{const b=e.target.closest('[data-i]');if(b)start('book',d[b.dataset.i])}});
 section('tms','testimonials',(d,el)=>{el.innerHTML=d.map(t=>`<figure class="tm"><div class="av">${t.photo?`<img src="${url(t.photo)}" alt="" loading="lazy">`:esc((t.name||'?')[0])}</div><div class="stars">★★★★★</div><blockquote>“${esc(t.review)}”</blockquote><figcaption><b>${esc(t.name)}</b></figcaption></figure>`).join('')});
-section('bro','brochures',(d,el)=>{el.innerHTML=d.map(b=>`<a class="bro" href="${url(b.link)}" target="_blank" rel="noopener">${b.image?`<img src="${url(b.image)}" alt="${esc(b.title)}" loading="lazy">`:''}<span>${esc(b.title)}</span><b>View / Open</b></a>`).join('')});
 const slide=n=>{const e=$('#tms');e.scrollBy({left:n*e.clientWidth*.9,behavior:'smooth'})};
 $('#soc').innerHTML=Object.entries(CFG.social).filter(([,u])=>u).map(([k,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
 $('.burger').onclick=()=>$('nav').classList.toggle('open');
 document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
-$('#buym').onclick=()=>start('mem');$('#hb').onclick=()=>start('custom');
+$('#buym').onclick=()=>start('mem');$('#mlogin').onclick=()=>openAuth();$('#hb').onclick=()=>start('custom');
 cfg().catch(()=>{});
 
 /* ===== Booking + membership flow ===== */
@@ -201,7 +235,7 @@ const X='<button class="x" onclick="closeDlg()" aria-label="Close">×</button>';
 const closeDlg=()=>{const d=$('#dlg');d.close?d.close():d.removeAttribute('open')};
 const openDlg=()=>{const d=$('#dlg');if(d.open)return;d.showModal?d.showModal():d.setAttribute('open','')};
 function start(kind,p){
-  F={kind,p,step:1,v:{},sel:[],q:null,slot:null,rid:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))};
+  F={kind,p,step:1,v:AU?{name:AU.name||'',email:AU.email||'',mobile:AU.mobile||''}:{},sel:[],q:null,slot:null,rid:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))};
   openDlg();
   if(C){draw();return}
   $('#dbody').innerHTML=X+'<h2>Please wait…</h2><p class="msg">Loading booking details…</p>';
@@ -241,13 +275,14 @@ function draw(){
     T=t=>X+'<h2>'+t+'</h2>',
     title=B?'Book: '+esc(p.title):K?'Book Home Collection':'HS 369 Membership';
   if(step===1){
-    d.innerHTML=T(title)+`<form id="f1" novalidate>${FIELDS[kind].map(([n,l,t])=>`<label>${l}${t==='area'?`<textarea name="${n}" rows="2">${esc(v[n])}</textarea>`:`<input name="${n}" type="${t||'text'}" value="${esc(v[n])}"${t==='tel'?' inputmode="numeric" maxlength="10"':''}${n==='pincode'?' inputmode="numeric" maxlength="6"':''}>`}</label>`).join('')}${K?testsBlock():''}${B?personsBlock():''}${B||K?`<button type="button" class="btn o2 full" id="loc">📍 Share my current location</button><p class="note" id="locs">${F.loc?'✓ Location saved':'Optional, but helps our phlebotomist find you exactly.'}</p><label>Collection Date<input type="date" name="date" min="${ist()}" max="${ist(+C.MaxAdvanceDays||15)}" value="${esc(v.date)}"></label><div id="slots" class="slots"></div>`:''}<p class="err" id="ferr"></p><button class="btn full">Continue</button></form>`;
+    d.innerHTML=T(title)+`${AU||kind==='mem'?'':'<p class="hint">🔐 <a href="#" id="lgh">Login / Register</a> to get your HS 369 member discounts automatically.</p>'}<form id="f1" novalidate>${FIELDS[kind].map(([n,l,t])=>`<label>${l}${t==='area'?`<textarea name="${n}" rows="2">${esc(v[n])}</textarea>`:`<input name="${n}" type="${t||'text'}" value="${esc(v[n])}"${t==='tel'?' inputmode="numeric" maxlength="10"'+(AU?' readonly':''):''}${n==='pincode'?' inputmode="numeric" maxlength="6"':''}>`}</label>`).join('')}${K?testsBlock():''}${B?personsBlock():''}${B||K?`<button type="button" class="btn o2 full" id="loc">📍 Share my current location</button><p class="note" id="locs">${F.loc?'✓ Location saved':'Optional, but helps our phlebotomist find you exactly.'}</p><label>Collection Date<input type="date" name="date" min="${ist()}" max="${ist(+C.MaxAdvanceDays||15)}" value="${esc(v.date)}"></label><div id="slots" class="slots"></div>`:''}<p class="err" id="ferr"></p><button class="btn full">Continue</button></form>`;
     $('#f1').onsubmit=async e=>{e.preventDefault();F.v=Object.fromEntries(new FormData(e.target));const m=check();if(m)return err(m);
       if(kind==='mem'){F.step=3;draw();return}
       const b=$('#f1').querySelector('button:not([type=button])');b.disabled=true;b.textContent='Checking price…';err('');
       try{F.q=await api('quote',{kind,mobile:F.v.mobile,packageId:B?p.id:'',persons:F.v.persons||1,testIds:F.sel||[]},true);F.step=2;draw()}
       catch(x){b.disabled=false;b.textContent='Continue';err(x.message)}};
     if(B)$('#np').onchange=e=>{$('#opl').style.display=+e.target.value>1?'block':'none'};
+    const lh=$('#lgh');if(lh)lh.onclick=e=>{e.preventDefault();openAuth('in',()=>start(kind,p))};
     if(K)wireTests();if(B||K){$('#f1').elements.date.onchange=()=>{F.slot=null;slots()};if(v.date)slots();$('#loc').onclick=locate}
   }else if(step===2){
     d.innerHTML=T('Booking Summary')+`<dl class="sum">${K?`<dt>Tests</dt><dd>${esc(testsLabel())}${F.rx?' · 📄 prescription attached':''}</dd>`:`<dt>Package</dt><dd>${esc(p.title)}${+v.persons>1?' × '+esc(v.persons)+' persons':''}${v.others?'<br><small>Others: '+esc(v.others)+'</small>':''}</dd>`}<dt>Patient</dt><dd>${esc(v.name)} · ${esc(v.mobile)}</dd><dt>Address</dt><dd>${esc([v.address,v.landmark,v.pincode].filter(Boolean).join(', '))}</dd><dt>Date</dt><dd>${esc(v.date)}</dd><dt>Time</dt><dd>${esc(F.slot)}</dd><dt>Location</dt><dd>${F.loc?'✓ Shared':'Not shared'}</dd><dt>Amount</dt><dd>${priceHtml()}</dd></dl>${K?'<p class="note">Our team will call you to confirm the tests and price. You can pay by cash or UPI at the time of collection.</p>':''}<p class="err" id="ferr"></p><button class="btn full" id="go">${K?'Confirm booking':'Proceed to Payment'}</button><button class="btn full o2" id="bk">Edit details</button>`;
@@ -266,7 +301,7 @@ const personsBlock=()=>{const n=+(F.v.persons||1);return `<label>Number of perso
 const priceHtml=()=>{const q=F.q,B=F.kind==='book';if(!q)return'';
   if(!B&&!(q.total>0))return'<b>To be confirmed by our team</b>';
   let h='';if(B&&q.persons>1)h+=`${inr(q.unit)} × ${q.persons} persons = ${inr(q.subtotal)}<br>`;
-  if(q.discount>0)h+=`${B&&q.persons>1?'':'Subtotal '+inr(q.subtotal)+'<br>'}HS 369 member discount (${q.discountPct}%): <b>− ${inr(q.discount)}</b><br>`;
+  if(q.discount>0)h+=`${B&&q.persons>1?'':'Subtotal '+inr(q.subtotal)+'<br>'}HS 369 member discount${q.discountPct?' ('+q.discountPct+'%)':''}: <b>− ${inr(q.discount)}</b><br>`;
   h+=`<b>${inr(q.total)}</b>`;
   if(!B&&(((F.v.tests||'').trim())||F.rx))h+='<br><small>+ other tests / prescription (price to be confirmed)</small>';
   return h};
@@ -316,25 +351,283 @@ async function submit(){
 /* ===== Nutritional Supplements: 25% off, order via WhatsApp ===== */
 const SUPP_DISCOUNT=25, SUPP_BASE='https://hs0369.github.io/Health-Space/', SUPP_WA='919096522533';
 const SUPP=[
- {n:'Protein Powder for Women',c:'Protein',d:'Supports energy and immunity',mrp:1575,img:'Naturamore WOMAN Protein Powder .png'},
- {n:'Active Protein',c:'Protein',d:'Daily strength and vitality',mrp:1450,img:'Naturamore Active Protein Powder .png'},
- {n:'Protein Powder for Kids',c:'Protein',d:'Healthy growth and development',mrp:1450,img:'Naturamore KIDS Protein Powder .png'},
- {n:'Nutritional Supplement Original',c:'Wellness',d:'Comprehensive nutritional boost',mrp:1450,img:'Naturamore GENERAL Protein Powder .png'},
- {n:'Easy Detox',c:'Detox',d:'Cleanses and supports digestion',mrp:450,img:'Easy Detox.png'},
- {n:'Joint Care',c:'Joint Care',d:'Promotes joint flexibility',mrp:445,img:'Joint Care.png'},
- {n:'Multivitamin for Men',c:'Multivitamins',d:"Men's vital nutrient balance",mrp:375,img:'Multivitamin For MEN.png'},
- {n:'Multivitamin for Women',c:'Multivitamins',d:"Women's hormonal support",mrp:375,img:'Multivitamin For WOMEN.png'},
- {n:'Blood Detox',c:'Detox',d:'Purifies blood and detoxifies',mrp:400,img:'Blood Detox.png'}
+{
+"n": "Pre-Meal Nutrition",
+"c": "Protein",
+"d": "Better digestion & absorption",
+"s": "200 g",
+"mrp": 335,
+"img": "supp/pre-meal-nutrition.webp",
+"u": "A nutraceutical designed to improve how your body digests and absorbs nutrition. It brings together 23 vital nutrients, minerals, quality protein and fibre so the body gets complete nourishment from food. Traditional Ayurvedic herbs and spices support digestion, absorption, assimilation and metabolism.",
+"k": "Dry mango (amchur), cumin, dry ginger, mint leaves, chilli, pepper, black salt, hing (asafoetida) and salt."
+},
+{
+"n": "Protein Powder for Women",
+"c": "Protein",
+"d": "French Vanilla & Masala Milk",
+"s": "400 g",
+"mrp": 1425,
+"img": "supp/for-women.webp",
+"u": "Naturamore For Women (40% protein) is a special blend of 5 food-grade proteins, prebiotics and probiotics, essential nutrients, minerals, omega-3 DHA and plant sources. It helps support a woman's hormonal system through the changes of life.",
+"k": "40% protein · 5 food-grade proteins · prebiotics & probiotics · omega-3 DHA."
+},
+{
+"n": "Protein Powder for Kids",
+"c": "Protein",
+"d": "Chocolate Cookie flavour",
+"s": "400 g",
+"mrp": 1225,
+"img": "supp/for-kids.webp",
+"u": "A nutraceutical made especially for the all-round development of children's health (30% protein). Made from 5 food-grade proteins together with Brahmi and Ashwagandha.",
+"k": "30% protein · 5 food-grade proteins · Brahmi · Ashwagandha."
+},
+{
+"n": "Nutritional Supplement Original",
+"c": "Protein",
+"d": "50% protein · Vanilla",
+"s": "400 g",
+"mrp": 1450,
+"img": "supp/original.webp",
+"u": "A premium nutraceutical for overall health and wellness. Especially useful for people whose diet lacks protein or whose lifestyle is sedentary. Natural extracts help improve metabolism, and 50% high-quality protein supports muscle health along with essential micronutrients.",
+"k": "50% protein · 24 vital nutrients · 200X Aloe Vera extract."
+},
+{
+"n": "Active Protein",
+"c": "Protein",
+"d": "72% plant protein · Chocolate",
+"s": "400 g",
+"mrp": 1450,
+"img": "supp/active.webp",
+"u": "An excellent plant-based nutraceutical for people who expect more from their body, whether you are an athlete, a fitness enthusiast or recovering from an illness. Made to power your journey of recovery and performance.",
+"k": "72% plant-based protein with BCAA · digestive enzyme · Gokshura & Ashwagandha."
+},
+{
+"n": "Multivitamin for Men",
+"c": "Multivitamins",
+"d": "Lifestyle & balanced nutrition",
+"s": "30 tablets",
+"mrp": 375,
+"img": "supp/multivitamin-men.webp",
+"u": "An all-inclusive formula for men's overall nutritional health and hormonal balance. Rich in effective Ayurvedic herbs, along with essential micronutrients such as vitamins and minerals.",
+"k": "Enriched with Ashwagandha and Haridra (turmeric)."
+},
+{
+"n": "Multivitamin for Women",
+"c": "Multivitamins",
+"d": "Lifestyle & balanced nutrition",
+"s": "30 tablets",
+"mrp": 375,
+"img": "supp/multivitamin-women.webp",
+"u": "An all-inclusive formula for women's overall nutritional health and hormonal balance. Rich in effective Ayurvedic herbs, along with essential micronutrients such as vitamins and minerals.",
+"k": "Enriched with Shatavari, Aloe Vera and Black Cohosh."
+},
+{
+"n": "Blood Detox",
+"c": "Detox",
+"d": "Beauty Plus capsules",
+"s": "30 capsules",
+"mrp": 400,
+"img": "supp/blood-detox.webp",
+"u": "As described by the manufacturer: supports digestion of Pitta and Kapha impurities, improves skin colour and health, and helps reduce acne, dark spots, melasma, pigmentation and other skin concerns.",
+"k": "Enriched with Manjistha and Aloe Vera. For age 18 and above."
+},
+{
+"n": "Easy Detox",
+"c": "Detox",
+"d": "Healthy metabolism & detox",
+"s": "30 capsules",
+"mrp": 450,
+"img": "supp/easy-detox.webp",
+"u": "An all-inclusive nutraceutical formula that helps maintain a healthy metabolism and removes toxins from the body.",
+"k": "Enriched with Amla and Senna."
+},
+{
+"n": "Omega 3-6-9 Triple Strength",
+"c": "Wellness",
+"d": "Flaxseed oil soft gel",
+"s": "30 soft gel capsules",
+"mrp": 600,
+"img": "supp/omega-369.webp",
+"u": "A blend of the essential fatty acids Omega-3, 6 and 9 from flaxseed oil. Contains no fish oil and no gelatin shell, so it is a 100% vegetarian capsule.",
+"k": "Per capsule: Omega-3 250 mg, Omega-6 55 mg, Omega-9 55 mg."
+},
+{
+"n": "Men's Wellness",
+"c": "Wellness",
+"d": "Nutritional support for men",
+"s": "30 capsules",
+"mrp": 620,
+"img": "supp/mens-wellness.webp",
+"u": "An improved nutraceutical made to keep men's health nutritionally on track.",
+"k": "Enriched with Ginseng and L-Citrulline."
+},
+{
+"n": "Women's Wellness",
+"c": "Wellness",
+"d": "Support for women's health",
+"s": "30 tablets",
+"mrp": 540,
+"img": "supp/womens-wellness.webp",
+"u": "Supports the complex and important functions of a woman's overall health.",
+"k": "Enriched with Chaste Tree."
+},
+{
+"n": "Nutri Liver",
+"c": "Wellness",
+"d": "Liver & metabolism support",
+"s": "30 capsules",
+"mrp": 450,
+"img": "supp/nutri-liver.webp",
+"u": "An improved nutraceutical that supports the hepatobiliary (liver and bile) system and metabolism.",
+"k": "Enriched with Milk Thistle and Kutki."
+},
+{
+"n": "Nutri Heart",
+"c": "Wellness",
+"d": "Heart health support",
+"s": "30 capsules",
+"mrp": 450,
+"img": "supp/nutri-heart.webp",
+"u": "Nutrients that support healthy heart function, help keep blood cholesterol levels in balance and maintain the health of blood vessels.",
+"k": "Enriched with Flax Seed and CoQ10."
+},
+{
+"n": "Lifestyle Plus",
+"c": "Wellness",
+"d": "For sedentary lifestyles",
+"s": "30 capsules",
+"mrp": 410,
+"img": "supp/lifestyle-plus.webp",
+"u": "A nutraceutical useful for a sedentary lifestyle and improper metabolism, helping to manage the resulting weight gain and rising blood sugar levels. Not a substitute for medicines; people with diabetes should consult their doctor.",
+"k": "Enriched with Neem and Mamejao."
+},
+{
+"n": "Joint Care",
+"c": "Joint Care",
+"d": "Joint comfort & flexibility",
+"s": "30 capsules",
+"mrp": 445,
+"img": "supp/joint-care.webp",
+"u": "Suitable for people with joint pain, burning sensation in the joints, stiffness and swelling of the knees.",
+"k": "Enriched with Salai and Guggal."
+},
+{
+"n": "Klear-CDT Acidity Remedy",
+"c": "Ayurved",
+"d": "Ayurvedic acidity relief",
+"s": "100 ml",
+"mrp": 210,
+"img": "supp/klear-cdt.webp",
+"u": "An Ayurvedic proprietary medicine effective for relief from acute acidity. A rich blend of 7 Ayurvedic herbs. Does not cause constipation, has no chalky taste and is not high in sodium. Sugar-free, low-calorie formula, suitable for people with diabetes and those watching calories.",
+"k": "Pittapapda, Yashtimadhu, Patolpatra, Shunthi, Shatavari and more."
+},
+{
+"n": "Klearkof Cough Remedy",
+"c": "Ayurved",
+"d": "Ayurvedic cough relief",
+"s": "100 ml",
+"mrp": 210,
+"img": "supp/klearkof.webp",
+"u": "An Ayurvedic proprietary medicine that can help with seasonal cough, cold and flu, throat infection and breathing difficulty, without causing drowsiness or dizziness. Pleasant honey-ginger flavour. Sugar-free, low-calorie formula, suitable for people with diabetes and those watching calories.",
+"k": "10 traditional Ayurvedic herbs incl. Shunthi, Pippali, Vasa, Kantakari and Yashtimadhu."
+}
 ];
 let spCat='All';
 function spDraw(){
+  const M=isMem();
   $('#spc').innerHTML=['All',...new Set(SUPP.map(p=>p.c))].map(c=>`<button class="${c===spCat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-  $('#sp').innerHTML=SUPP.filter(p=>spCat==='All'||p.c===spCat).map((p,i)=>{
+  $('#sp').innerHTML=SUPP.map((p,i)=>({p,i})).filter(x=>spCat==='All'||x.p.c===spCat).map(({p,i},k)=>{
     const sell=p.mrp?Math.round(p.mrp*(100-SUPP_DISCOUNT)/100):0,
-      msg=encodeURIComponent(`Hello Health Space, I want to order ${p.n}${sell?' (₹'+sell+', '+SUPP_DISCOUNT+'% off)':''}.`);
-    return `<article class="sp c${i%2}"><div class="spi">${p.img?`<img src="${esc(encodeURI(SUPP_BASE+p.img))}" alt="${esc(p.n)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('💊'))">`:'💊'}</div><span class="chip">${esc(p.c)}</span><div class="spn">${esc(p.n)}</div><div class="spd">${esc(p.d||'')}</div><div class="spp">${p.mrp?`<b>${inr(sell)}</b><s>MRP ${inr(p.mrp)}</s><span class="off">${SUPP_DISCOUNT}% OFF</span>`:`<span class="off">${SUPP_DISCOUNT}% OFF</span><small>Price coming soon</small>`}</div><a class="btn" target="_blank" rel="noopener" aria-label="Order ${esc(p.n)} on WhatsApp" href="https://wa.me/${SUPP_WA}?text=${msg}">${p.mrp?'Order':'Enquire'}</a></article>`}).join('')}
+      msg=encodeURIComponent('Hello Health Space, I want to order '+p.n+(p.mrp?(M?' at member price ₹'+sell+' (HS 369 '+(AU.member.id||'')+')':' (MRP ₹'+p.mrp+')'):'')+'.');
+    return `<article class="sp c${k%2}" data-i="${i}"><div class="spi">${p.img?`<img src="${esc(encodeURI(SUPP_BASE+p.img))}" alt="${esc(p.n)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('💊'))">`:'💊'}</div><span class="chip">${esc(p.c)}</span><div class="spn">${esc(p.n)}</div><div class="spd">${esc(p.d||'')}</div>${M&&p.mrp?'<span class="mp">Member price</span>':''}<div class="spp">${p.mrp?(M?`<b>${inr(sell)}</b><s>MRP ${inr(p.mrp)}</s><span class="off">${SUPP_DISCOUNT}% OFF</span>`:`<b>${inr(p.mrp)}</b><small class="mp">Members ${inr(sell)}</small>`):'<small>Price coming soon</small>'}</div><a class="btn" target="_blank" rel="noopener" aria-label="Order ${esc(p.n)} on WhatsApp" href="https://wa.me/${SUPP_WA}?text=${msg}">${p.mrp?'Order':'Enquire'}</a></article>`}).join('')}
 $('#spc').onclick=e=>{const b=e.target.closest('[data-c]');if(b){spCat=b.dataset.c;spDraw()}};
-spDraw();
+/* ===== Patient login (mobile number + password) ===== */
+const AK='hs_patient';
+try{AU=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){AU=null}
+const saveAU=()=>{try{AU?localStorage.setItem(AK,JSON.stringify(AU)):localStorage.removeItem(AK)}catch(e){}};
+const isMem=()=>!!(AU&&AU.member&&AU.member.active);
+const WAN='919096522533',wa=t=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(t);
+function paintAU(){
+  $('#lg').textContent=AU?'👤 '+String(AU.name||'Account').split(' ')[0]:'👤 Login';
+  const n=$('#memnote');
+  n.innerHTML=!AU?'🔐 <a href="#" id="mlg" style="color:#ffd34d">Login</a> to get your member prices automatically':isMem()?'✅ You are an active member'+(AU.member.validTill?' · valid till '+esc(AU.member.validTill):''):'Hi '+esc(AU.name)+' · you are not a member yet';
+  const l=$('#mlg');if(l)l.onclick=e=>{e.preventDefault();openAuth()};
+  spDraw()}
+let AF={};
+function openAuth(tab,after){AF={tab:tab||'in',after};openDlg();drawAuth()}
+function drawAuth(){
+  const d=$('#dbody');
+  if(AU){
+    d.innerHTML=X+'<h2>My Account</h2><dl class="sum acc"><dt>Name</dt><dd>'+esc(AU.name)+'</dd><dt>Mobile</dt><dd>'+esc(AU.mobile)+'</dd><dt>HS 369 Membership</dt><dd>'+(isMem()?'✅ Active'+(AU.member.validTill?' · valid till '+esc(AU.member.validTill):'')+'<br><small>Member discounts apply automatically.</small>':'Not a member')+'</dd></dl>'+(isMem()?'':'<button class="btn full" id="am">Join HS 369 – ₹'+esc((C&&C.MembershipPrice)||369)+'</button>')+'<button class="btn full o2" id="lo">Logout</button>';
+    if($('#am'))$('#am').onclick=()=>{closeDlg();start('mem')};
+    $('#lo').onclick=()=>{AU=null;saveAU();closeDlg();paintAU()};return}
+  const reg=AF.tab==='up';
+  d.innerHTML=X+'<h2>'+(reg?'Create your account':'Login')+'</h2><div class="tabs"><button type="button" data-t="in" class="'+(reg?'':'on')+'">Login</button><button type="button" data-t="up" class="'+(reg?'on':'')+'">Register</button></div><form id="af" novalidate>'
+   +(reg?'<label>Full Name<input name="name" autocomplete="name"></label><label>Email (optional)<input name="email" type="email" autocomplete="email"></label>':'')
+   +'<label>Mobile Number<input name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel"></label><label>Password'+(reg?' (set any password, minimum 6 characters)':'')+'<input name="password" type="password" autocomplete="'+(reg?'new-password':'current-password')+'"></label><p class="err" id="ferr"></p><button class="btn full">'+(reg?'Create account':'Login')+'</button></form><p class="note">Bought HS 369 already? Register with the same mobile number and your member discounts show up automatically.</p>'+(reg?'':'<p class="note">Forgot password? <a target="_blank" rel="noopener" href="'+wa('Hello Health Space, I forgot my password. Mobile: ')+'">Message us on WhatsApp</a>.</p>');
+  d.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){AF.tab=b.dataset.t;drawAuth()}};
+  $('#af').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),b=$('#af .btn');
+    if(!/^[6-9]\d{9}$/.test(v.mobile||''))return err('Please enter a valid 10-digit mobile number.');
+    if(reg&&(v.name||'').trim().length<2)return err('Please enter your name.');
+    if((v.password||'').length<(reg?6:1))return err(reg?'Password must be at least 6 characters.':'Please enter your password.');
+    b.disabled=true;b.textContent='Please wait…';err('');
+    try{AU=await api(reg?'pRegister':'pLogin',v,true);saveAU();closeDlg();paintAU();if(AF.after)AF.after()}
+    catch(x){b.disabled=false;b.textContent=reg?'Create account':'Login';err(x.message)}}}
+$('#lg').onclick=()=>openAuth();
+if(AU)api('pMe',{},true).then(m=>{AU=Object.assign(AU,m);saveAU();paintAU()}).catch(()=>{});
+
+/* ===== Home banners (swipe) — put your own image in a slide with img:'banner1.jpg' ===== */
+const BANNERS=[
+ {g:0,h:'HS 369 Membership — only ₹369 / year',p:'25% OFF individual tests · 10% OFF health packages · 25% OFF supplements · 10% OFF radiology',b:'Join HS 369 now',a:'mem',ic:'💎'},
+ {g:1,h:'Home Sample Collection',p:'Safe, hygienic sample collection at your doorstep in Nashik.',b:'Book Home Collection',a:'custom',ic:'🏠'},
+ {g:2,h:'Reports in 6 hours*',p:'Fast, accurate reports from trusted lab partners. *Reporting time varies by test.',b:'See Health Packages',a:'#packages',ic:'⚡'},
+ {g:3,h:'Sample Collection by Expert, Trained Technicians',p:'Experienced phlebotomists who make it quick and comfortable.',b:'Know more',a:'svc:home',ic:'🧑‍⚕️'}];
+function bnGo(a){if(a==='mem')start('mem');else if(a==='custom')start('custom');else if(a[0]==='#')location.hash=a;else if(a.startsWith('svc:'))svcOpen(a.slice(4))}
+(function(){const el=$('#bn'),dots=$('#bd');
+  el.innerHTML=BANNERS.map((s,i)=>`<div class="bs g${s.g}"${s.img?` style="background-image:linear-gradient(90deg,#000a,#0003),url('${esc(encodeURI(SUPP_BASE+s.img))}')"`:''}>${s.tag?`<span class="bt">${esc(s.tag)}</span>`:''}<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p><button class="btn" data-a="${esc(s.a)}">${esc(s.b)} ›</button><div class="ic" aria-hidden="true">${s.ic}</div></div>`).join('');
+  dots.innerHTML=BANNERS.map(()=>'<i></i>').join('');
+  let cur=0,t;const mark=()=>{cur=Math.round(el.scrollLeft/el.clientWidth);dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===cur))};
+  el.onscroll=mark;mark();
+  el.onclick=e=>{const b=e.target.closest('[data-a]');if(b)bnGo(b.dataset.a)};
+  const auto=()=>{clearInterval(t);t=setInterval(()=>{el.scrollTo({left:((cur+1)%BANNERS.length)*el.clientWidth,behavior:'smooth'})},5000)};
+  ['touchstart','pointerdown','wheel'].forEach(ev=>el.addEventListener(ev,()=>clearInterval(t),{passive:true}));auto()})();
+
+/* ===== Service information windows (with Close) ===== */
+const closeInfo=()=>{const d=$('#info');d.close?d.close():d.removeAttribute('open')};
+function openInfo(html){$('#ibody').innerHTML='<button class="x" onclick="closeInfo()" aria-label="Close">×</button>'+html+'<button class="btn o2" data-go="close">Close</button>';
+  const d=$('#info');if(!d.open)d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0}
+$('#info').addEventListener('click',e=>{if(e.target===e.currentTarget)return closeInfo();
+  const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();const k=g.dataset.go;closeInfo();
+  if(k==='custom')start('custom');else if(k==='mem')start('mem');else if(k==='pk')location.hash='#packages';
+  else if(k==='login')openAuth();else if(g.dataset.bk!==undefined)start('book',PKG[+g.dataset.bk])});
+const AW=[['Fasting before blood tests','Tests like fasting sugar and lipid profile usually need 8–12 hours of fasting (plain water is fine). Tell us when booking and we will guide you.'],
+ ['HbA1c: your 3-month sugar average','HbA1c reflects your average blood sugar over roughly the last 3 months, which helps in tracking diabetes control.'],
+ ['CBC: a simple first check','A Complete Blood Count looks at red cells, white cells and platelets. It helps screen for anaemia, infections and more.'],
+ ['Thyroid: tired for no reason?','A TSH test checks how your thyroid is working. Thyroid imbalance can cause tiredness, weight change and mood changes.'],
+ ['Vitamin D & B12 are common gaps','Low Vitamin D and B12 are common and can cause weakness and body pain. A simple blood test tells your levels.'],
+ ['Make it a yearly habit','A yearly health checkup helps catch silent problems like sugar, cholesterol and anaemia early.']];
+const SVC={
+ home:()=>'<h2>🏠 Home Sample Collection</h2><p class="lead">Lab-quality testing without leaving your home.</p><ul class="bl"><li><b>Expert, trained technicians</b> — careful, hygienic and comfortable sample collection.</li><li><b>Reports in 6 hours*</b> for most routine tests (*reporting time varies by test).</li><li>Sterile single-use kits and safe transport to our lab partners.</li><li>Pick your own date and time slot. Serving Nashik city.</li><li>Pay by UPI or cash. Reports shared digitally.</li></ul><button class="btn" data-go="custom">Book Home Collection</button><button class="btn o2" data-go="mem">Get HS 369 member prices</button>',
+ blood:()=>'<h2>🩸 Blood Tests</h2><p class="lead">Accurate tests processed by trusted lab partners. Swipe for blood awareness tips ›</p><div class="aw">'+AW.map(a=>`<div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div>`).join('')+'</div><p class="note">Awareness information only, not medical advice. Please consult your doctor for diagnosis.</p><p>HS 369 members save <b>25%</b> on individual tests.</p><button class="btn" data-go="custom">Search &amp; Book Tests</button>',
+ check:()=>'<h2>📋 Health Checkup Packages</h2><p class="lead">Our hero checkups — value-priced and complete.</p><div class="mini">'+(PKG.length?PKG.slice(0,4).map((p,i)=>`<div><b>${esc(p.title)}</b><em>${inr(p.price)}/-</em>${p.mrp>p.price?` <s>MRP ${inr(p.mrp)}</s>`:''}<br><button class="btn" data-bk="${i}" data-go="bk" style="padding:6px 12px;margin-top:6px">Book</button></div>`).join(''):'<p class="msg">Packages are loading…</p>')+'</div><p>HS 369 members get <b>10% OFF</b> on health packages.</p><button class="btn o2" data-go="pk">View all packages</button>',
+ corp:()=>'<h2>🏢 Corporate Health Camps</h2><p class="lead">On-site screening camps and yearly health programmes for your team.</p><ul class="bl"><li>Annual employee health checkups</li><li>Pre-employment and occupational health screening</li><li>On-site sample collection at your office or factory</li><li>Customised test panels for your yearly lab requirements</li><li>Digital reports with a summary for HR</li></ul><p>Send us your yearly requirement list on WhatsApp and we will prepare a quote.</p><a class="btn" target="_blank" rel="noopener" href="'+esc(wa('Hello Health Space, I need a corporate health camp quote. Company name: ; Number of employees: ; Tests required: '))+'">Request a camp quote</a>',
+ diag:()=>'<h2>🔬 Diagnostic Services</h2><p class="lead">Imaging and cardiac diagnostics with quick, reliable reports.</p><div class="dx"><i>🦴</i><div><b>X-Ray</b><span>Quick imaging of bones, joints and chest.</span></div></div><div class="dx"><i>❤️</i><div><b>ECG</b><span>Records the electrical activity of your heart.</span></div></div><div class="dx"><i>🔊</i><div><b>Sonography (USG)</b><span>Sound-wave imaging of abdomen, pelvis and more.</span></div></div><div class="dx"><i>🧲</i><div><b>CT Scan</b><span>Detailed cross-section images of the body.</span></div></div><div class="dx"><i>🧠</i><div><b>MRI</b><span>Detailed soft-tissue imaging of brain, spine and joints.</span></div></div><p>HS 369 members get <b>10% OFF</b> on radiology.</p><a class="btn" target="_blank" rel="noopener" href="'+esc(wa('Hello Health Space, I want to book a diagnostic scan. Test: ; Preferred date: '))+'">Enquire / Book on WhatsApp</a>'};
+function svcOpen(k){openInfo(SVC[k]())}
+document.querySelectorAll('.sv').forEach(c=>{c.tabIndex=0;c.onclick=()=>svcOpen(c.dataset.s);c.onkeydown=e=>{if(e.key==='Enter')svcOpen(c.dataset.s)}});
+
+/* ===== Supplement details (product information) ===== */
+function suppOpen(i){
+  const p=SUPP[i],M=isMem(),sell=p.mrp?Math.round(p.mrp*(100-SUPP_DISCOUNT)/100):0,
+    msg=wa('Hello Health Space, I want to order '+p.n+(p.mrp?(M?' at member price ₹'+sell+' (HS 369 '+(AU.member.id||'')+')':' (MRP ₹'+p.mrp+')'):'')+'.');
+  openInfo(`<div class="spx"><img src="${esc(encodeURI(SUPP_BASE+p.img))}" alt="${esc(p.n)}" onerror="this.style.display='none'"><div><span class="chip">${esc(p.c)}</span><h2 style="margin:4px 0">${esc(p.n)}</h2><div class="pp">${p.mrp?(M?`<b>${inr(sell)}</b><s>MRP ${inr(p.mrp)}</s> <span class="off">${SUPP_DISCOUNT}% OFF</span>`:`<b>${inr(p.mrp)}</b> <span class="mp">Members pay ${inr(sell)}</span>`):'<small>Price coming soon</small>'}</div></div></div>
+  <h3 style="margin:14px 0 4px">What it is &amp; what it is used for</h3><p style="margin:0">${esc(p.u)}</p>
+  <h3 style="margin:14px 0 4px">Key ingredients</h3><p style="margin:0">${esc(p.k)}</p>
+  <h3 style="margin:14px 0 4px">Pack &amp; how to use</h3><p style="margin:0">${esc(p.s)} pack. Use as directed on the pack label, or as advised by your doctor.</p>
+  ${!M&&p.mrp?`<p class="hint" style="margin-top:12px">HS 369 members save ${SUPP_DISCOUNT}% on all supplements. <a href="#" data-go="${AU?'mem':'login'}">${AU?'Join HS 369':'Login / Join'}</a></p>`:''}
+  <p class="note">Brand: Naturamore by Netsurf. Product information is as provided by the manufacturer; MRP is inclusive of all taxes. Always follow the pack label. Nutritional supplements do not diagnose, treat, cure or prevent any disease. Consult your doctor if you are pregnant, on medication or have a medical condition.</p>
+  <a class="btn" target="_blank" rel="noopener" href="${esc(msg)}">Order on WhatsApp</a>`)}
+$('#sp').onclick=e=>{if(e.target.closest('a.btn'))return;const a=e.target.closest('[data-i]');if(a)suppOpen(+a.dataset.i)};
+spDraw();paintAU();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
