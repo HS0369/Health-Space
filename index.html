@@ -127,6 +127,26 @@ input,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line)
 .tabs{display:flex;gap:6px;margin:6px 0 10px}.tabs button{flex:1;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-weight:700;cursor:pointer}.tabs button.on{border-color:var(--blue);color:var(--blue);background:#eef7fd}
 .hint{background:#fff6ee;border:1px solid #fbd9bd;border-radius:10px;padding:8px 10px;font-size:.88rem;margin:0 0 10px}.hint a{color:var(--org);font-weight:700}
 .acc dt{color:var(--mut);font-size:.82rem}.acc dd{margin:0 0 8px;font-weight:700}
+
+/* ===== premium polish + standard header buttons ===== */
+header{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line),0 6px 24px #2b399012}
+.bar{gap:8px}.brand{font-size:1.15rem;letter-spacing:-.01em;min-width:0}.brand img{height:34px;width:auto;flex:none}
+.hb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 14px;border-radius:99px;font:inherit;font-weight:700;font-size:.9rem;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;flex:none;-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s}
+.hb svg{flex:none;display:block}.hb i{display:inline-flex;font-style:normal}
+.hb.call{background:linear-gradient(135deg,#ff7a45,#f15a24);color:#fff;border:0;box-shadow:0 4px 12px #f15a2444}
+.hb.login{background:#fff;color:var(--navy);border:1.5px solid #cfd8f0}
+.hb:active{transform:scale(.96)}
+.hb.login #lgt{max-width:84px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.bar{height:56px;gap:6px}nav{top:56px}.hb{height:38px;min-width:38px;padding:0}.hb.call span{display:none}.hb.login{padding:0 11px}.hb.login #lgt{max-width:56px;font-size:.82rem}.brand span{font-size:1rem}}
+@media(max-width:380px){.hb.login #lgt{display:none}.hb.login{padding:0}}
+h2.t{font-size:1.85rem;letter-spacing:-.02em;color:var(--navy)}
+h2.t:after{content:"";display:block;width:46px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--org));margin:10px auto 0}
+.hero{background:radial-gradient(1200px 400px at 80% -10%,#3ec5ee55,transparent),linear-gradient(160deg,#0aa5d6,#1b3f9f 70%,#2b3990)}
+.card{border-radius:18px;box-shadow:0 8px 26px #1c234012;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #1c234022}
+.pk,.sp{border-radius:18px!important;box-shadow:0 8px 26px #1c234014!important;border-color:#e6ecf6!important}
+.btn{border-radius:12px;box-shadow:0 4px 14px #0a8fd133;transition:transform .15s,box-shadow .15s}.btn:active{transform:scale(.97)}
+.hero .btn,.b1,.b2{box-shadow:none}
 </style>
 </head>
 <body>
@@ -134,7 +154,7 @@ input,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line)
   <button class="burger" aria-label="Menu">☰</button>
   <a class="brand" href="#home"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABVCAMAAAC2ExxlAAAAkFBMVEUAAABJyPXyWyTy9vXFFwezFwrsimfxdkyZ2eym7PWv3ezmtafoo42K1/D6rKz6dnZ29vY9yfPb2dnxsG92uPv/BAQA//+5dHSKVlz/dBFqsdTqxrdttrZ1kqqwsP/mlXe4Kioyuv+qqqrvnYMAf/9/f38AAP9+0+2xYxWxsWMftLR/AAB9d42dm6H//wD//6GY4WH+AAAAMHRSTlMA/v4S/v7r/KEFZWie1gUCA/xKBAMBAQP+Av5XA/8DtAMDA9MCAgGrAwMDAv/+AQS6ULylAAAEhUlEQVR42q1a2ZaiQAwNRAuUVRR7bB177559/v/vpgBHWQrI0vXQD30O5JrcmxRJAEbPew4YekkSIuxAejDdppnw2ROsveas4Qll77ir/2aip1dX+54XAuSSdxwAi+hozaPOvkWAcOa/I4PIBH5gYoSUb3/ltU+C9l98+4FfH4OwZXIH0PP6CJhU3F7tWwRHKDnPvr1j4vVPATmy+IfG91sIDvSncQ+hNzxr+JFzfNiy7/tBTKcintBlvxYD9R3ZAV98v4uATMUVuO1vPHJOKkuI/f55Qcg09jliyCAOBgCIYugmgMFBSkpKWwLoICBQ8TQQ4ICKs3n5bsQ+hYqn6d9PomLaE0DnWCo+sxKQm4pTRMjKCfs1Ee5Gn7UFOPHmzyQCLDH2p44pRuU4mgA4YnALoIfALQb8ATT7FkEBqz+zFYDpg/1unoBtMbwjSwAdBJG9KnATQJ+Ka9g/z1aAUQTHYRRY9msq/h0QgWq/jkJPCzuufQcV8UC1X/ugw4PzfAJwImjXpj9biH3yMfgTlfb7l5SMRMBbTmzVRmICcorhmpeZ9v0gugYBdzYBbST2rRjwgiAFOgH+B6FsiLg/kxOQmwhnlgBu5+GihEqAGxWCE7yV/SsYJQjNBQWFBOzk5ZIjgJsLsEqIOykBO1SU2PeD474KQKEJwAUBTwAtKQKi0gEN+N8i+9XtZMVPwQ4A919kAIIjPMGH1v8WAyxlAOoYePrzVWrfN6DJQTf7CzmAT3DA/VLsgE8BcP9F7gA/0Gqgtq8CoKbAr+VCbt8CSPQEVDjAckBvfyGnoB5ARUCNA+yVQAfA2tcwwPcjUNpXArBXEq0AtBEAJQHVEQBVBl4slyoH2OuAPA9UAqgAaBwQ20tpqCPgQueAEsW1oLa/XCgd8Ci+j3xtBKB0QPV1iAoB6LKg/TasP4xCmQDqo3LAAzazJJQKoNLAQhUAbFqj/Fvx74aAqjpoFfC9aQ3s+Too4BIAuQNM+r85IPgysp6LAx0D2h2iFZcFBeAjRIEqC0ftHtmOJ4R1NTC4AwwUGqwzUGtExXFBiHVbyiKIxb//BR+x26IsGO2QV7z0JCGKjSIDdrv05Cb1bdyAP0HQFmrs/+23aYk02Hid3ujz1saB3ZhwtsotDQh9uqpBvesPZyLDrgCZeFQSDrrT9l2FYdpPx4Y1IVEAXd9lvDDEuMXRcVU4S8DcOSMDehgecHzihq/Tt6PEEsU9JPpGDoPBqYkfPk0iWI/Pqb4Rw2DmxtfjZWEzZb8OAwGBJeD3mZnruBjC6bE5HuaJYO3Pj67PTgSbcQK0BDmXFmPq+oArJRFm5pUagukKSNp+yPcOKpJm9lBOhcFewagbVUMxrIkrPDYMLyIBzlBxTV4hsrXBXaINb5Vp1UGQMFaY0J0WRyvABIIrFRPM3xgbUI8ONZAEOJBjeK0Ab6xH02FajIG/0YdWDB/NrgJ3E+65H4aYs0TVrk3VN4NkEw/L7hYXHmQrjavXeqIlebR9VzMI0pVKyHPhIuVNDYER7BJ+xsGqRBvzEOFMBfwHle5Q21DVB9QAAAAASUVORK5CYII=" width="51" height="34" alt="Health Space logo">Health<span style="font-weight:400">Space</span></a>
   <nav><a href="#home">Home</a><a href="#membership">HS 369</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#supplements">Supplements</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
-  <a class="callb" href="tel:9096522533">📞 Call</a><button class="callb" id="lg" type="button">👤 Login</button>
+  <a class="hb call" href="tel:9096522533" aria-label="Call us"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a><button class="hb login" id="lg" type="button" aria-label="Login"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span id="lgt">Login</span></button>
 </div></header>
 
 <main>
@@ -551,9 +571,9 @@ const saveAU=()=>{try{AU?localStorage.setItem(AK,JSON.stringify(AU)):localStorag
 const isMem=()=>!!(AU&&AU.member&&AU.member.active);
 const WAN='919096522533',wa=t=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(t);
 function paintAU(){
-  $('#lg').textContent=AU?'👤 '+String(AU.name||'Account').split(' ')[0]:'👤 Login';
+  $('#lgt').textContent=AU?String(AU.name||'Account').split(' ')[0]:'Login';
   const n=$('#memnote');
-  n.innerHTML=!AU?'🔐 <a href="#" id="mlg" style="color:#ffd34d">Login</a> to get your member prices automatically':isMem()?'✅ You are an active member'+(AU.member.validTill?' · valid till '+esc(AU.member.validTill):''):'Hi '+esc(AU.name)+' · you are not a member yet';
+  n.innerHTML=!AU?'🔐 <a href="#" id="mlg" style="color:#ffd34d">Login</a> to get your member prices automatically':isMem()?'✅ You are an active member'+(AU.member.validTill?' · valid till '+esc(AU.member.validTill):''):(AU.member&&AU.member.reason?'⚠️ '+esc(AU.member.reason)+' Member prices start once HS 369 is verified.':'Hi '+esc(AU.name)+' · you are not a member yet');
   const l=$('#mlg');if(l)l.onclick=e=>{e.preventDefault();openAuth()};
   spDraw()}
 let AF={};
@@ -561,7 +581,7 @@ function openAuth(tab,after){AF={tab:tab||'in',after};openDlg();drawAuth()}
 function drawAuth(){
   const d=$('#dbody');
   if(AU){
-    d.innerHTML=X+'<h2>My Account</h2><dl class="sum acc"><dt>Name</dt><dd>'+esc(AU.name)+'</dd><dt>Mobile</dt><dd>'+esc(AU.mobile)+'</dd><dt>HS 369 Membership</dt><dd>'+(isMem()?'✅ Active'+(AU.member.validTill?' · valid till '+esc(AU.member.validTill):'')+'<br><small>Member discounts apply automatically.</small>':'Not a member')+'</dd></dl>'+(isMem()?'':'<button class="btn full" id="am">Join HS 369 – ₹'+esc((C&&C.MembershipPrice)||369)+'</button>')+'<button class="btn full o2" id="lo">Logout</button>';
+    d.innerHTML=X+'<h2>My Account</h2><dl class="sum acc"><dt>Name</dt><dd>'+esc(AU.name)+'</dd><dt>Mobile</dt><dd>'+esc(AU.mobile)+'</dd><dt>HS 369 Membership</dt><dd>'+(isMem()?'✅ Active'+(AU.member.validTill?' · valid till '+esc(AU.member.validTill):'')+'<br><small>Member discounts apply automatically.</small>':(AU.member&&AU.member.reason?'<span style="color:#b43c0c">'+esc(AU.member.reason)+'</span><br><small>Discount starts as soon as our team verifies your payment. For help call 9096522533.</small>':'Not a member'))+'</dd></dl>'+(isMem()||(AU.member&&AU.member.state==='Pending')?'':'<button class="btn full" id="am">Join HS 369 – ₹'+esc((C&&C.MembershipPrice)||369)+'</button>')+'<button class="btn full o2" id="lo">Logout</button>';
     if($('#am'))$('#am').onclick=()=>{closeDlg();start('mem')};
     $('#lo').onclick=()=>{AU=null;saveAU();closeDlg();paintAU()};return}
   const reg=AF.tab==='up';
