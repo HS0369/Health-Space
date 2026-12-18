@@ -271,7 +271,7 @@ function locate(){const s=$('#locs');
   navigator.geolocation.getCurrentPosition(p=>{F.loc={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6)};s.textContent='✓ Location saved (accuracy about '+Math.round(p.coords.accuracy)+' m)'},
     e=>{s.textContent=e.code===1?'Location permission denied. You can still continue.':'Could not get your location. You can still continue.'},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
 function draw(){
-  const {kind,step,p,v}=F,B=kind==='book',K=kind==='custom',amt=B?(F.r?F.r.amount:(F.q?F.q.total:p.price)):K?0:+C.MembershipPrice||369,d=$('#dbody'),
+  const {kind,step,p,v}=F,B=kind==='book',K=kind==='custom',amt=B?(F.r?F.r.amount:(F.q?F.q.total:p.price)):K?(F.r?F.r.amount:(F.q?F.q.total:0)):+C.MembershipPrice||369,FIX=K&&F.q&&F.q.total>0&&!(F.v.tests||'').trim()&&!F.rx,d=$('#dbody'),
     T=t=>X+'<h2>'+t+'</h2>',
     title=B?'Book: '+esc(p.title):K?'Book Home Collection':'HS 369 Membership';
   if(step===1){
@@ -285,16 +285,16 @@ function draw(){
     const lh=$('#lgh');if(lh)lh.onclick=e=>{e.preventDefault();openAuth('in',()=>start(kind,p))};
     if(K)wireTests();if(B||K){$('#f1').elements.date.onchange=()=>{F.slot=null;slots()};if(v.date)slots();$('#loc').onclick=locate}
   }else if(step===2){
-    d.innerHTML=T('Booking Summary')+`<dl class="sum">${K?`<dt>Tests</dt><dd>${esc(testsLabel())}${F.rx?' · 📄 prescription attached':''}</dd>`:`<dt>Package</dt><dd>${esc(p.title)}${+v.persons>1?' × '+esc(v.persons)+' persons':''}${v.others?'<br><small>Others: '+esc(v.others)+'</small>':''}</dd>`}<dt>Patient</dt><dd>${esc(v.name)} · ${esc(v.mobile)}</dd><dt>Address</dt><dd>${esc([v.address,v.landmark,v.pincode].filter(Boolean).join(', '))}</dd><dt>Date</dt><dd>${esc(v.date)}</dd><dt>Time</dt><dd>${esc(F.slot)}</dd><dt>Location</dt><dd>${F.loc?'✓ Shared':'Not shared'}</dd><dt>Amount</dt><dd>${priceHtml()}</dd></dl>${K?'<p class="note">Our team will call you to confirm the tests and price. You can pay by cash or UPI at the time of collection.</p>':''}<p class="err" id="ferr"></p><button class="btn full" id="go">${K?'Confirm booking':'Proceed to Payment'}</button><button class="btn full o2" id="bk">Edit details</button>`;
-    $('#go').onclick=K?submitCustom:()=>{F.step=3;draw()};$('#bk').onclick=()=>{F.step=1;draw()};
+    d.innerHTML=T('Booking Summary')+`<dl class="sum">${K?`<dt>Tests</dt><dd>${esc(testsLabel())}${F.rx?' · 📄 prescription attached':''}</dd>`:`<dt>Package</dt><dd>${esc(p.title)}${+v.persons>1?' × '+esc(v.persons)+' persons':''}${v.others?'<br><small>Others: '+esc(v.others)+'</small>':''}</dd>`}<dt>Patient</dt><dd>${esc(v.name)} · ${esc(v.mobile)}</dd><dt>Address</dt><dd>${esc([v.address,v.landmark,v.pincode].filter(Boolean).join(', '))}</dd><dt>Date</dt><dd>${esc(v.date)}</dd><dt>Time</dt><dd>${esc(F.slot)}</dd><dt>Location</dt><dd>${F.loc?'✓ Shared':'Not shared'}</dd><dt>Amount</dt><dd>${priceHtml()}</dd></dl>${K?(FIX?'<p class="note">The amount is fixed. Pay by UPI (QR) on the next step to confirm your booking.</p>':'<p class="note">Our team will call you to confirm the tests and price. You can pay by cash or UPI at the time of collection.</p>'):''}<p class="err" id="ferr"></p><button class="btn full" id="go">${K&&!FIX?'Confirm booking':'Proceed to Payment'}</button><button class="btn full o2" id="bk">Edit details</button>`;
+    $('#go').onclick=K&&!FIX?submitCustom:()=>{F.step=3;draw()};$('#bk').onclick=()=>{F.step=1;draw()};
   }else if(step===3){
-    const link=`upi://pay?pa=${C.UpiId}&pn=${encodeURIComponent(C.UpiName)}&am=${amt}&cu=INR&tn=${encodeURIComponent(B?p.title:'HS 369 Membership')}`;
-    d.innerHTML=T('Pay '+inr(amt))+`<div class="qr"><div id="qr"></div></div><p class="c">UPI ID: <b>${esc(C.UpiId)}</b></p><a class="btn full" href="${esc(link)}">Pay with UPI app</a><label>Enter UTR / Reference No. (12 digits)<input id="utr" inputmode="numeric" maxlength="12" autocomplete="off"></label><p class="note">Payment is marked Paid only after our team verifies your UTR.</p><p class="err" id="ferr"></p><button class="btn full" id="sub">Submit ${B?'Booking':'Membership'}</button><button class="btn full o2" id="bk">Back</button>`;
+    const link=`upi://pay?pa=${C.UpiId}&pn=${encodeURIComponent(C.UpiName)}&am=${amt}&cu=INR&tn=${encodeURIComponent(B?p.title:K?'Selected Tests':'HS 369 Membership')}`;
+    d.innerHTML=T('Pay '+inr(amt))+`<div class="qr"><div id="qr"></div></div><p class="c">UPI ID: <b>${esc(C.UpiId)}</b></p><a class="btn full" href="${esc(link)}">Pay with UPI app</a><label>Enter UTR / Reference No. (12 digits)<input id="utr" inputmode="numeric" maxlength="12" autocomplete="off"></label><p class="note">Payment is marked Paid only after our team verifies your UTR.</p><p class="err" id="ferr"></p><button class="btn full" id="sub">Submit ${B||K?'Booking':'Membership'}</button><button class="btn full o2" id="bk">Back</button>`;
     if(window.QRCode)new QRCode($('#qr'),{text:link,width:190,height:190});
-    $('#sub').onclick=submit;$('#bk').onclick=()=>{F.step=B?2:1;draw()};
+    $('#sub').onclick=submit;$('#bk').onclick=()=>{F.step=B||K?2:1;draw()};
   }else{
-    const r=F.r,msg=B?`Hello Health Space, I have booked ${p.title} on ${v.date} (${F.slot}). Order ID: ${r.orderId}. Amount ${inr(amt)}, UTR ${F.utr}.`:K?`Hello Health Space, I have booked a home collection (Order ID: ${r.orderId}) for ${v.date} (${F.slot}). Tests: ${testsLabel()}.${F.rx?' I have uploaded my prescription.':''}`:`Hello Health Space, I have purchased HS 369 Membership. ID: ${r.memberId}, UTR ${F.utr}. Name: ${v.name}, Mobile: ${v.mobile}.`;
-    d.innerHTML=X+`<div class="okc">✔</div><h2 class="c">${B?'Booking Confirmed':K?'Booking Received':'Membership Request Received'}</h2><p class="c">${B||K?'Order ID':'Membership ID'}: <b>${esc(B||K?r.orderId:r.memberId)}</b></p><p class="c">${B?'Our team will assign a phlebotomist and confirm your visit on '+esc(v.date)+', '+esc(F.slot)+'.':K?'Our team will call you to confirm the tests and price, then visit on '+esc(v.date)+', '+esc(F.slot)+'.':'Your membership will be activated once we verify your payment.'}${K?'':'<br>Payment status: <b>'+esc(r.paymentStatus)+'</b>'}</p><a class="btn full wa" target="_blank" rel="noopener" href="https://wa.me/${esc(C.WhatsApp)}?text=${encodeURIComponent(msg)}">Send on WhatsApp</a><button class="btn full o2" onclick="closeDlg()">Done</button>`}}
+    const r=F.r,msg=B?`Hello Health Space, I have booked ${p.title} on ${v.date} (${F.slot}). Order ID: ${r.orderId}. Amount ${inr(amt)}, UTR ${F.utr}.`:K?`Hello Health Space, I have booked a home collection (Order ID: ${r.orderId}) for ${v.date} (${F.slot}). Tests: ${testsLabel()}.${F.rx?' I have uploaded my prescription.':''}${F.utr?' Amount '+inr(amt)+', UTR '+F.utr+'.':''}`:`Hello Health Space, I have purchased HS 369 Membership. ID: ${r.memberId}, UTR ${F.utr}. Name: ${v.name}, Mobile: ${v.mobile}.`;
+    d.innerHTML=X+`<div class="okc">✔</div><h2 class="c">${B?'Booking Confirmed':K?'Booking Received':'Membership Request Received'}</h2><p class="c">${B||K?'Order ID':'Membership ID'}: <b>${esc(B||K?r.orderId:r.memberId)}</b></p><p class="c">${B?'Our team will assign a phlebotomist and confirm your visit on '+esc(v.date)+', '+esc(F.slot)+'.':K?'Our team will call you to confirm the tests and price, then visit on '+esc(v.date)+', '+esc(F.slot)+'.':'Your membership will be activated once we verify your payment.'}${K&&r.paymentStatus==='Unpaid'?'':'<br>Payment status: <b>'+esc(r.paymentStatus)+'</b>'}</p><a class="btn full wa" target="_blank" rel="noopener" href="https://wa.me/${esc(C.WhatsApp)}?text=${encodeURIComponent(msg)}">Send on WhatsApp</a><button class="btn full o2" onclick="closeDlg()">Done</button>`}}
 
 /* ===== single-test price list: search, select, running total ===== */
 const personsBlock=()=>{const n=+(F.v.persons||1);return `<label>Number of persons<select name="persons" id="np">${[1,2,3,4,5,6].map(i=>`<option value="${i}"${i===n?' selected':''}>${i===1?'1 person':i+' persons (1+'+(i-1)+')'}</option>`).join('')}</select></label><label id="opl" style="${n>1?'':'display:none'}">Names of the other person(s)<textarea name="others" rows="2" placeholder="Name 1, Name 2">${esc(F.v.others)}</textarea></label><p class="note">2 or more persons (1+1): <b>10% OFF</b>. HS 369 members get an <b>extra 10% OFF</b>. Calculated automatically.</p>`};
@@ -344,13 +344,13 @@ async function submitCustom(){
     if(e.code==='SLOT_FULL'){F.step=1;F.slot=null;draw();err(e.message);return}
     b.disabled=false;b.textContent='Confirm booking';err(e.message+(e.code?'':' Tapping Confirm again is safe.'))}}
 async function submit(){
-  const u=$('#utr').value.replace(/\s/g,''),B=F.kind==='book';
+  const u=$('#utr').value.replace(/\s/g,''),B=F.kind==='book',K=F.kind==='custom';
   if(!/^\d{12}$/.test(u))return err('Enter the 12-digit UTR shown in your UPI app.');
   const b=$('#sub');b.disabled=true;b.textContent='Submitting…';err('');
-  try{F.r=await api(B?'book':'membership',{...F.v,...(B?{packageId:F.p.id,slot:F.slot,...(F.loc||{})}:{}),utr:u,requestId:F.rid},true);F.utr=u;F.step=4;draw()}
+  try{F.r=await api(K?'bookCustom':B?'book':'membership',K?{...F.v,...(F.loc||{}),slot:F.slot,testIds:F.sel||[],prescription:'',utr:u,requestId:F.rid}:{...F.v,...(B?{packageId:F.p.id,slot:F.slot,...(F.loc||{})}:{}),utr:u,requestId:F.rid},true);F.utr=u;F.step=4;draw()}
   catch(e){
     if(e.code==='SLOT_FULL'){F.step=1;F.slot=null;draw();err(e.message);return}
-    b.disabled=false;b.textContent='Submit '+(B?'Booking':'Membership');err(e.message+(e.code?'':' Tapping Submit again is safe.'))}}
+    b.disabled=false;b.textContent='Submit '+(B||K?'Booking':'Membership');err(e.message+(e.code?'':' Tapping Submit again is safe.'))}}
 /* ===== Nutritional Supplements: 25% off, order via WhatsApp ===== */
 const SUPP_DISCOUNT=25, SUPP_BASE='https://hs0369.github.io/Health-Space/', SUPP_WA='919096522533';
 const SUPP=[
