@@ -205,7 +205,7 @@ async function api(action,data={},post=false){
             :await fetch(CFG.API+'?'+new URLSearchParams({action,...data}))}
   catch(e){throw new Error('Network problem. Please check your internet and try again.')}
   try{j=await r.json()}catch(e){throw new Error('Server sent an invalid response. Check the Apps Script deployment URL and that access is set to "Anyone". Test link: '+CFG.API+'?action=ping')}
-  if(!j.ok){if(AU&&(j.code==='AUTH'||j.code==='SESSION_EXPIRED')){AU=null;saveAU();paintAU();j.error='Your login expired. Please login again.'}throw Object.assign(new Error(j.error||'Request failed'),{code:j.code})}
+  if(!j.ok){if(j.code==='NOT_FOUND')j.error='Our service is being updated. Please try again in a few minutes.';if(AU&&(j.code==='AUTH'||j.code==='SESSION_EXPIRED')){AU=null;saveAU();paintAU();j.error='Your login expired. Please login again.'}throw Object.assign(new Error(j.error||'Request failed'),{code:j.code})}
   return j.data}
 async function cfg(){if(!C){C=await api('config');$('#mp').textContent=inr(C.MembershipPrice||369)}return C}
 
@@ -297,11 +297,14 @@ function draw(){
     d.innerHTML=X+`<div class="okc">✔</div><h2 class="c">${B?'Booking Confirmed':K?'Booking Received':'Membership Request Received'}</h2><p class="c">${B||K?'Order ID':'Membership ID'}: <b>${esc(B||K?r.orderId:r.memberId)}</b></p><p class="c">${B?'Our team will assign a phlebotomist and confirm your visit on '+esc(v.date)+', '+esc(F.slot)+'.':K?'Our team will call you to confirm the tests and price, then visit on '+esc(v.date)+', '+esc(F.slot)+'.':'Your membership will be activated once we verify your payment.'}${K?'':'<br>Payment status: <b>'+esc(r.paymentStatus)+'</b>'}</p><a class="btn full wa" target="_blank" rel="noopener" href="https://wa.me/${esc(C.WhatsApp)}?text=${encodeURIComponent(msg)}">Send on WhatsApp</a><button class="btn full o2" onclick="closeDlg()">Done</button>`}}
 
 /* ===== single-test price list: search, select, running total ===== */
-const personsBlock=()=>{const n=+(F.v.persons||1);return `<label>Number of persons<select name="persons" id="np">${[1,2,3,4,5,6].map(i=>`<option value="${i}"${i===n?' selected':''}>${i===1?'1 person':i+' persons (1+'+(i-1)+')'}</option>`).join('')}</select></label><label id="opl" style="${n>1?'':'display:none'}">Names of the other person(s)<textarea name="others" rows="2" placeholder="Name 1, Name 2">${esc(F.v.others)}</textarea></label><p class="note">HS 369 members get the membership discount automatically.</p>`};
+const personsBlock=()=>{const n=+(F.v.persons||1);return `<label>Number of persons<select name="persons" id="np">${[1,2,3,4,5,6].map(i=>`<option value="${i}"${i===n?' selected':''}>${i===1?'1 person':i+' persons (1+'+(i-1)+')'}</option>`).join('')}</select></label><label id="opl" style="${n>1?'':'display:none'}">Names of the other person(s)<textarea name="others" rows="2" placeholder="Name 1, Name 2">${esc(F.v.others)}</textarea></label><p class="note">2 or more persons (1+1): <b>10% OFF</b>. HS 369 members get an <b>extra 10% OFF</b>. Calculated automatically.</p>`};
 const priceHtml=()=>{const q=F.q,B=F.kind==='book';if(!q)return'';
   if(!B&&!(q.total>0))return'<b>To be confirmed by our team</b>';
-  let h='';if(B&&q.persons>1)h+=`${inr(q.unit)} × ${q.persons} persons = ${inr(q.subtotal)}<br>`;
-  if(q.discount>0)h+=`${B&&q.persons>1?'':'Subtotal '+inr(q.subtotal)+'<br>'}HS 369 member discount${q.discountPct?' ('+q.discountPct+'%)':''}: <b>− ${inr(q.discount)}</b><br>`;
+  let h='';
+  if(B){if(q.persons>1)h+=`${inr(q.unit)} × ${q.persons} persons = ${inr(q.subtotal)}<br>`;
+    if(q.groupDiscount>0)h+=`Group discount (${q.groupPct}%): <b>− ${inr(q.groupDiscount)}</b><br>`;
+    if(q.memberDiscount>0)h+=`HS 369 member extra (${q.memberPct}%): <b>− ${inr(q.memberDiscount)}</b><br>`}
+  else if(q.discount>0)h+=`Subtotal ${inr(q.subtotal)}<br>HS 369 member discount${q.discountPct?' ('+q.discountPct+'%)':''}: <b>− ${inr(q.discount)}</b><br>`;
   h+=`<b>${inr(q.total)}</b>`;
   if(!B&&(((F.v.tests||'').trim())||F.rx))h+='<br><small>+ other tests / prescription (price to be confirmed)</small>';
   return h};
