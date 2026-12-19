@@ -249,7 +249,7 @@ cfg().catch(()=>{});
 
 /* ===== Booking + membership flow ===== */
 const FIELDS={book:[['name','Full Name'],['email','Email','email'],['mobile','Mobile Number','tel'],['address','Full Address','area'],['landmark','Landmark'],['pincode','Pincode']],
-              mem:[['name','Full Name'],['mobile','Mobile Number','tel'],['email','Email','email']]};
+              mem:[['name','Full Name'],['mobile','Mobile Number','tel'],['email','Email','email'],['dob','Date of Birth (for birthday wishes)','date']]};
 FIELDS.custom=FIELDS.book;
 const X='<button class="x" onclick="closeDlg()" aria-label="Close">×</button>';
 const closeDlg=()=>{const d=$('#dlg');d.close?d.close():d.removeAttribute('open')};
@@ -268,7 +268,7 @@ function check(){const v=F.v,B=F.kind==='book';
   if((v.name||'').trim().length<2)return'Please enter your full name.';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email||''))return'Please enter a valid email address.';
   if(!/^[6-9]\d{9}$/.test(v.mobile||''))return'Please enter a valid 10-digit mobile number.';
-  if(F.kind==='mem')return'';
+  if(F.kind==='mem')return(/^\d{4}-\d{2}-\d{2}$/.test(v.dob||'')&&v.dob<ist()&&v.dob>'1900-01-01')?'':'Please enter your date of birth.';
   if((v.address||'').trim().length<10)return'Please enter your full address.';
   if(!C.AllowedPincodes.split(/[,\s]+/).includes(v.pincode))return'Sorry, we serve Nashik city pincodes only.';
   if(F.kind==='book'){const n=+v.persons||1;if(n<1||n>6)return'Select the number of persons.';if(n>1&&(v.others||'').trim().length<2)return'Please enter the names of the other persons.'}
