@@ -249,13 +249,13 @@ cfg().catch(()=>{});
 
 /* ===== Booking + membership flow ===== */
 const FIELDS={book:[['name','Full Name'],['email','Email','email'],['mobile','Mobile Number','tel'],['address','Full Address','area'],['landmark','Landmark'],['pincode','Pincode']],
-              mem:[['name','Full Name'],['mobile','Mobile Number','tel'],['email','Email','email'],['dob','Date of Birth (for birthday wishes)','date']]};
+              mem:[['name','Full Name'],['mobile','Mobile Number','tel'],['email','Email','email'],['dob','Date of Birth (for birthday wishes)','date'],['code','Offer code (optional)']]};
 FIELDS.custom=FIELDS.book;
 const X='<button class="x" onclick="closeDlg()" aria-label="Close">×</button>';
 const closeDlg=()=>{const d=$('#dlg');d.close?d.close():d.removeAttribute('open')};
 const openDlg=()=>{const d=$('#dlg');if(d.open)return;d.showModal?d.showModal():d.setAttribute('open','')};
-function start(kind,p){
-  F={kind,p,step:1,v:AU?{name:AU.name||'',email:AU.email||'',mobile:AU.mobile||''}:{},sel:[],q:null,slot:null,rid:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))};
+function start(kind,p,code){
+  F={kind,p,step:1,v:Object.assign(AU?{name:AU.name||'',email:AU.email||'',mobile:AU.mobile||''}:{},code?{code}:{}),sel:[],q:null,slot:null,rid:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))};
   openDlg();
   if(C){draw();return}
   $('#dbody').innerHTML=X+'<h2>Please wait…</h2><p class="msg">Loading booking details…</p>';
@@ -291,13 +291,16 @@ function locate(){const s=$('#locs');
   navigator.geolocation.getCurrentPosition(p=>{F.loc={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6)};s.textContent='✓ Location saved (accuracy about '+Math.round(p.coords.accuracy)+' m)'},
     e=>{s.textContent=e.code===1?'Location permission denied. You can still continue.':'Could not get your location. You can still continue.'},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
 function draw(){
-  const {kind,step,p,v}=F,B=kind==='book',K=kind==='custom',amt=B?(F.r?F.r.amount:(F.q?F.q.total:p.price)):K?(F.r?F.r.amount:(F.q?F.q.total:0)):+C.MembershipPrice||369,FIX=K&&F.q&&F.q.total>0&&!(F.v.tests||'').trim()&&!F.rx,d=$('#dbody'),
+  const {kind,step,p,v}=F,B=kind==='book',K=kind==='custom',amt=B?(F.r?F.r.amount:(F.q?F.q.total:p.price)):K?(F.r?F.r.amount:(F.q?F.q.total:0)):(F.mcode?F.mcode.price:(+C.MembershipPrice||369)),FIX=K&&F.q&&F.q.total>0&&!(F.v.tests||'').trim()&&!F.rx,d=$('#dbody'),
     T=t=>X+'<h2>'+t+'</h2>',
     title=B?'Book: '+esc(p.title):K?'Book Home Collection':'HS 369 Membership';
   if(step===1){
     d.innerHTML=T(title)+`${AU||kind==='mem'?'':'<p class="hint">🔐 <a href="#" id="lgh">Login / Register</a> to get your HS 369 member discounts automatically.</p>'}<form id="f1" novalidate>${FIELDS[kind].map(([n,l,t])=>`<label>${l}${t==='area'?`<textarea name="${n}" rows="2">${esc(v[n])}</textarea>`:`<input name="${n}" type="${t||'text'}" value="${esc(v[n])}"${t==='tel'?' inputmode="numeric" maxlength="10"'+(AU?' readonly':''):''}${n==='pincode'?' inputmode="numeric" maxlength="6"':''}>`}</label>`).join('')}${K?testsBlock():''}${B?personsBlock():''}${B||K?`<button type="button" class="btn o2 full" id="loc">📍 Share my current location</button><p class="note" id="locs">${F.loc?'✓ Location saved':'Optional, but helps our phlebotomist find you exactly.'}</p><label>Collection Date<input type="date" name="date" min="${ist()}" max="${ist(+C.MaxAdvanceDays||15)}" value="${esc(v.date)}"></label><div id="slots" class="slots"></div>`:''}<p class="err" id="ferr"></p><button class="btn full">Continue</button></form>`;
     $('#f1').onsubmit=async e=>{e.preventDefault();F.v=Object.fromEntries(new FormData(e.target));const m=check();if(m)return err(m);
-      if(kind==='mem'){F.step=3;draw();return}
+      if(kind==='mem'){const cd=(F.v.code||'').trim();F.mcode=null;
+        if(cd){const b=$('#f1').querySelector('button:not([type=button])');b.disabled=true;b.textContent='Checking code…';
+          try{const r=await api('checkCode',{code:cd},true);if(!r.valid){b.disabled=false;b.textContent='Continue';return err('This offer code is not valid right now.')}F.mcode=r}catch(x){b.disabled=false;b.textContent='Continue';return err(x.message)}}
+        F.step=3;draw();return}
       const b=$('#f1').querySelector('button:not([type=button])');b.disabled=true;b.textContent='Checking price…';err('');
       try{F.q=await api('quote',{kind,mobile:F.v.mobile,packageId:B?p.id:'',persons:F.v.persons||1,testIds:F.sel||[]},true);F.step=2;draw()}
       catch(x){b.disabled=false;b.textContent='Continue';err(x.message)}};
@@ -597,6 +600,20 @@ function drawAuth(){
     try{AU=await api(reg?'pRegister':'pLogin',v,true);saveAU();closeDlg();paintAU();if(AF.after)AF.after()}
     catch(x){b.disabled=false;b.textContent=reg?'Create account':'Login';err(x.message)}}}
 $('#lg').onclick=()=>openAuth();
+/* ===== Event / quick sign-up (QR: ?src=ncf26#lead) ===== */
+const LSRC=(new URLSearchParams(location.search).get('src')||'website').toLowerCase();
+function openLead(){openDlg();const d=$('#dbody');
+  d.innerHTML=X+'<h2>Get your Health Space offer</h2><p class="note">Share your details and we will send you the offer. It takes 20 seconds.</p><form id="lf" novalidate><label>Your Name<input name="name" autocomplete="name"></label><label>Mobile Number<input name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel"></label><label>I am interested in<select name="interest"><option>Health packages</option><option>HS 369 membership</option><option>Single tests</option><option>Supplements</option><option>Home collection</option></select></label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="consent" style="width:auto;margin-top:4px"> <span>I agree that Health Space may contact me by call or WhatsApp about offers and services.</span></label><p class="err" id="lerr"></p><button class="btn full">Submit</button></form>';
+  $('#lf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),b=$('#lf .btn'),er=m=>$('#lerr').textContent=m;
+    if((v.name||'').trim().length<2)return er('Please enter your name.');if(!/^[6-9]\d{9}$/.test(v.mobile||''))return er('Please enter a valid 10-digit mobile number.');if(!v.consent)return er('Please tick the consent box.');
+    b.disabled=true;b.textContent='Please wait…';er('');
+    try{const r=await api('lead',{name:v.name,mobile:v.mobile,interest:v.interest,consent:true,source:LSRC});
+      d.innerHTML=X+'<h2>Thank you! 🎉</h2><p>We have your details.</p>'+(r.code?`<div class="hint" style="text-align:center;font-size:1.05rem"><b>Your offer code: ${esc(r.code)}</b><br>Join HS 369 for just <b>${inr(r.price)}</b> (valid till ${esc(r.till)})</div><button class="btn full" id="lj">Join HS 369 now</button>`:'<p>Our team will contact you soon.</p>')+'<button class="btn full o2" onclick="closeDlg()">Close</button>';
+      const j=$('#lj');if(j)j.onclick=()=>{closeDlg();start('mem',null,r.code)}}
+    catch(x){b.disabled=false;b.textContent='Submit';er(x.message)}}}
+if(/[?&]src=/.test(location.search)||location.hash==='#lead')setTimeout(()=>{try{openLead()}catch(e){}},700);
+window.addEventListener('hashchange',()=>{if(location.hash==='#lead')openLead()});
+
 if(AU)api('pMe',{},true).then(m=>{AU=Object.assign(AU,m);saveAU();paintAU()}).catch(()=>{});
 
 /* ===== Home banners (swipe) — put your own image in a slide with img:'banner1.jpg' ===== */
