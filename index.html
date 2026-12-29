@@ -147,9 +147,18 @@ h2.t:after{content:"";display:block;width:46px;height:4px;border-radius:4px;back
 .pk,.sp{border-radius:18px!important;box-shadow:0 8px 26px #1c234014!important;border-color:#e6ecf6!important}
 .btn{border-radius:12px;box-shadow:0 4px 14px #0a8fd133;transition:transform .15s,box-shadow .15s}.btn:active{transform:scale(.97)}
 .hero .btn,.b1,.b2{box-shadow:none}
+
+.who{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:10px 0}.who>b{display:block;margin-bottom:4px}.who label{display:flex;align-items:center;gap:8px;font-weight:500;margin:4px 0}.who input{width:auto;margin:0}.who small{color:#667}
+.mini{border:1px dashed var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:6px 10px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;margin-top:4px}
+.twin{position:fixed;left:0;right:0;top:0;bottom:0;background:#fff;z-index:70;overflow-y:auto;padding:14px 16px 24px}.twin[hidden]{display:none}.twh{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-14px;background:#fff;padding:6px 0 8px;z-index:2}.twh b{font-size:1.15rem}
+.prf{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:6px 0}.prf small{display:block;color:#667}.prf button{border:0;background:none;color:var(--blue);font:inherit;font-weight:600;cursor:pointer}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rchips button{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}.rchips button.on{background:var(--blue);color:#fff}
+.mcard{background:linear-gradient(135deg,#0b5f8a,#1e88e5 60%,#42a5f5);color:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 6px 18px rgba(11,95,138,.35)}.mcard h3{margin:0;font-size:1.05rem;letter-spacing:.5px}.mcard .nm{font-size:1.25rem;font-weight:700;margin:12px 0 2px}.mcard .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.mcard small{opacity:.85;display:block}.mcard .qrb{background:#fff;border-radius:8px;padding:6px;line-height:0}
+#net{position:fixed;left:0;right:0;top:0;background:#b43c0c;color:#fff;text-align:center;padding:7px 10px;font-size:.88rem;z-index:200}#net[hidden]{display:none}#rsm{position:fixed;left:10px;right:10px;bottom:10px;background:#0b5f8a;color:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;z-index:90;font-size:.9rem}#rsm button{border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
+<div id="net" hidden>📵 No internet. Your entered details are safe — please reconnect to continue.</div>
 <header><div class="w bar">
   <button class="burger" aria-label="Menu">☰</button>
   <a class="brand" href="#home"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABVCAMAAAC2ExxlAAAAkFBMVEUAAABJyPXyWyTy9vXFFwezFwrsimfxdkyZ2eym7PWv3ezmtafoo42K1/D6rKz6dnZ29vY9yfPb2dnxsG92uPv/BAQA//+5dHSKVlz/dBFqsdTqxrdttrZ1kqqwsP/mlXe4Kioyuv+qqqrvnYMAf/9/f38AAP9+0+2xYxWxsWMftLR/AAB9d42dm6H//wD//6GY4WH+AAAAMHRSTlMA/v4S/v7r/KEFZWie1gUCA/xKBAMBAQP+Av5XA/8DtAMDA9MCAgGrAwMDAv/+AQS6ULylAAAEhUlEQVR42q1a2ZaiQAwNRAuUVRR7bB177559/v/vpgBHWQrI0vXQD30O5JrcmxRJAEbPew4YekkSIuxAejDdppnw2ROsveas4Qll77ir/2aip1dX+54XAuSSdxwAi+hozaPOvkWAcOa/I4PIBH5gYoSUb3/ltU+C9l98+4FfH4OwZXIH0PP6CJhU3F7tWwRHKDnPvr1j4vVPATmy+IfG91sIDvSncQ+hNzxr+JFzfNiy7/tBTKcintBlvxYD9R3ZAV98v4uATMUVuO1vPHJOKkuI/f55Qcg09jliyCAOBgCIYugmgMFBSkpKWwLoICBQ8TQQ4ICKs3n5bsQ+hYqn6d9PomLaE0DnWCo+sxKQm4pTRMjKCfs1Ee5Gn7UFOPHmzyQCLDH2p44pRuU4mgA4YnALoIfALQb8ATT7FkEBqz+zFYDpg/1unoBtMbwjSwAdBJG9KnATQJ+Ka9g/z1aAUQTHYRRY9msq/h0QgWq/jkJPCzuufQcV8UC1X/ugw4PzfAJwImjXpj9biH3yMfgTlfb7l5SMRMBbTmzVRmICcorhmpeZ9v0gugYBdzYBbST2rRjwgiAFOgH+B6FsiLg/kxOQmwhnlgBu5+GihEqAGxWCE7yV/SsYJQjNBQWFBOzk5ZIjgJsLsEqIOykBO1SU2PeD474KQKEJwAUBTwAtKQKi0gEN+N8i+9XtZMVPwQ4A919kAIIjPMGH1v8WAyxlAOoYePrzVWrfN6DJQTf7CzmAT3DA/VLsgE8BcP9F7gA/0Gqgtq8CoKbAr+VCbt8CSPQEVDjAckBvfyGnoB5ARUCNA+yVQAfA2tcwwPcjUNpXArBXEq0AtBEAJQHVEQBVBl4slyoH2OuAPA9UAqgAaBwQ20tpqCPgQueAEsW1oLa/XCgd8Ci+j3xtBKB0QPV1iAoB6LKg/TasP4xCmQDqo3LAAzazJJQKoNLAQhUAbFqj/Fvx74aAqjpoFfC9aQ3s+Too4BIAuQNM+r85IPgysp6LAx0D2h2iFZcFBeAjRIEqC0ftHtmOJ4R1NTC4AwwUGqwzUGtExXFBiHVbyiKIxb//BR+x26IsGO2QV7z0JCGKjSIDdrv05Cb1bdyAP0HQFmrs/+23aYk02Hid3ujz1saB3ZhwtsotDQh9uqpBvesPZyLDrgCZeFQSDrrT9l2FYdpPx4Y1IVEAXd9lvDDEuMXRcVU4S8DcOSMDehgecHzihq/Tt6PEEsU9JPpGDoPBqYkfPk0iWI/Pqb4Rw2DmxtfjZWEzZb8OAwGBJeD3mZnruBjC6bE5HuaJYO3Pj67PTgSbcQK0BDmXFmPq+oArJRFm5pUagukKSNp+yPcOKpJm9lBOhcFewagbVUMxrIkrPDYMLyIBzlBxTV4hsrXBXaINb5Vp1UGQMFaY0J0WRyvABIIrFRPM3xgbUI8ONZAEOJBjeK0Ab6xH02FajIG/0YdWDB/NrgJ3E+65H4aYs0TVrk3VN4NkEw/L7hYXHmQrjavXeqIlebR9VzMI0pVKyHPhIuVNDYER7BJ+xsGqRBvzEOFMBfwHle5Q21DVB9QAAAAASUVORK5CYII=" width="51" height="34" alt="Health Space logo">Health<span style="font-weight:400">Space</span></a>
@@ -218,7 +227,8 @@ const $=s=>document.querySelector(s),
 let C=null,F={},AU=null,PKG=[];
 
 async function api(action,data={},post=false){
-  if(AU&&['quote','book','bookCustom','pMe'].includes(action))data={...data,ptoken:AU.token};
+  if(navigator.onLine===false)throw new Error('You are offline. Please check your internet connection. Your details are safe.');
+  if(AU&&['quote','book','bookCustom','pMe','pProfiles','pSaveProfile','pDelProfile','pReports','pReportFile'].includes(action))data={...data,ptoken:AU.token};
   if(CFG.API.includes('PASTE'))throw new Error('App not configured: set CFG.API to your Apps Script /exec URL.');
   let r,j;
   try{r=post?await fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,data})})
@@ -252,14 +262,21 @@ const FIELDS={book:[['name','Full Name'],['email','Email','email'],['mobile','Mo
               mem:[['name','Full Name'],['mobile','Mobile Number','tel'],['email','Email','email'],['dob','Date of Birth (for birthday wishes)','date'],['code','Offer code (optional)']]};
 FIELDS.custom=FIELDS.book;
 const X='<button class="x" onclick="closeDlg()" aria-label="Close">×</button>';
-const closeDlg=()=>{const d=$('#dlg');d.close?d.close():d.removeAttribute('open')};
-const openDlg=()=>{const d=$('#dlg');if(d.open)return;d.showModal?d.showModal():d.setAttribute('open','')};
+let DH=false;
+const rawClose=()=>{const d=$('#dlg');if(d.open)d.close?d.close():d.removeAttribute('open')};
+const popDlg=()=>{if(DH){DH=false;try{history.back()}catch(e){}}};
+const closeDlg=()=>{rawClose();popDlg()};
+const openDlg=()=>{const d=$('#dlg');if(d.open)return;d.showModal?d.showModal():d.setAttribute('open','');try{history.pushState({dlg:1},'');DH=true}catch(e){}};
+window.addEventListener('popstate',()=>{DH=false;rawClose()});
+$('#dlg').addEventListener('close',popDlg);
 function start(kind,p,code){
   F={kind,p,step:1,v:Object.assign(AU?{name:AU.name||'',email:AU.email||'',mobile:AU.mobile||''}:{},code?{code}:{}),sel:[],q:null,slot:null,rid:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))};
+  if(AU&&(kind==='book'||kind==='custom')){const s=(AU.profiles||[]).find(x=>x.relation==='Self');F.pids=s?[s.id]:[]}
   openDlg();
-  if(C){draw();return}
+  const pf=AU&&(kind==='book'||kind==='custom')?api('pProfiles',{},true).then(l=>{AU.profiles=l;saveAU();const s=l.find(x=>x.relation==='Self');if(!(F.pids||[]).length&&s)F.pids=[s.id]}).catch(()=>{}):0;
+  if(C&&!pf){draw();return}
   $('#dbody').innerHTML=X+'<h2>Please wait…</h2><p class="msg">Loading booking details…</p>';
-  cfg().then(draw).catch(e=>{
+  Promise.all([cfg(),pf]).then(()=>draw()).catch(e=>{
     $('#dbody').innerHTML=X+'<h2>Could not open the form</h2><p class="err"></p><button class="btn full" id="rt">Try again</button>';
     $('#dbody .err').textContent=e.message;$('#rt').onclick=()=>start(kind,p)})}
 const err=m=>{const e=$('#ferr');if(e)e.textContent=m||''};
@@ -271,7 +288,8 @@ function check(){const v=F.v,B=F.kind==='book';
   if(F.kind==='mem')return(/^\d{4}-\d{2}-\d{2}$/.test(v.dob||'')&&v.dob<ist()&&v.dob>'1900-01-01')?'':'Please enter your date of birth.';
   if((v.address||'').trim().length<10)return'Please enter your full address.';
   if(!C.AllowedPincodes.split(/[,\s]+/).includes(v.pincode))return'Sorry, we serve Nashik city pincodes only.';
-  if(F.kind==='book'){const n=+v.persons||1;if(n<1||n>6)return'Select the number of persons.';if(n>1&&(v.others||'').trim().length<2)return'Please enter the names of the other persons.'}
+  if(useP()&&(F.kind==='book'||F.kind==='custom')){if(!(F.pids||[]).length)return'Please select who this booking is for.'}
+  else if(F.kind==='book'){const n=+v.persons||1;if(n<1||n>6)return'Select the number of persons.';if(n>1&&(v.others||'').trim().length<2)return'Please enter the names of the other persons.'}
   if(!v.date)return'Please select a collection date.';
   if(!F.slot)return'Please select a time slot.';
   if(F.kind==='custom'&&!(v.tests||'').trim()&&!F.rx&&!(F.sel&&F.sel.length))return'Please select tests, type test names or upload your prescription.';
@@ -282,7 +300,7 @@ async function slots(){
   el.innerHTML='<p class="msg">Loading slots…</p>';
   try{const s=await api('slots',{date:dt});
     el.innerHTML=s.map(x=>`<button type="button" class="slot${x.slot===F.slot?' on':''}" data-s="${esc(x.slot)}"${x.bookable?'':' disabled'}>${esc(x.slot)}<small>${x.bookable?x.available+' left':x.available?'Closed':'Full'}</small></button>`).join('')||'<p class="msg">No slots available.</p>';
-    el.onclick=e=>{const b=e.target.closest('.slot');if(!b)return;F.slot=b.dataset.s;el.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===b))}}
+    el.onclick=e=>{const b=e.target.closest('.slot');if(!b)return;F.slot=b.dataset.s;el.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===b));draftSave()}}
   catch(e){el.innerHTML='<p class="msg err"></p>';el.firstChild.textContent=e.message}}
 
 function locate(){const s=$('#locs');
@@ -295,20 +313,21 @@ function draw(){
     T=t=>X+'<h2>'+t+'</h2>',
     title=B?'Book: '+esc(p.title):K?'Book Home Collection':'HS 369 Membership';
   if(step===1){
-    d.innerHTML=T(title)+`${AU||kind==='mem'?'':'<p class="hint">🔐 <a href="#" id="lgh">Login / Register</a> to get your HS 369 member discounts automatically.</p>'}<form id="f1" novalidate>${FIELDS[kind].map(([n,l,t])=>`<label>${l}${t==='area'?`<textarea name="${n}" rows="2">${esc(v[n])}</textarea>`:`<input name="${n}" type="${t||'text'}" value="${esc(v[n])}"${t==='tel'?' inputmode="numeric" maxlength="10"'+(AU?' readonly':''):''}${n==='pincode'?' inputmode="numeric" maxlength="6"':''}>`}</label>`).join('')}${K?testsBlock():''}${B?personsBlock():''}${B||K?`<button type="button" class="btn o2 full" id="loc">📍 Share my current location</button><p class="note" id="locs">${F.loc?'✓ Location saved':'Optional, but helps our phlebotomist find you exactly.'}</p><label>Collection Date<input type="date" name="date" min="${ist()}" max="${ist(+C.MaxAdvanceDays||15)}" value="${esc(v.date)}"></label><div id="slots" class="slots"></div>`:''}<p class="err" id="ferr"></p><button class="btn full">Continue</button></form>`;
-    $('#f1').onsubmit=async e=>{e.preventDefault();F.v=Object.fromEntries(new FormData(e.target));const m=check();if(m)return err(m);
+    d.innerHTML=T(title)+`${AU||kind==='mem'?'':'<p class="hint">🔐 <a href="#" id="lgh">Login / Register</a> to get your HS 369 member discounts automatically.</p>'}<form id="f1" novalidate>${FIELDS[kind].map(([n,l,t])=>`<label>${l}${t==='area'?`<textarea name="${n}" rows="2">${esc(v[n])}</textarea>`:`<input name="${n}" type="${t||'text'}" value="${esc(v[n])}"${t==='tel'?' inputmode="numeric" maxlength="10"'+(AU?' readonly':''):''}${n==='pincode'?' inputmode="numeric" maxlength="6"':''}>`}</label>`).join('')}${K?testsBlock():''}${B||K?whoBlock():''}${B||K?`<button type="button" class="btn o2 full" id="loc">📍 Share my current location</button><p class="note" id="locs">${F.loc?'✓ Location saved':'Optional, but helps our phlebotomist find you exactly.'}</p><label>Collection Date<input type="date" name="date" min="${ist()}" max="${ist(+C.MaxAdvanceDays||15)}" value="${esc(v.date)}"></label><div id="slots" class="slots"></div>`:''}<p class="err" id="ferr"></p><button class="btn full">Continue</button></form>`;
+    $('#f1').onsubmit=async e=>{e.preventDefault();F.v=Object.fromEntries(new FormData(e.target));if($('.pfc'))F.pids=[...document.querySelectorAll('.pfc:checked')].map(x=>x.value);const m=check();if(m)return err(m);
       if(kind==='mem'){const cd=(F.v.code||'').trim();F.mcode=null;
         if(cd){const b=$('#f1').querySelector('button:not([type=button])');b.disabled=true;b.textContent='Checking code…';
           try{const r=await api('checkCode',{code:cd},true);if(!r.valid){b.disabled=false;b.textContent='Continue';return err('This offer code is not valid right now.')}F.mcode=r}catch(x){b.disabled=false;b.textContent='Continue';return err(x.message)}}
         F.step=3;draw();return}
       const b=$('#f1').querySelector('button:not([type=button])');b.disabled=true;b.textContent='Checking price…';err('');
-      try{F.q=await api('quote',{kind,mobile:F.v.mobile,packageId:B?p.id:'',persons:F.v.persons||1,testIds:F.sel||[]},true);F.step=2;draw()}
+      try{F.q=await api('quote',{kind,mobile:F.v.mobile,packageId:B?p.id:'',persons:useP()?((F.pids||[]).length||1):(F.v.persons||1),profileIds:F.pids||[],testIds:F.sel||[]},true);F.step=2;draw()}
       catch(x){b.disabled=false;b.textContent='Continue';err(x.message)}};
-    if(B)$('#np').onchange=e=>{$('#opl').style.display=+e.target.value>1?'block':'none'};
+    if(B&&$('#np'))$('#np').onchange=e=>{$('#opl').style.display=+e.target.value>1?'block':'none'};
+    wireWho();draftOn();
     const lh=$('#lgh');if(lh)lh.onclick=e=>{e.preventDefault();openAuth('in',()=>start(kind,p))};
     if(K)wireTests();if(B||K){$('#f1').elements.date.onchange=()=>{F.slot=null;slots()};if(v.date)slots();$('#loc').onclick=locate}
   }else if(step===2){
-    d.innerHTML=T('Booking Summary')+`<dl class="sum">${K?`<dt>Tests</dt><dd>${esc(testsLabel())}${F.rx?' · 📄 prescription attached':''}</dd>`:`<dt>Package</dt><dd>${esc(p.title)}${+v.persons>1?' × '+esc(v.persons)+' persons':''}${v.others?'<br><small>Others: '+esc(v.others)+'</small>':''}</dd>`}<dt>Patient</dt><dd>${esc(v.name)} · ${esc(v.mobile)}</dd><dt>Address</dt><dd>${esc([v.address,v.landmark,v.pincode].filter(Boolean).join(', '))}</dd><dt>Date</dt><dd>${esc(v.date)}</dd><dt>Time</dt><dd>${esc(F.slot)}</dd><dt>Location</dt><dd>${F.loc?'✓ Shared':'Not shared'}</dd><dt>Amount</dt><dd>${priceHtml()}</dd></dl>${K?(FIX?'<p class="note">The amount is fixed. Pay by UPI (QR) on the next step to confirm your booking.</p>':'<p class="note">Our team will call you to confirm the tests and price. You can pay by cash or UPI at the time of collection.</p>'):''}<p class="err" id="ferr"></p><button class="btn full" id="go">${K&&!FIX?'Confirm booking':'Proceed to Payment'}</button><button class="btn full o2" id="bk">Edit details</button>`;
+    d.innerHTML=T('Booking Summary')+`<dl class="sum">${K?`<dt>Tests</dt><dd>${esc(testsLabel())}${F.rx?' · 📄 prescription attached':''}</dd>`:`<dt>Package</dt><dd>${esc(p.title)}${+v.persons>1?' × '+esc(v.persons)+' persons':''}${v.others?'<br><small>Others: '+esc(v.others)+'</small>':''}</dd>`}<dt>${useP()?'For':'Patient'}</dt><dd>${useP()?esc(pidNames().join(', '))+' · '+esc(v.mobile):esc(v.name)+' · '+esc(v.mobile)}</dd><dt>Address</dt><dd>${esc([v.address,v.landmark,v.pincode].filter(Boolean).join(', '))}</dd><dt>Date</dt><dd>${esc(v.date)}</dd><dt>Time</dt><dd>${esc(F.slot)}</dd><dt>Location</dt><dd>${F.loc?'✓ Shared':'Not shared'}</dd><dt>Amount</dt><dd>${priceHtml()}</dd></dl>${K?(FIX?'<p class="note">The amount is fixed. Pay by UPI (QR) on the next step to confirm your booking.</p>':'<p class="note">Our team will call you to confirm the tests and price. You can pay by cash or UPI at the time of collection.</p>'):''}<p class="err" id="ferr"></p><button class="btn full" id="go">${K&&!FIX?'Confirm booking':'Proceed to Payment'}</button><button class="btn full o2" id="bk">Edit details</button>`;
     $('#go').onclick=K&&!FIX?submitCustom:()=>{F.step=3;draw()};$('#bk').onclick=()=>{F.step=1;draw()};
   }else if(step===3){
     const link=`upi://pay?pa=${C.UpiId}&pn=${encodeURIComponent(C.UpiName)}&am=${amt}&cu=INR&tn=${encodeURIComponent(B?p.title:K?'Selected Tests':'HS 369 Membership')}`;
@@ -331,27 +350,62 @@ const priceHtml=()=>{const q=F.q,B=F.kind==='book';if(!q)return'';
   h+=`<b>${inr(q.total)}</b>`;
   if(!B&&(((F.v.tests||'').trim())||F.rx))h+='<br><small>+ other tests / prescription (price to be confirmed)</small>';
   return h};
+const useP=()=>!!(AU&&(AU.profiles||[]).length);
+const pidNames=()=>(F.pids||[]).map(id=>((AU&&AU.profiles)||[]).find(p=>p.id===id)).filter(Boolean).map(p=>p.name);
+const famLine=p=>esc(p.relation)+(p.ageText?' · '+esc(p.ageText):'');
+const whoBlock=()=>{if(!useP())return F.kind==='book'?personsBlock():'';
+  const L=AU.profiles||[],sel=new Set(F.pids||[]),multi=F.kind==='book';
+  return `<div class="who"><b>${multi?'Who is this for? (select one or more)':'Who is this for?'}</b>${L.map(p=>`<label><input type="${multi?'checkbox':'radio'}" name="pfr" class="pfc" value="${esc(p.id)}"${sel.has(p.id)?' checked':''}> <span>${esc(p.name)} <small>${famLine(p)}</small></span></label>`).join('')||'<p class="note">Add a family member below.</p>'}
+  <button type="button" class="mini" id="addp">＋ Add family member</button><div id="pform"></div></div>${multi?'<p class="note">2 or more persons (1+1): <b>10% OFF</b>. HS 369 member prices apply to the member (a corporate plan covers its listed persons).</p>':''}`};
+function profileForm(p){return `<div id="pf" class="who"><label>Name<input data-k="name" value="${esc(p?p.name:'')}"></label><label>Date of birth<input data-k="dob" type="date" max="${ist()}" value="${esc(p?p.dob:'')}"></label><label>Gender<select data-k="gender">${['','Male','Female','Other'].map(x=>`<option${p&&p.gender===x?' selected':''}>${x}</option>`).join('')}</select></label>${p&&p.relation==='Self'?'':`<label>Relation<select data-k="relation">${['Spouse','Father','Mother','Son','Daughter','Brother','Sister','Other'].map(x=>`<option${p&&p.relation===x?' selected':''}>${x}</option>`).join('')}</select></label>`}<p class="err" id="perr"></p><button type="button" class="btn full" id="psave">Save</button></div>`}
+function wireProfileForm(id,done){const f=$('#pf'),b=$('#psave'),pe=m=>$('#perr').textContent=m;
+  f.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
+  b.onclick=async()=>{const v={};f.querySelectorAll('[data-k]').forEach(x=>v[x.dataset.k]=x.value);
+  if((v.name||'').trim().length<2)return pe('Please enter the name.');if(!/^\d{4}-\d{2}-\d{2}$/.test(v.dob||'')||v.dob>=ist())return pe('Please enter the date of birth.');
+  b.disabled=true;b.textContent='Saving…';try{AU.profiles=await api('pSaveProfile',{...v,id:id||''},true);saveAU();done()}catch(x){b.disabled=false;b.textContent='Save';pe(x.message)}}}
+function wireWho(){const a=$('#addp');if(!a)return;
+  a.onclick=()=>{capForm();$('#pform').innerHTML=profileForm(null);wireProfileForm('',()=>{const n=AU.profiles[AU.profiles.length-1];if(n&&F.kind==='book')(F.pids=F.pids||[]).push(n.id);else if(n)F.pids=[n.id];draw()})}}
+function capForm(){const f=$('#f1');if(!f)return;F.v=Object.assign(F.v,Object.fromEntries(new FormData(f)));if($('.pfc'))F.pids=[...document.querySelectorAll('.pfc:checked')].map(x=>x.value)}
+/* ----- keep a half-filled booking when the page is refreshed ----- */
+const DK='hs_draft';
+function draftSave(){try{if(!F||!F.kind||F.kind==='mem'||F.step>2||!$('#dlg').open){return}capForm();sessionStorage.setItem(DK,JSON.stringify({t:Date.now(),kind:F.kind,p:F.p,v:F.v,sel:F.sel,pids:F.pids,slot:F.slot,loc:F.loc}))}catch(e){}}
+function draftOff(){try{sessionStorage.removeItem(DK)}catch(e){}}
+function draftOn(){const f=$('#f1');if(f){f.oninput=draftSave;f.onchange=draftSave}}
+function draftAsk(){let d=null;try{d=JSON.parse(sessionStorage.getItem(DK)||'null')}catch(e){}
+  if(!d||Date.now()-d.t>30*60000||!d.kind){draftOff();return}
+  const b=document.createElement('div');b.id='rsm';b.innerHTML='<span>You have an unfinished booking.</span><span><button id="rsy">Resume</button> <button id="rsn">Discard</button></span>';document.body.append(b);
+  $('#rsn').onclick=()=>{draftOff();b.remove()};
+  $('#rsy').onclick=()=>{b.remove();start(d.kind,d.p);Object.assign(F,{v:d.v,sel:d.sel||[],pids:d.pids&&d.pids.length?d.pids:F.pids,slot:d.slot,loc:d.loc})}}
 let TESTS=null,TESTS_P=null;
 const loadTests=()=>TESTS_P||(TESTS_P=api('tests').then(d=>{TESTS=d;return d}).catch(e=>{TESTS_P=null;throw e}));
 const selTests=()=>(F.sel||[]).map(id=>(TESTS||[]).find(t=>t.id===id)).filter(Boolean);
 const tsum=()=>selTests().reduce((s,t)=>s+t.price,0);
 const testsLabel=()=>[...selTests().map(t=>t.name),((F.v&&F.v.tests)||'').trim()].filter(Boolean).join(', ')||'As per prescription';
 const testsBlock=()=>`<div class="tabs2"><button type="button" class="tb on" data-t="t">🧪 Select tests</button><button type="button" class="tb" data-t="r">📄 Prescription</button></div>
-<div id="tt"><label>Search test<input id="tq" type="search" autocomplete="off" placeholder="Type e.g. thyroid, CBC, vitamin"></label><div id="tl" class="tl"></div><div id="tc" class="tc"></div><p class="note" id="tsum"></p>
-<label>Any other test not in the list (optional)<textarea name="tests" rows="2" placeholder="Test name">${esc(F.v.tests)}</textarea></label></div>
+<div id="tsel"><div id="tc2" class="tc"></div><p class="note" id="tsum2"></p><button type="button" class="btn o2 full" id="topen">🔍 Search / add tests</button></div>
+<div id="tt" class="twin" hidden><div class="twh"><b>Select tests</b><button type="button" class="btn" id="tdone">Done ✓</button></div><label>Search test<input id="tq" type="search" autocomplete="off" placeholder="Type e.g. thyroid, CBC, vitamin"></label><div id="tl" class="tl"></div><div id="tc" class="tc"></div><p class="note" id="tsum"></p>
+<label>Any other test not in the list (optional)<textarea name="tests" rows="3" placeholder="Test name">${esc(F.v.tests)}</textarea></label><button type="button" class="btn full" id="tdone2">Done ✓</button></div>
 <div id="tr" hidden><label>Upload prescription (photo)<input type="file" id="rx" accept="image/*"></label><img id="rxp" class="rxp" alt="Prescription preview"${F.rx?` src="${F.rx}"`:' hidden'}></div>
 <p class="note">Select tests from the list, add your prescription, or both. For tests that are not in the list our team will call you to confirm the price.</p>`;
 function wireTests(){
-  document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x===b));$('#tt').hidden=b.dataset.t!=='t';$('#tr').hidden=b.dataset.t!=='r'});
+  const openT=()=>{$('#tt').hidden=false;$('#tsel').hidden=false;$('#tr').hidden=true;try{$('#tq').focus()}catch(e){}},closeT=()=>{$('#tt').hidden=true;sync2()};
+  document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x===b));
+    if(b.dataset.t==='t')openT();else{$('#tt').hidden=true;$('#tsel').hidden=true;$('#tr').hidden=false}});
+  $('#topen').onclick=openT;$('#tdone').onclick=closeT;$('#tdone2').onclick=closeT;
   const q=$('#tq'),l=$('#tl'),c=$('#tc'),s=$('#tsum'),ph='Type e.g. thyroid, CBC, vitamin';
   const paint=()=>{const L=selTests();c.innerHTML=L.map(t=>`<span class="chip2">${esc(t.name)} · ${inr(t.price)}<button type="button" data-r="${esc(t.id)}" aria-label="Remove">×</button></span>`).join('');
-    s.innerHTML=L.length?`Selected <b>${L.length}</b> test(s) · Estimated total <b>${inr(tsum())}</b>`:'No test selected yet.'};
+    s.innerHTML=L.length?`Selected <b>${L.length}</b> test(s) · Estimated total <b>${inr(tsum())}</b>`:'No test selected yet.';sync2()};
   const find=()=>{const k=q.value.trim().toLowerCase();if(!k||!TESTS){l.innerHTML='';return}const have=new Set(F.sel||[]);
     const r=TESTS.filter(t=>!have.has(t.id)&&(t.name+' '+t.category).toLowerCase().includes(k)).slice(0,8);
     l.innerHTML=r.map(t=>`<button type="button" class="ti" data-a="${esc(t.id)}"><span>${esc(t.name)}<small>${esc(t.category)} · Report: ${esc(t.reporting)}</small></span><b>${inr(t.price)}</b></button>`).join('')||'<p class="note">No match. You can type it in "Any other test" below.</p>'};
   q.oninput=find;q.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
   l.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;(F.sel=F.sel||[]).push(b.dataset.a);q.value='';l.innerHTML='';paint()};
   c.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;F.sel=(F.sel||[]).filter(x=>x!==b.dataset.r);paint()};
+  const sync2=()=>{const L=selTests(),mt=(($('[name=tests]')||{}).value||'').trim();
+    $('#tc2').innerHTML=L.map(t=>`<span class="chip2">${esc(t.name)} · ${inr(t.price)}<button type="button" data-r="${esc(t.id)}" aria-label="Remove">×</button></span>`).join('')+(mt?`<span class="chip2">✍️ ${esc(mt.slice(0,60))}</span>`:'');
+    $('#tsum2').innerHTML=L.length?`Selected <b>${L.length}</b> test(s) · Estimated total <b>${inr(tsum())}</b>`:(mt?'Manual test added. Our team will confirm the price.':'No test selected yet.')};
+  $('#tc2').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;F.sel=(F.sel||[]).filter(x=>x!==b.dataset.r);paint()};
+  $('[name=tests]').addEventListener('input',sync2);
   paint();
   const boot=()=>{q.disabled=true;q.placeholder='Loading test list…';l.innerHTML='';
     loadTests().then(d=>{q.disabled=false;q.placeholder=ph;paint();if(!d.length)l.innerHTML='<p class="note err">The test list is empty right now. Please type your test names below or upload a prescription.</p>'})
@@ -362,7 +416,7 @@ function wireTests(){
 async function shrink(f,max,q){const i=new Image();i.src=URL.createObjectURL(f);await i.decode();const k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
 async function submitCustom(){
   const b=$('#go');b.disabled=true;b.textContent='Submitting…';err('');
-  try{F.r=await api('bookCustom',{...F.v,...(F.loc||{}),slot:F.slot,testIds:F.sel||[],prescription:F.rx||'',requestId:F.rid},true);F.step=4;draw()}
+  try{F.r=await api('bookCustom',{...F.v,...(F.loc||{}),slot:F.slot,profileIds:F.pids||[],testIds:F.sel||[],prescription:F.rx||'',requestId:F.rid},true);F.step=4;draftOff();draw()}
   catch(e){
     if(e.code==='SLOT_FULL'){F.step=1;F.slot=null;draw();err(e.message);return}
     b.disabled=false;b.textContent='Confirm booking';err(e.message+(e.code?'':' Tapping Confirm again is safe.'))}}
@@ -370,7 +424,7 @@ async function submit(){
   const u=$('#utr').value.replace(/\s/g,''),B=F.kind==='book',K=F.kind==='custom';
   if(!/^\d{12}$/.test(u))return err('Enter the 12-digit UTR shown in your UPI app.');
   const b=$('#sub');b.disabled=true;b.textContent='Submitting…';err('');
-  try{F.r=await api(K?'bookCustom':B?'book':'membership',K?{...F.v,...(F.loc||{}),slot:F.slot,testIds:F.sel||[],prescription:'',utr:u,requestId:F.rid}:{...F.v,...(B?{packageId:F.p.id,slot:F.slot,...(F.loc||{})}:{}),utr:u,requestId:F.rid},true);F.utr=u;F.step=4;draw()}
+  try{F.r=await api(K?'bookCustom':B?'book':'membership',K?{...F.v,...(F.loc||{}),slot:F.slot,profileIds:F.pids||[],testIds:F.sel||[],prescription:'',utr:u,requestId:F.rid}:{...F.v,...(B?{packageId:F.p.id,slot:F.slot,profileIds:F.pids||[],...(F.loc||{})}:{}),utr:u,requestId:F.rid},true);F.utr=u;F.step=4;draftOff();draw()}
   catch(e){
     if(e.code==='SLOT_FULL'){F.step=1;F.slot=null;draw();err(e.message);return}
     b.disabled=false;b.textContent='Submit '+(B||K?'Booking':'Membership');err(e.message+(e.code?'':' Tapping Submit again is safe.'))}}
@@ -584,8 +638,9 @@ function openAuth(tab,after){AF={tab:tab||'in',after};openDlg();drawAuth()}
 function drawAuth(){
   const d=$('#dbody');
   if(AU){
-    d.innerHTML=X+'<h2>My Account</h2><dl class="sum acc"><dt>Name</dt><dd>'+esc(AU.name)+'</dd><dt>Mobile</dt><dd>'+esc(AU.mobile)+'</dd><dt>HS 369 Membership</dt><dd>'+(isMem()?'✅ Active'+(AU.member.validTill?' · valid till '+esc(AU.member.validTill):'')+'<br><small>Member discounts apply automatically.</small>':(AU.member&&AU.member.reason?'<span style="color:#b43c0c">'+esc(AU.member.reason)+'</span><br><small>Discount starts as soon as our team verifies your payment. For help call 9096522533.</small>':'Not a member'))+'</dd></dl>'+(isMem()||(AU.member&&AU.member.state==='Pending')?'':'<button class="btn full" id="am">Join HS 369 – ₹'+esc((C&&C.MembershipPrice)||369)+'</button>')+'<button class="btn full o2" id="lo">Logout</button>';
+    d.innerHTML=X+'<h2>My Account</h2><dl class="sum acc"><dt>Name</dt><dd>'+esc(AU.name)+'</dd><dt>Mobile</dt><dd>'+esc(AU.mobile)+'</dd><dt>HS 369 Membership</dt><dd>'+(isMem()?'✅ Active'+(AU.member.validTill?' · valid till '+esc(AU.member.validTill):'')+'<br><small>Member discounts apply automatically.</small>':(AU.member&&AU.member.reason?'<span style="color:#b43c0c">'+esc(AU.member.reason)+'</span><br><small>Discount starts as soon as our team verifies your payment. For help call 9096522533.</small>':'Not a member'))+'</dd></dl>'+'<button class="btn full o2" id="mf">👨‍👩‍👧 My Family</button><button class="btn full o2" id="mr">📄 My Reports</button><button class="btn full o2" id="mc">🪪 Membership Card</button>'+(isMem()||(AU.member&&AU.member.state==='Pending')?'':'<button class="btn full" id="am">Join HS 369 – ₹'+esc((C&&C.MembershipPrice)||369)+'</button>')+'<button class="btn full o2" id="lo">Logout</button>';
     if($('#am'))$('#am').onclick=()=>{closeDlg();start('mem')};
+    $('#mf').onclick=openFamily;$('#mr').onclick=openReports;$('#mc').onclick=openCard;
     $('#lo').onclick=()=>{AU=null;saveAU();closeDlg();paintAU()};return}
   const reg=AF.tab==='up';
   d.innerHTML=X+'<h2>'+(reg?'Create your account':'Login')+'</h2><div class="tabs"><button type="button" data-t="in" class="'+(reg?'':'on')+'">Login</button><button type="button" data-t="up" class="'+(reg?'on':'')+'">Register</button></div><form id="af" novalidate>'
@@ -600,8 +655,33 @@ function drawAuth(){
     try{AU=await api(reg?'pRegister':'pLogin',v,true);saveAU();closeDlg();paintAU();if(AF.after)AF.after()}
     catch(x){b.disabled=false;b.textContent=reg?'Create account':'Login';err(x.message)}}}
 $('#lg').onclick=()=>openAuth();
+const BK='<button class="btn full o2" id="bkA">← My Account</button>';
+function openFamily(){const d=$('#dbody');
+  const draw2=()=>{d.innerHTML=X+'<h2>My Family</h2><p class="note">Add your family members once. Age is calculated from the date of birth. You choose who a booking is for, and their reports are kept separately.</p>'+(AU.profiles||[]).map(p=>`<div class="prf"><div><b>${esc(p.name)}</b><small>${famLine(p)}${p.dob?' · DOB '+esc(p.dob):''}</small></div><span><button data-e="${esc(p.id)}">Edit</button>${p.relation==='Self'?'':`<button data-d="${esc(p.id)}">Remove</button>`}</span></div>`).join('')+'<div id="pform"></div><button class="btn full" id="addf">＋ Add family member</button>'+BK;
+    $('#bkA').onclick=drawAuth;$('#addf').onclick=()=>{$('#pform').innerHTML=profileForm(null);wireProfileForm('',draw2)};
+    d.onclick=async e=>{const ed=e.target.closest('[data-e]'),de=e.target.closest('[data-d]');
+      if(ed){const p=AU.profiles.find(x=>x.id===ed.dataset.e);$('#pform').innerHTML=profileForm(p);wireProfileForm(p.id,draw2)}
+      if(de&&confirm('Remove this family member? Their reports stay safe.')){try{AU.profiles=await api('pDelProfile',{id:de.dataset.d},true);saveAU();draw2()}catch(x){alert(x.message)}}}};
+  draw2();api('pProfiles',{},true).then(l=>{AU.profiles=l;saveAU();if($('#addf')&&!$('#pf'))draw2()}).catch(()=>{})}
+function openCard(){const d=$('#dbody'),m=AU.member||{};
+  if(!isMem()){d.innerHTML=X+'<h2>Membership Card</h2><p class="note">'+esc(m.reason||'You are not an HS 369 member yet.')+'</p><button class="btn full" id="am2">Join HS 369 – ₹'+esc((C&&C.MembershipPrice)||369)+'</button>'+BK;$('#bkA').onclick=drawAuth;$('#am2').onclick=()=>{closeDlg();start('mem')};return}
+  const seats=m.seats||1,cov=(AU.profiles||[]).slice(0,seats).map(p=>p.name);
+  d.innerHTML=X+'<h2>Membership Card</h2><div class="mcard"><h3>HEALTH SPACE · HS 369</h3><div class="nm">'+esc(m.name||AU.name)+'</div><small>Member ID</small><b>'+esc(m.id)+'</b><div class="row"><div><small>Valid from '+esc(m.validFrom||'-')+'</small><small>Valid till <b>'+esc(m.validTill||'-')+'</b></small></div><div class="qrb" id="cqr"></div></div></div><p class="note">'+(seats>1?'This plan covers up to '+seats+' persons: ':'Covers: ')+esc(cov.join(', '))+'. Show this card or the QR to our phlebotomist.</p>'+BK;
+  $('#bkA').onclick=drawAuth;if(window.QRCode)new QRCode($('#cqr'),{text:m.id,width:84,height:84})}
+async function openReports(){const d=$('#dbody');d.innerHTML=X+'<h2>My Reports</h2><p class="msg">Loading…</p>';
+  let L;try{L=await api('pReports',{},true)}catch(x){d.innerHTML=X+'<h2>My Reports</h2><p class="err"></p><button class="btn full" id="rt2">Try again</button>'+BK;d.querySelector('.err').textContent=x.message;$('#rt2').onclick=openReports;$('#bkA').onclick=drawAuth;return}
+  let sel='';const names=[...new Set(L.map(r=>r.profile))],paint2=()=>{const v=L.filter(r=>!sel||r.profile===sel);
+    d.innerHTML=X+'<h2>My Reports</h2><p class="note">🔒 Only you can open these. Reports are never shared by a public link.</p>'+(names.length>1?'<div class="rchips"><button data-p=""'+(sel?'':' class="on"')+'>All</button>'+names.map(n=>`<button data-p="${esc(n)}"${sel===n?' class="on"':''}>${esc(n)}</button>`).join('')+'</div>':'')
+      +(v.map(r=>`<div class="prf"><div><b>${esc(r.title)}</b><small>${esc(r.profile)} · ${esc(r.date)} · ${r.kind==='Old'?'Old report':'New'}${r.orderId?' · '+esc(r.orderId):''}</small></div><span id="rs${esc(r.id)}"><button data-v="${esc(r.id)}">View</button></span></div>`).join('')||'<p class="note">No reports yet. New reports appear here and we also send them on WhatsApp.</p>')+BK;
+    $('#bkA').onclick=drawAuth;
+    d.onclick=async e=>{const p=e.target.closest('[data-p]');if(p){sel=p.dataset.p;paint2();return}
+      const b=e.target.closest('[data-v]');if(!b)return;b.disabled=true;b.textContent='Opening…';
+      try{const r=await api('pReportFile',{id:b.dataset.v},true),blob=await (await fetch(r.dataUrl)).blob(),u=URL.createObjectURL(blob);
+        b.parentNode.innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+u+'" download="'+esc(r.name)+'">Open PDF</a>';setTimeout(()=>URL.revokeObjectURL(u),300000)}
+      catch(x){b.disabled=false;b.textContent='View';alert(x.message)}}};
+  paint2()}
 /* ===== Event / quick sign-up (QR: ?src=ncf26#lead) ===== */
-const LSRC=(new URLSearchParams(location.search).get('src')||'website').toLowerCase();
+const LSRC=((new URLSearchParams(location.search).get('src')||'website')+(new URLSearchParams(location.search).get('utm_campaign')?'_'+new URLSearchParams(location.search).get('utm_campaign'):'')).toLowerCase().replace(/[^a-z0-9_\-]/g,'').slice(0,30);
 function openLead(){openDlg();const d=$('#dbody');
   d.innerHTML=X+'<h2>Get your Health Space offer</h2><p class="note">Share your details and we will send you the offer. It takes 20 seconds.</p><form id="lf" novalidate><label>Your Name<input name="name" autocomplete="name"></label><label>Mobile Number<input name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel"></label><label>I am interested in<select name="interest"><option>Health packages</option><option>HS 369 membership</option><option>Single tests</option><option>Supplements</option><option>Home collection</option></select></label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="consent" style="width:auto;margin-top:4px"> <span>I agree that Health Space may contact me by call or WhatsApp about offers and services.</span></label><p class="err" id="lerr"></p><button class="btn full">Submit</button></form>';
   $('#lf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),b=$('#lf .btn'),er=m=>$('#lerr').textContent=m;
@@ -615,6 +695,8 @@ if(/[?&]src=/.test(location.search)||location.hash==='#lead')setTimeout(()=>{try
 window.addEventListener('hashchange',()=>{if(location.hash==='#lead')openLead()});
 
 if(AU)api('pMe',{},true).then(m=>{AU=Object.assign(AU,m);saveAU();paintAU()}).catch(()=>{});
+const netBar=()=>{$('#net').hidden=navigator.onLine!==false};window.addEventListener('offline',netBar);window.addEventListener('online',netBar);netBar();
+setTimeout(()=>{if(!/[?&]src=/.test(location.search)&&location.hash!=='#lead')draftAsk()},900);
 
 /* ===== Home banners (swipe) — put your own image in a slide with img:'banner1.jpg' ===== */
 const BANNERS=[
