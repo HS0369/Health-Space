@@ -102,7 +102,7 @@ input,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line)
 .bs h2{font-size:clamp(1.45rem,5.6vw,2.4rem);line-height:1.15;margin:0}.bs p{margin:0;opacity:.96}
 .bs .ic{position:absolute;right:14px;bottom:26px;font-size:clamp(3.4rem,16vw,6.5rem);opacity:.92;max-width:none;z-index:0}
 .bs .btn{background:#fff;color:#2b3990;margin-top:6px;padding:10px 18px}
-.bs.g0{background-image:linear-gradient(120deg,#1a1033,#5b2a86 55%,#f15a24)}.bs.g1{background-image:linear-gradient(120deg,#0b4fa8,#0aa5d6)}.bs.g2{background-image:linear-gradient(120deg,#0a6e4a,#27b57a)}.bs.g3{background-image:linear-gradient(120deg,#2b3990,#0a8fd1)}
+.bs.g0{background-image:linear-gradient(120deg,#1a1033,#5b2a86 55%,#f15a24)}.bs.g1{background-image:linear-gradient(120deg,#0b4fa8,#0aa5d6)}.bs.g2{background-image:linear-gradient(120deg,#0a6e4a,#27b57a)}.bs.g3{background-image:linear-gradient(120deg,#2b3990,#0a8fd1)}.bs.g4{background-image:linear-gradient(120deg,#b4231a,#f2780c 60%,#ffb703)}
 .bt{display:inline-block;background:#ffd34d;color:#3a2a00;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.78rem}
 .bd{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:2}.bd i{width:8px;height:8px;border-radius:99px;background:#ffffff77;transition:.2s}.bd i.on{background:#fff;width:22px}
 .intro{background:#fff;text-align:center;padding:18px 0 6px}.intro h1{font-size:clamp(1.25rem,4.4vw,1.9rem);margin:0 0 4px;color:var(--navy)}.intro p{margin:0 0 10px;color:var(--mut);font-size:.92rem}
@@ -237,7 +237,7 @@ async function api(action,data={},post=false){
   try{j=await r.json()}catch(e){throw new Error('Server sent an invalid response. Check the Apps Script deployment URL and that access is set to "Anyone". Test link: '+CFG.API+'?action=ping')}
   if(!j.ok){if(j.code==='NOT_FOUND')j.error='Our service is being updated. Please try again in a few minutes.';if(AU&&(j.code==='AUTH'||j.code==='SESSION_EXPIRED')){AU=null;saveAU();paintAU();j.error='Your login expired. Please login again.'}throw Object.assign(new Error(j.error||'Request failed'),{code:j.code})}
   return j.data}
-async function cfg(){if(!C){C=await api('config');$('#mp').textContent=inr(C.MembershipPrice||369)}return C}
+async function cfg(){if(!C){C=await api('config');$('#mp').textContent=inr(C.MembershipPrice||369);if(window.bnRender||typeof bnRender==='function')try{bnRender()}catch(e){}}return C}
 
 function section(id,action,render){
   const el=$('#'+id),run=async()=>{el.innerHTML='<p class="msg">Loading…</p>';
@@ -708,14 +708,16 @@ const BANNERS=[
  {g:2,h:'Reports in 6 hours*',p:'Fast, accurate reports from trusted lab partners. *Reporting time varies by test.',b:'See Health Packages',a:'#packages',ic:'⚡'},
  {g:3,h:'Sample Collection by Expert, Trained Technicians',p:'Experienced phlebotomists who make it quick and comfortable.',b:'Know more',a:'svc:home',ic:'🧑‍⚕️'}];
 function bnGo(a){if(a==='mem')start('mem');else if(a==='custom')start('custom');else if(a[0]==='#')location.hash=a;else if(a.startsWith('svc:'))svcOpen(a.slice(4))}
-(function(){const el=$('#bn'),dots=$('#bd');
-  el.innerHTML=BANNERS.map((s,i)=>`<div class="bs g${s.g}"${s.img?` style="background-image:linear-gradient(90deg,#000a,#0003),url('${esc(encodeURI(SUPP_BASE+s.img))}')"`:''}>${s.tag?`<span class="bt">${esc(s.tag)}</span>`:''}<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p><button class="btn" data-a="${esc(s.a)}">${esc(s.b)} ›</button><div class="ic" aria-hidden="true">${s.ic}</div></div>`).join('');
-  dots.innerHTML=BANNERS.map(()=>'<i></i>').join('');
-  let cur=0,t;const mark=()=>{cur=Math.round(el.scrollLeft/el.clientWidth);dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===cur))};
+let BT;
+function bnRender(){const el=$('#bn'),dots=$('#bd'),BL=(C&&+C.FirstBookingOff>0?[{g:4,tag:'NEW PATIENT OFFER',h:'First booking? ₹'+C.FirstBookingOff+' OFF',p:'On orders of ₹'+(C.FirstBookingMin||500)+'+ · applied automatically at checkout',b:'Book Home Collection',a:'custom',ic:'🎉'}]:[]).concat(BANNERS);
+  el.innerHTML=BL.map((s,i)=>`<div class="bs g${s.g}"${s.img?` style="background-image:linear-gradient(90deg,#000a,#0003),url('${esc(encodeURI(SUPP_BASE+s.img))}')"`:''}>${s.tag?`<span class="bt">${esc(s.tag)}</span>`:''}<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p><button class="btn" data-a="${esc(s.a)}">${esc(s.b)} ›</button><div class="ic" aria-hidden="true">${s.ic}</div></div>`).join('');
+  dots.innerHTML=BL.map(()=>'<i></i>').join('');
+  let cur=0;clearInterval(BT);const mark=()=>{cur=Math.round(el.scrollLeft/el.clientWidth);dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===cur))};
   el.onscroll=mark;mark();
   el.onclick=e=>{const b=e.target.closest('[data-a]');if(b)bnGo(b.dataset.a)};
-  const auto=()=>{clearInterval(t);t=setInterval(()=>{el.scrollTo({left:((cur+1)%BANNERS.length)*el.clientWidth,behavior:'smooth'})},5000)};
-  ['touchstart','pointerdown','wheel'].forEach(ev=>el.addEventListener(ev,()=>clearInterval(t),{passive:true}));auto()})();
+  const auto=()=>{clearInterval(BT);BT=setInterval(()=>{el.scrollTo({left:((cur+1)%BL.length)*el.clientWidth,behavior:'smooth'})},5000)};
+  if(!el.dataset.w){el.dataset.w=1;['touchstart','pointerdown','wheel'].forEach(ev=>el.addEventListener(ev,()=>clearInterval(BT),{passive:true}))}auto()}
+bnRender();
 
 /* ===== Service information windows (with Close) ===== */
 const closeInfo=()=>{const d=$('#info');d.close?d.close():d.removeAttribute('open')};
