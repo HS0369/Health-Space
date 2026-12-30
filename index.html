@@ -237,7 +237,12 @@ async function api(action,data={},post=false){
   try{j=await r.json()}catch(e){throw new Error('Server sent an invalid response. Check the Apps Script deployment URL and that access is set to "Anyone". Test link: '+CFG.API+'?action=ping')}
   if(!j.ok){if(j.code==='NOT_FOUND')j.error='Our service is being updated. Please try again in a few minutes.';if(AU&&(j.code==='AUTH'||j.code==='SESSION_EXPIRED')){AU=null;saveAU();paintAU();j.error='Your login expired. Please login again.'}throw Object.assign(new Error(j.error||'Request failed'),{code:j.code})}
   return j.data}
-async function cfg(){if(!C){C=await api('config');$('#mp').textContent=inr(C.MembershipPrice||369);if(window.bnRender||typeof bnRender==='function')try{bnRender()}catch(e){}}return C}
+const memStart=()=>start('mem',null,C&&C.EventPrice?C.EventCode:'');
+function mpRender(){const base=+C.MembershipPrice||369,ev=+C.EventPrice||0;
+  $('#mp').innerHTML=ev?inr(ev)+' <s style="opacity:.65;font-size:.55em">'+inr(base)+'</s>':inr(base);
+  let n=$('#mpo');if(!n){n=document.createElement('p');n.id='mpo';n.style.cssText='margin:0 0 6px;font-weight:700;color:#ffd34d';$('#mp').closest('.big').after(n)}
+  n.textContent=ev?'🎉 Special offer price till '+C.EventTill+' — applied automatically':''}
+async function cfg(){if(!C){C=await api('config');mpRender();if(window.bnRender||typeof bnRender==='function')try{bnRender()}catch(e){}}return C}
 
 function section(id,action,render){
   const el=$('#'+id),run=async()=>{el.innerHTML='<p class="msg">Loading…</p>';
@@ -254,7 +259,7 @@ const slide=n=>{const e=$('#tms');e.scrollBy({left:n*e.clientWidth*.9,behavior:'
 $('#soc').innerHTML=Object.entries(CFG.social).filter(([,u])=>u).map(([k,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
 $('.burger').onclick=()=>$('nav').classList.toggle('open');
 document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
-$('#buym').onclick=()=>start('mem');$('#mlogin').onclick=()=>openAuth();$('#hb').onclick=()=>start('custom');
+$('#buym').onclick=()=>memStart();$('#mlogin').onclick=()=>openAuth();$('#hb').onclick=()=>start('custom');
 cfg().catch(()=>{});
 
 /* ===== Booking + membership flow ===== */
@@ -642,7 +647,7 @@ function drawAuth(){
   const d=$('#dbody');
   if(AU){
     d.innerHTML=X+'<h2>My Account</h2><dl class="sum acc"><dt>Name</dt><dd>'+esc(AU.name)+'</dd><dt>Mobile</dt><dd>'+esc(AU.mobile)+'</dd><dt>HS 369 Membership</dt><dd>'+(isMem()?'✅ Active'+(AU.member.validTill?' · valid till '+esc(AU.member.validTill):'')+'<br><small>Member discounts apply automatically.</small>':(AU.member&&AU.member.reason?'<span style="color:#b43c0c">'+esc(AU.member.reason)+'</span><br><small>Discount starts as soon as our team verifies your payment. For help call 9096522533.</small>':'Not a member'))+'</dd></dl>'+'<button class="btn full o2" id="mf">👨‍👩‍👧 My Family</button><button class="btn full o2" id="mr">📄 My Reports</button><button class="btn full o2" id="mc">🪪 Membership Card</button>'+(isMem()||(AU.member&&AU.member.state==='Pending')?'':'<button class="btn full" id="am">Join HS 369 – ₹'+esc((C&&C.MembershipPrice)||369)+'</button>')+'<button class="btn full o2" id="lo">Logout</button>';
-    if($('#am'))$('#am').onclick=()=>{closeDlg();start('mem')};
+    if($('#am'))$('#am').onclick=()=>{closeDlg();memStart()};
     $('#mf').onclick=openFamily;$('#mr').onclick=openReports;$('#mc').onclick=openCard;
     $('#lo').onclick=()=>{AU=null;saveAU();closeDlg();paintAU()};return}
   const reg=AF.tab==='up';
@@ -667,7 +672,7 @@ function openFamily(){const d=$('#dbody');
       if(de&&confirm('Remove this family member? Their reports stay safe.')){try{AU.profiles=await api('pDelProfile',{id:de.dataset.d},true);saveAU();draw2()}catch(x){alert(x.message)}}}};
   draw2();api('pProfiles',{},true).then(l=>{AU.profiles=l;saveAU();if($('#addf')&&!$('#pf'))draw2()}).catch(()=>{})}
 function openCard(){const d=$('#dbody'),m=AU.member||{};
-  if(!isMem()){d.innerHTML=X+'<h2>Membership Card</h2><p class="note">'+esc(m.reason||'You are not an HS 369 member yet.')+'</p><button class="btn full" id="am2">Join HS 369 – ₹'+esc((C&&C.MembershipPrice)||369)+'</button>'+BK;$('#bkA').onclick=drawAuth;$('#am2').onclick=()=>{closeDlg();start('mem')};return}
+  if(!isMem()){d.innerHTML=X+'<h2>Membership Card</h2><p class="note">'+esc(m.reason||'You are not an HS 369 member yet.')+'</p><button class="btn full" id="am2">Join HS 369 – ₹'+esc((C&&C.MembershipPrice)||369)+'</button>'+BK;$('#bkA').onclick=drawAuth;$('#am2').onclick=()=>{closeDlg();memStart()};return}
   const seats=m.seats||1,cov=(AU.profiles||[]).slice(0,seats).map(p=>p.name);
   d.innerHTML=X+'<h2>Membership Card</h2><div class="mcard"><h3>HEALTH SPACE · HS 369</h3><div class="nm">'+esc(m.name||AU.name)+'</div><small>Member ID</small><b>'+esc(m.id)+'</b><div class="row"><div><small>Valid from '+esc(m.validFrom||'-')+'</small><small>Valid till <b>'+esc(m.validTill||'-')+'</b></small></div><div class="qrb" id="cqr"></div></div></div><p class="note">'+(seats>1?'This plan covers up to '+seats+' persons: ':'Covers: ')+esc(cov.join(', '))+'. Show this card or the QR to our phlebotomist.</p>'+BK;
   $('#bkA').onclick=drawAuth;if(window.QRCode)new QRCode($('#cqr'),{text:m.id,width:84,height:84})}
@@ -707,9 +712,9 @@ const BANNERS=[
  {g:1,h:'Home Sample Collection',p:'Safe, hygienic sample collection at your doorstep in Nashik.',b:'Book Home Collection',a:'custom',ic:'🏠'},
  {g:2,h:'Reports in 6 hours*',p:'Fast, accurate reports from trusted lab partners. *Reporting time varies by test.',b:'See Health Packages',a:'#packages',ic:'⚡'},
  {g:3,h:'Sample Collection by Expert, Trained Technicians',p:'Experienced phlebotomists who make it quick and comfortable.',b:'Know more',a:'svc:home',ic:'🧑‍⚕️'}];
-function bnGo(a){if(a==='mem')start('mem');else if(a==='custom')start('custom');else if(a[0]==='#')location.hash=a;else if(a.startsWith('svc:'))svcOpen(a.slice(4))}
+function bnGo(a){if(a==='mem')memStart();else if(a==='custom')start('custom');else if(a[0]==='#')location.hash=a;else if(a.startsWith('svc:'))svcOpen(a.slice(4))}
 let BT;
-function bnRender(){const el=$('#bn'),dots=$('#bd'),BL=(C&&+C.FirstBookingOff>0?[{g:4,tag:'NEW PATIENT OFFER',h:'First booking? ₹'+C.FirstBookingOff+' OFF',p:'On orders of ₹'+(C.FirstBookingMin||500)+'+ · applied automatically at checkout',b:'Book Home Collection',a:'custom',ic:'🎉'}]:[]).concat(BANNERS);
+function bnRender(){const el=$('#bn'),dots=$('#bd'),BL=(C&&+C.EventPrice>0?[{g:0,tag:'SPECIAL OFFER',h:'HS 369 Membership — just ₹'+C.EventPrice+' (was ₹'+(C.MembershipPrice||369)+')',p:'Offer valid till '+C.EventTill+' · 25% OFF tests · 10% OFF packages · 25% OFF supplements',b:'Join HS 369 at ₹'+C.EventPrice,a:'mem',ic:'💎'}]:[]).concat(C&&+C.FirstBookingOff>0?[{g:4,tag:'NEW PATIENT OFFER',h:'First booking? ₹'+C.FirstBookingOff+' OFF',p:'On orders of ₹'+(C.FirstBookingMin||500)+'+ · applied automatically at checkout',b:'Book Home Collection',a:'custom',ic:'🎉'}]:[]).concat(BANNERS);
   el.innerHTML=BL.map((s,i)=>`<div class="bs g${s.g}"${s.img?` style="background-image:linear-gradient(90deg,#000a,#0003),url('${esc(encodeURI(SUPP_BASE+s.img))}')"`:''}>${s.tag?`<span class="bt">${esc(s.tag)}</span>`:''}<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p><button class="btn" data-a="${esc(s.a)}">${esc(s.b)} ›</button><div class="ic" aria-hidden="true">${s.ic}</div></div>`).join('');
   dots.innerHTML=BL.map(()=>'<i></i>').join('');
   let cur=0;clearInterval(BT);const mark=()=>{cur=Math.round(el.scrollLeft/el.clientWidth);dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===cur))};
@@ -725,7 +730,7 @@ function openInfo(html){$('#ibody').innerHTML='<button class="x" onclick="closeI
   const d=$('#info');if(!d.open)d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0}
 $('#info').addEventListener('click',e=>{if(e.target===e.currentTarget)return closeInfo();
   const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();const k=g.dataset.go;closeInfo();
-  if(k==='custom')start('custom');else if(k==='mem')start('mem');else if(k==='pk')location.hash='#packages';
+  if(k==='custom')start('custom');else if(k==='mem')memStart();else if(k==='pk')location.hash='#packages';
   else if(k==='login')openAuth();else if(g.dataset.bk!==undefined)start('book',PKG[+g.dataset.bk])});
 const AW=[['Fasting before blood tests','Tests like fasting sugar and lipid profile usually need 8–12 hours of fasting (plain water is fine). Tell us when booking and we will guide you.'],
  ['HbA1c: your 3-month sugar average','HbA1c reflects your average blood sugar over roughly the last 3 months, which helps in tracking diabetes control.'],
