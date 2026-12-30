@@ -345,15 +345,18 @@ const priceHtml=()=>{const q=F.q,B=F.kind==='book';if(!q)return'';
   let h='';
   if(B){if(q.persons>1)h+=`${inr(q.unit)} × ${q.persons} persons = ${inr(q.subtotal)}<br>`;
     if(q.groupDiscount>0)h+=`Group discount (${q.groupPct}%): <b>− ${inr(q.groupDiscount)}</b><br>`;
-    if(q.memberDiscount>0)h+=`HS 369 member extra (${q.memberPct}%): <b>− ${inr(q.memberDiscount)}</b><br>`}
-  else if(q.discount>0)h+=`Subtotal ${inr(q.subtotal)}<br>HS 369 member discount${q.discountPct?' ('+q.discountPct+'%)':''}: <b>− ${inr(q.discount)}</b><br>`;
+    if(q.memberDiscount>0)h+=`HS 369 member extra (${q.memberPct}%): <b>− ${inr(q.memberDiscount)}</b><br>`;
+    if(q.firstOff>0)h+=`🎉 First booking offer: <b>− ${inr(q.firstOff)}</b><br>`}
+  else{const md=q.discount-(q.firstOff||0);if(md>0||q.firstOff>0)h+=`Subtotal ${inr(q.subtotal)}<br>`;if(md>0)h+=`HS 369 member discount${q.discountPct?' ('+q.discountPct+'%)':''}: <b>− ${inr(md)}</b><br>`;if(q.firstOff>0)h+=`🎉 First booking offer: <b>− ${inr(q.firstOff)}</b><br>`}
   h+=`<b>${inr(q.total)}</b>`;
   if(!B&&(((F.v.tests||'').trim())||F.rx))h+='<br><small>+ other tests / prescription (price to be confirmed)</small>';
   return h};
 const useP=()=>!!(AU&&(AU.profiles||[]).length);
 const pidNames=()=>(F.pids||[]).map(id=>((AU&&AU.profiles)||[]).find(p=>p.id===id)).filter(Boolean).map(p=>p.name);
 const famLine=p=>esc(p.relation)+(p.ageText?' · '+esc(p.ageText):'');
-const whoBlock=()=>{if(!useP())return F.kind==='book'?personsBlock():'';
+const firstNote=()=>C&&+C.FirstBookingOff>0?`<p class="note">🎉 First booking? <b>₹${esc(C.FirstBookingOff)} OFF</b> on orders of ₹${esc(C.FirstBookingMin||500)}+ (applied automatically).</p>`:'';
+const whoBlock=()=>firstNote()+whoBlock0();
+const whoBlock0=()=>{if(!useP())return F.kind==='book'?personsBlock():'';
   const L=AU.profiles||[],sel=new Set(F.pids||[]),multi=F.kind==='book';
   return `<div class="who"><b>${multi?'Who is this for? (select one or more)':'Who is this for?'}</b>${L.map(p=>`<label><input type="${multi?'checkbox':'radio'}" name="pfr" class="pfc" value="${esc(p.id)}"${sel.has(p.id)?' checked':''}> <span>${esc(p.name)} <small>${famLine(p)}</small></span></label>`).join('')||'<p class="note">Add a family member below.</p>'}
   <button type="button" class="mini" id="addp">＋ Add family member</button><div id="pform"></div></div>${multi?'<p class="note">2 or more persons (1+1): <b>10% OFF</b>. HS 369 member prices apply to the member (a corporate plan covers its listed persons).</p>':''}`};
