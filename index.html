@@ -155,6 +155,9 @@ h2.t:after{content:"";display:block;width:46px;height:4px;border-radius:4px;back
 .rchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rchips button{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}.rchips button.on{background:var(--blue);color:#fff}
 .mcard{background:linear-gradient(135deg,#0b5f8a,#1e88e5 60%,#42a5f5);color:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 6px 18px rgba(11,95,138,.35)}.mcard h3{margin:0;font-size:1.05rem;letter-spacing:.5px}.mcard .nm{font-size:1.25rem;font-weight:700;margin:12px 0 2px}.mcard .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.mcard small{opacity:.85;display:block}.mcard .qrb{background:#fff;border-radius:8px;padding:6px;line-height:0}
 #net{position:fixed;left:0;right:0;top:0;background:#b43c0c;color:#fff;text-align:center;padding:7px 10px;font-size:.88rem;z-index:200}#net[hidden]{display:none}#rsm{position:fixed;left:10px;right:10px;bottom:10px;background:#0b5f8a;color:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;z-index:90;font-size:.9rem}#rsm button{border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:600;cursor:pointer}
+.insg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.insg button{border:1px solid #e6ecf6;background:#fff;border-radius:16px;padding:16px 10px;font:inherit;font-weight:700;color:var(--navy);cursor:pointer;box-shadow:0 8px 26px #1c234012}.insg i{display:block;font-style:normal;font-size:1.8rem;margin-bottom:4px}
+[data-ins][hidden],#dlg label[hidden]{display:none!important}#if select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;font-weight:400;background:#fff}#if label{margin-top:10px}
+nav a{white-space:nowrap}@media(min-width:861px) and (max-width:1300px){nav{gap:13px}nav a{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -162,7 +165,7 @@ h2.t:after{content:"";display:block;width:46px;height:4px;border-radius:4px;back
 <header><div class="w bar">
   <button class="burger" aria-label="Menu">☰</button>
   <a class="brand" href="#home"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABVCAMAAAC2ExxlAAAAkFBMVEUAAABJyPXyWyTy9vXFFwezFwrsimfxdkyZ2eym7PWv3ezmtafoo42K1/D6rKz6dnZ29vY9yfPb2dnxsG92uPv/BAQA//+5dHSKVlz/dBFqsdTqxrdttrZ1kqqwsP/mlXe4Kioyuv+qqqrvnYMAf/9/f38AAP9+0+2xYxWxsWMftLR/AAB9d42dm6H//wD//6GY4WH+AAAAMHRSTlMA/v4S/v7r/KEFZWie1gUCA/xKBAMBAQP+Av5XA/8DtAMDA9MCAgGrAwMDAv/+AQS6ULylAAAEhUlEQVR42q1a2ZaiQAwNRAuUVRR7bB177559/v/vpgBHWQrI0vXQD30O5JrcmxRJAEbPew4YekkSIuxAejDdppnw2ROsveas4Qll77ir/2aip1dX+54XAuSSdxwAi+hozaPOvkWAcOa/I4PIBH5gYoSUb3/ltU+C9l98+4FfH4OwZXIH0PP6CJhU3F7tWwRHKDnPvr1j4vVPATmy+IfG91sIDvSncQ+hNzxr+JFzfNiy7/tBTKcintBlvxYD9R3ZAV98v4uATMUVuO1vPHJOKkuI/f55Qcg09jliyCAOBgCIYugmgMFBSkpKWwLoICBQ8TQQ4ICKs3n5bsQ+hYqn6d9PomLaE0DnWCo+sxKQm4pTRMjKCfs1Ee5Gn7UFOPHmzyQCLDH2p44pRuU4mgA4YnALoIfALQb8ATT7FkEBqz+zFYDpg/1unoBtMbwjSwAdBJG9KnATQJ+Ka9g/z1aAUQTHYRRY9msq/h0QgWq/jkJPCzuufQcV8UC1X/ugw4PzfAJwImjXpj9biH3yMfgTlfb7l5SMRMBbTmzVRmICcorhmpeZ9v0gugYBdzYBbST2rRjwgiAFOgH+B6FsiLg/kxOQmwhnlgBu5+GihEqAGxWCE7yV/SsYJQjNBQWFBOzk5ZIjgJsLsEqIOykBO1SU2PeD474KQKEJwAUBTwAtKQKi0gEN+N8i+9XtZMVPwQ4A919kAIIjPMGH1v8WAyxlAOoYePrzVWrfN6DJQTf7CzmAT3DA/VLsgE8BcP9F7gA/0Gqgtq8CoKbAr+VCbt8CSPQEVDjAckBvfyGnoB5ARUCNA+yVQAfA2tcwwPcjUNpXArBXEq0AtBEAJQHVEQBVBl4slyoH2OuAPA9UAqgAaBwQ20tpqCPgQueAEsW1oLa/XCgd8Ci+j3xtBKB0QPV1iAoB6LKg/TasP4xCmQDqo3LAAzazJJQKoNLAQhUAbFqj/Fvx74aAqjpoFfC9aQ3s+Too4BIAuQNM+r85IPgysp6LAx0D2h2iFZcFBeAjRIEqC0ftHtmOJ4R1NTC4AwwUGqwzUGtExXFBiHVbyiKIxb//BR+x26IsGO2QV7z0JCGKjSIDdrv05Cb1bdyAP0HQFmrs/+23aYk02Hid3ujz1saB3ZhwtsotDQh9uqpBvesPZyLDrgCZeFQSDrrT9l2FYdpPx4Y1IVEAXd9lvDDEuMXRcVU4S8DcOSMDehgecHzihq/Tt6PEEsU9JPpGDoPBqYkfPk0iWI/Pqb4Rw2DmxtfjZWEzZb8OAwGBJeD3mZnruBjC6bE5HuaJYO3Pj67PTgSbcQK0BDmXFmPq+oArJRFm5pUagukKSNp+yPcOKpJm9lBOhcFewagbVUMxrIkrPDYMLyIBzlBxTV4hsrXBXaINb5Vp1UGQMFaY0J0WRyvABIIrFRPM3xgbUI8ONZAEOJBjeK0Ab6xH02FajIG/0YdWDB/NrgJ3E+65H4aYs0TVrk3VN4NkEw/L7hYXHmQrjavXeqIlebR9VzMI0pVKyHPhIuVNDYER7BJ+xsGqRBvzEOFMBfwHle5Q21DVB9QAAAAASUVORK5CYII=" width="51" height="34" alt="Health Space logo">Health<span style="font-weight:400">Space</span></a>
-  <nav><a href="#home">Home</a><a href="#membership">HS 369</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#supplements">Supplements</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#home">Home</a><a href="#membership">HS 369</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#supplements">Supplements</a><a href="#insurance" data-ins>Insurance</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
   <a class="hb call" href="tel:9096522533" aria-label="Call us"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a><button class="hb login" id="lg" type="button" aria-label="Login"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span id="lgt">Login</span></button>
 </div></header>
 
@@ -198,6 +201,11 @@ h2.t:after{content:"";display:block;width:46px;height:4px;border-radius:4px;back
 <div id="spc" class="cats"></div><div id="sp" class="grid"></div>
 <p class="note c" style="margin-top:14px">Nutritional supplements are not intended to diagnose, treat, cure or prevent any disease. Product details are as provided by the manufacturer, Netsurf.</p></div></section>
 
+<section id="insurance" data-ins><div class="w"><h2 class="t">Insurance Help</h2><p class="sub">New policy, renewal or quote comparison. Choose a type and we will call you.</p>
+<div id="insg" class="insg"></div>
+<p class="c" style="margin-top:16px"><button class="btn" id="insb" type="button">Send Insurance Inquiry</button></p>
+<p class="note c" id="insn"></p></div></section>
+
 <section id="reviews" style="background:var(--bg)"><div class="w"><h2 class="t">What Our Customers Say</h2><p class="sub">Real feedback from our patients</p>
 <div id="tms" class="slider"></div>
 <div class="arrows"><button aria-label="Previous" onclick="slide(-1)">‹</button><button aria-label="Next" onclick="slide(1)">›</button></div></div></section>
@@ -207,7 +215,7 @@ h2.t:after{content:"";display:block;width:46px;height:4px;border-radius:4px;back
 
 <footer id="contact"><div class="w grid">
   <div><h4>Health Space Healthcare Services</h4><p>We Deliver Better Health, Every Day.</p><div class="soc" id="soc"></div></div>
-  <div><h4>Services</h4><p>Home Sample Collection</p><p>Blood Tests</p><p>Health Checkup Packages</p><p>Corporate Health Camps</p><p>Diagnostic Services</p></div>
+  <div><h4>Services</h4><p>Home Sample Collection</p><p>Blood Tests</p><p>Health Checkup Packages</p><p>Corporate Health Camps</p><p>Diagnostic Services</p><p data-ins>Insurance Help</p></div>
   <div><h4>Contact</h4><p>📍 Shop No. 2073, Roongta Shopping Hub, Opp. Opel Blue Hospital, Indira Nagar, Nashik.</p><p>📞 <a href="tel:9096522533">9096522533</a></p><p>✉️ <a href="mailto:healthspacensk@gmail.com">healthspacensk@gmail.com</a></p></div>
 </div><div class="w copy">© 2026 Health Space Healthcare Services, Nashik. All rights reserved.</div></footer>
 
@@ -242,7 +250,7 @@ function mpRender(){const base=+C.MembershipPrice||369,ev=+C.EventPrice||0;
   $('#mp').innerHTML=ev?inr(ev)+' <s style="opacity:.65;font-size:.55em">'+inr(base)+'</s>':inr(base);
   let n=$('#mpo');if(!n){n=document.createElement('p');n.id='mpo';n.style.cssText='margin:0 0 6px;font-weight:700;color:#ffd34d';$('#mp').closest('.big').after(n)}
   n.textContent=ev?'🎉 Special offer price till '+C.EventTill+' — applied automatically':''}
-async function cfg(){if(!C){C=await api('config');mpRender();if(window.bnRender||typeof bnRender==='function')try{bnRender()}catch(e){}}return C}
+async function cfg(){if(!C){C=await api('config');mpRender();try{insRender()}catch(e){}if(window.bnRender||typeof bnRender==='function')try{bnRender()}catch(e){}}return C}
 
 function section(id,action,render){
   const el=$('#'+id),run=async()=>{el.innerHTML='<p class="msg">Loading…</p>';
@@ -699,22 +707,46 @@ function openLead(){openDlg();const d=$('#dbody');
       d.innerHTML=X+'<h2>Thank you! 🎉</h2><p>We have your details.</p>'+(r.code?`<div class="hint" style="text-align:center;font-size:1.05rem"><b>Your offer code: ${esc(r.code)}</b><br>Join HS 369 for just <b>${inr(r.price)}</b> (valid till ${esc(r.till)})</div><button class="btn full" id="lj">Join HS 369 now</button>`:'<p>Our team will contact you soon.</p>')+'<button class="btn full o2" onclick="closeDlg()">Close</button>';
       const j=$('#lj');if(j)j.onclick=()=>{closeDlg();start('mem',null,r.code)}}
     catch(x){b.disabled=false;b.textContent='Submit';er(x.message)}}}
-if(/[?&]src=/.test(location.search)||location.hash==='#lead')setTimeout(()=>{try{openLead()}catch(e){}},700);
+if((/[?&]src=/.test(location.search)&&!/^#insurance/.test(location.hash))||location.hash==='#lead')setTimeout(()=>{try{openLead()}catch(e){}},700);
 window.addEventListener('hashchange',()=>{if(location.hash==='#lead')openLead()});
+
+/* ===== Insurance inquiry (direct link: #insurance-form). Types, companies, advisor name and code come from the Settings tab ===== */
+const INS0={on:true,types:['Health','Car','Two-wheeler','Commercial vehicle','Personal accident','Travel','Home','Shop / Business'],companies:['IndusInd General Insurance','Other company','Not sure - please suggest'],advisor:'',code:''},
+  insC=()=>(C&&C.Insurance)||INS0,
+  insIc=t=>/health|medi/i.test(t)?'🩺':/two|bike|scoot/i.test(t)?'🛵':/commercial|truck/i.test(t)?'🚚':/car|motor|vehicle/i.test(t)?'🚗':/accident/i.test(t)?'🦺':/travel/i.test(t)?'✈️':/home|house/i.test(t)?'🏠':/shop|business/i.test(t)?'🏪':'🛡️',
+  insVeh=t=>/car|wheeler|vehicle|motor|bike|truck/i.test(t),insHl=t=>/health|medi|accident/i.test(t);
+function insRender(){const c=insC();document.querySelectorAll('[data-ins]').forEach(e=>e.hidden=!c.on);
+  $('#insg').innerHTML=c.types.map(t=>`<button type="button" data-it="${esc(t)}"><i aria-hidden="true">${insIc(t)}</i>${esc(t)}</button>`).join('');
+  $('#insn').textContent=(c.advisor?'Insurance advisor: '+c.advisor+(c.code?' · Code: '+c.code:'')+'. ':c.code?'Advisor code: '+c.code+'. ':'')+'Insurance is the subject matter of solicitation. Policies are issued by the insurance company, not by Health Space.'}
+function openIns(type){const c=insC();if(!c.on)return;openDlg();const d=$('#dbody'),op=(l,s)=>l.map(x=>`<option${x===s?' selected':''}>${esc(x)}</option>`).join('');
+  d.innerHTML=X+'<h2>Insurance Inquiry</h2><p class="note">Share a few details and we will call you with options.</p><form id="if" novalidate><label>Insurance type<select name="type"><option value="">Select</option>'+op(c.types,type)+'</select></label><label>What do you need?<select name="need">'+op(['New policy','Renewal','Compare quotes','Claim help'])+'</select></label><label id="iex" hidden>Current policy expiry date (optional)<input name="expiry" type="date"></label><label id="ivh" hidden>Vehicle number (optional)<input name="vehicle" maxlength="13" autocapitalize="characters" placeholder="MH15AB1234"></label><label id="icv" hidden>Who should be covered?<select name="cover">'+op(['Only me','Me and spouse','Family with children','Parents','Employees / group'])+'</select></label><label>Preferred company<select name="company">'+op(c.companies)+'</select></label><label>Your Name<input name="name" autocomplete="name" value="'+esc(AU?AU.name:'')+'"></label><label>Mobile Number<input name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" value="'+esc(AU?AU.mobile:'')+'"></label><label>Message (optional)<textarea name="message" rows="2" maxlength="300"></textarea></label><p class="note">Please do not write Aadhaar, PAN, bank or illness details here. Your lab reports are not used for this inquiry.</p><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="consent" style="width:auto;margin-top:4px"> <span>I agree that Health Space may contact me by call or WhatsApp about this inquiry, and share these details with an insurance company to get a quote.</span></label><p class="err" id="ierr"></p><button class="btn full">Send Inquiry</button></form>';
+  const f=$('#if'),sync=()=>{const t=f.elements.type.value;$('#ivh').hidden=!insVeh(t);$('#icv').hidden=!insHl(t);$('#iex').hidden=f.elements.need.value!=='Renewal'};f.elements.type.onchange=f.elements.need.onchange=sync;sync();
+  f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),b=f.querySelector('.btn'),er=m=>$('#ierr').textContent=m;
+    if(!v.type)return er('Please select the insurance type.');if((v.name||'').trim().length<2)return er('Please enter your name.');if(!/^[6-9]\d{9}$/.test(v.mobile||''))return er('Please enter a valid 10-digit mobile number.');if(!v.consent)return er('Please tick the consent box.');
+    if(!insVeh(v.type))v.vehicle='';if(!insHl(v.type))v.cover='';if(v.need!=='Renewal')v.expiry='';
+    const wa=id=>CFG.social.WhatsApp+'?text='+encodeURIComponent(['Insurance inquiry'+(id?' '+id:''),'Name: '+v.name,'Mobile: '+v.mobile,'Type: '+v.type+' ('+v.need+')',v.expiry&&'Expiry: '+v.expiry,v.vehicle&&'Vehicle: '+v.vehicle,v.cover&&'Cover: '+v.cover,'Company: '+v.company,v.message&&'Message: '+v.message].filter(Boolean).join('\n')),
+      wb=(id,t)=>'<a class="btn full" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none" href="'+esc(wa(id))+'">'+t+'</a>';
+    b.disabled=true;b.textContent='Please wait…';er('');
+    try{const r=await api('insurance',{...v,consent:true,source:LSRC},true);
+      d.innerHTML=X+'<h2>Inquiry received ✅</h2><p>Your inquiry number is <b>'+esc(r.id)+'</b>. Our team will call you on '+esc(v.mobile)+'.</p>'+wb(r.id,'Also send on WhatsApp')+'<button class="btn full o2" onclick="closeDlg()">Close</button>'}
+    catch(x){b.disabled=false;b.textContent='Send Inquiry';er(x.message);const o=$('#iwa');if(o)o.remove();b.insertAdjacentHTML('afterend','<div id="iwa" style="margin-top:8px">'+wb('','Send on WhatsApp instead')+'</div>')}}}
+$('#insg').onclick=e=>{const b=e.target.closest('[data-it]');if(b)openIns(b.dataset.it)};$('#insb').onclick=()=>openIns();insRender();
+const insGo=()=>{if(location.hash==='#insurance-form')cfg().catch(()=>{}).then(()=>openIns())};window.addEventListener('hashchange',insGo);setTimeout(insGo,700);
 
 if(AU)api('pMe',{},true).then(m=>{AU=Object.assign(AU,m);saveAU();paintAU()}).catch(()=>{});
 const netBar=()=>{$('#net').hidden=navigator.onLine!==false};window.addEventListener('offline',netBar);window.addEventListener('online',netBar);netBar();
-setTimeout(()=>{if(!/[?&]src=/.test(location.search)&&location.hash!=='#lead')draftAsk()},900);
+setTimeout(()=>{if(!/[?&]src=/.test(location.search)&&location.hash!=='#lead'&&location.hash!=='#insurance-form')draftAsk()},900);
 
 /* ===== Home banners (swipe) — put your own image in a slide with img:'banner1.jpg' ===== */
 const BANNERS=[
  {g:0,h:'HS 369 Membership — only ₹369 / year',p:'25% OFF individual tests · 10% OFF health packages · 25% OFF supplements · 10% OFF radiology',b:'Join HS 369 now',a:'mem',ic:'💎'},
  {g:1,h:'Home Sample Collection',p:'Safe, hygienic sample collection at your doorstep in Nashik.',b:'Book Home Collection',a:'custom',ic:'🏠'},
  {g:2,h:'Reports in 6 hours*',p:'Fast, accurate reports from trusted lab partners. *Reporting time varies by test.',b:'See Health Packages',a:'#packages',ic:'⚡'},
- {g:3,h:'Sample Collection by Expert, Trained Technicians',p:'Experienced phlebotomists who make it quick and comfortable.',b:'Know more',a:'svc:home',ic:'🧑‍⚕️'}];
-function bnGo(a){if(a==='mem')memStart();else if(a==='custom')start('custom');else if(a[0]==='#')location.hash=a;else if(a.startsWith('svc:'))svcOpen(a.slice(4))}
+ {g:3,h:'Sample Collection by Expert, Trained Technicians',p:'Experienced phlebotomists who make it quick and comfortable.',b:'Know more',a:'svc:home',ic:'🧑‍⚕️'},
+ {g:1,h:'Insurance help: health, car, bike and more',p:'New policy, renewal or quote comparison. Send an inquiry and we will call you.',b:'Send inquiry',a:'ins',ic:'🛡️'}];
+function bnGo(a){if(a==='mem')memStart();else if(a==='ins')openIns();else if(a==='custom')start('custom');else if(a[0]==='#')location.hash=a;else if(a.startsWith('svc:'))svcOpen(a.slice(4))}
 let BT;
-function bnRender(){const el=$('#bn'),dots=$('#bd'),BL=(C&&+C.EventPrice>0?[{g:0,tag:'SPECIAL OFFER',h:'HS 369 Membership — just ₹'+C.EventPrice+' (was ₹'+(C.MembershipPrice||369)+')',p:'Offer valid till '+C.EventTill+' · 25% OFF tests · 10% OFF packages · 25% OFF supplements',b:'Join HS 369 at ₹'+C.EventPrice,a:'mem',ic:'💎'}]:[]).concat(C&&+C.FirstBookingOff>0?[{g:4,tag:'NEW PATIENT OFFER',h:'First booking? ₹'+C.FirstBookingOff+' OFF',p:'On orders of ₹'+(C.FirstBookingMin||500)+'+ · applied automatically at checkout',b:'Book Home Collection',a:'custom',ic:'🎉'}]:[]).concat(BANNERS);
+function bnRender(){const el=$('#bn'),dots=$('#bd'),BL=(C&&+C.EventPrice>0?[{g:0,tag:'SPECIAL OFFER',h:'HS 369 Membership — just ₹'+C.EventPrice+' (was ₹'+(C.MembershipPrice||369)+')',p:'Offer valid till '+C.EventTill+' · 25% OFF tests · 10% OFF packages · 25% OFF supplements',b:'Join HS 369 at ₹'+C.EventPrice,a:'mem',ic:'💎'}]:[]).concat(C&&+C.FirstBookingOff>0?[{g:4,tag:'NEW PATIENT OFFER',h:'First booking? ₹'+C.FirstBookingOff+' OFF',p:'On orders of ₹'+(C.FirstBookingMin||500)+'+ · applied automatically at checkout',b:'Book Home Collection',a:'custom',ic:'🎉'}]:[]).concat(BANNERS.filter(b=>b.a!=='ins'||insC().on));
   el.innerHTML=BL.map((s,i)=>`<div class="bs g${s.g}"${s.img?` style="background-image:linear-gradient(90deg,#000a,#0003),url('${esc(encodeURI(SUPP_BASE+s.img))}')"`:''}>${s.tag?`<span class="bt">${esc(s.tag)}</span>`:''}<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p><button class="btn" data-a="${esc(s.a)}">${esc(s.b)} ›</button><div class="ic" aria-hidden="true">${s.ic}</div></div>`).join('');
   dots.innerHTML=BL.map(()=>'<i></i>').join('');
   let cur=0;clearInterval(BT);const mark=()=>{cur=Math.round(el.scrollLeft/el.clientWidth);dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===cur))};
