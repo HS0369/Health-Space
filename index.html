@@ -234,15 +234,18 @@ const $=s=>document.querySelector(s),
   ist=(add=0)=>new Date(Date.now()+add*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
 let C=null,F={},AU=null,PKG=[];
 
-async function api(action,data={},post=false){
-  if(navigator.onLine===false)throw new Error('You are offline. Please check your internet connection. Your details are safe.');
-  if(AU&&['quote','book','bookCustom','pMe','pProfiles','pSaveProfile','pDelProfile','pReports','pReportFile'].includes(action))data={...data,ptoken:AU.token};
+/* window.HSN exists only inside the Android / iOS app (mobile/src/offline.js): it adds saved data and the send-later queue */
+const api=(action,data={},post=false)=>window.HSN?HSN.call(action,data,post):api0(action,data,post);
+const netErr=m=>Object.assign(new Error(m),{net:true});
+async function api0(action,data={},post=false){
+  if(navigator.onLine===false)throw netErr('You are offline. Please check your internet connection. Your details are safe.');
+  if(AU&&['quote','book','bookCustom','pMe','pProfiles','pSaveProfile','pDelProfile','pReports','pReportFile'].includes(action))data={ptoken:AU.token,...data};
   if(CFG.API.includes('PASTE'))throw new Error('App not configured: set CFG.API to your Apps Script /exec URL.');
   let r,j;
   try{r=post?await fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,data})})
             :await fetch(CFG.API+'?'+new URLSearchParams({action,...data}))}
-  catch(e){throw new Error('Network problem. Please check your internet and try again.')}
-  try{j=await r.json()}catch(e){throw new Error('Server sent an invalid response. Check the Apps Script deployment URL and that access is set to "Anyone". Test link: '+CFG.API+'?action=ping')}
+  catch(e){throw netErr('Network problem. Please check your internet and try again.')}
+  try{j=await r.json()}catch(e){throw netErr('Server sent an invalid response. Check the Apps Script deployment URL and that access is set to "Anyone". Test link: '+CFG.API+'?action=ping')}
   if(!j.ok){if(j.code==='NOT_FOUND')j.error='Our service is being updated. Please try again in a few minutes.';if(AU&&(j.code==='AUTH'||j.code==='SESSION_EXPIRED')){AU=null;saveAU();paintAU();j.error='Your login expired. Please login again.'}throw Object.assign(new Error(j.error||'Request failed'),{code:j.code})}
   return j.data}
 const memStart=()=>start('mem',null,C&&C.EventPrice?C.EventCode:'');
@@ -256,7 +259,7 @@ function section(id,action,render){
   const el=$('#'+id),run=async()=>{el.innerHTML='<p class="msg">Loading…</p>';
     try{const d=await api(action);if(!d.length){el.innerHTML='<p class="msg">Nothing to show yet.</p>';return}el.innerHTML='';render(d,el)}
     catch(e){el.innerHTML='<p class="msg err"></p>';el.firstChild.textContent=e.message+' ';const b=document.createElement('button');b.className='btn';b.textContent='Retry';b.onclick=run;el.firstChild.append(b)}};
-  run()}
+  if(window.HSN)HSN.reload.push(run);run()}
 
 const COL=['#1e88e5,#42a5f5','#8e24aa,#ab47bc','#2e7d32,#66bb6a','#ef6c00,#ffa726','#d81b60,#f06292','#00838f,#26c6da'];
 section('pk','packages',(d,el)=>{
@@ -312,7 +315,7 @@ async function slots(){
   const el=$('#slots'),dt=$('#f1').elements.date.value;if(!dt){el.innerHTML='';return}
   el.innerHTML='<p class="msg">Loading slots…</p>';
   try{const s=await api('slots',{date:dt});
-    el.innerHTML=s.map(x=>`<button type="button" class="slot${x.slot===F.slot?' on':''}" data-s="${esc(x.slot)}"${x.bookable?'':' disabled'}>${esc(x.slot)}<small>${x.bookable?x.available+' left':x.available?'Closed':'Full'}</small></button>`).join('')||'<p class="msg">No slots available.</p>';
+    el.innerHTML=s.map(x=>`<button type="button" class="slot${x.slot===F.slot?' on':''}" data-s="${esc(x.slot)}"${x.bookable?'':' disabled'}>${esc(x.slot)}<small>${x.tbc?'To be confirmed':x.bookable?x.available+' left':x.available?'Closed':'Full'}</small></button>`).join('')||'<p class="msg">No slots available.</p>';
     el.onclick=e=>{const b=e.target.closest('.slot');if(!b)return;F.slot=b.dataset.s;el.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===b));draftSave()}}
   catch(e){el.innerHTML='<p class="msg err"></p>';el.firstChild.textContent=e.message}}
 
@@ -333,8 +336,8 @@ function draw(){
           try{const r=await api('checkCode',{code:cd},true);if(!r.valid){b.disabled=false;b.textContent='Continue';return err('This offer code is not valid right now.')}F.mcode=r}catch(x){b.disabled=false;b.textContent='Continue';return err(x.message)}}
         F.step=3;draw();return}
       const b=$('#f1').querySelector('button:not([type=button])');b.disabled=true;b.textContent='Checking price…';err('');
-      try{F.q=await api('quote',{kind,mobile:F.v.mobile,packageId:B?p.id:'',persons:useP()?((F.pids||[]).length||1):(F.v.persons||1),profileIds:F.pids||[],testIds:F.sel||[]},true);F.step=2;draw()}
-      catch(x){b.disabled=false;b.textContent='Continue';err(x.message)}};
+      try{if(window.HSN){const m=await HSN.checkSlot();if(m){b.disabled=false;b.textContent='Continue';return err(m)}}F.q=await api('quote',{kind,mobile:F.v.mobile,packageId:B?p.id:'',persons:useP()?((F.pids||[]).length||1):(F.v.persons||1),profileIds:F.pids||[],testIds:F.sel||[]},true);F.step=2;draw()}
+      catch(x){if(x.net&&window.HSN)return HSN.saveBooking();b.disabled=false;b.textContent='Continue';err(x.message)}};
     if(B&&$('#np'))$('#np').onchange=e=>{$('#opl').style.display=+e.target.value>1?'block':'none'};
     wireWho();draftOn();
     const lh=$('#lgh');if(lh)lh.onclick=e=>{e.preventDefault();openAuth('in',()=>start(kind,p))};
@@ -391,7 +394,7 @@ function draftAsk(){let d=null;try{d=JSON.parse(sessionStorage.getItem(DK)||'nul
   if(!d||Date.now()-d.t>30*60000||!d.kind){draftOff();return}
   const b=document.createElement('div');b.id='rsm';b.innerHTML='<span>You have an unfinished booking.</span><span><button id="rsy">Resume</button> <button id="rsn">Discard</button></span>';document.body.append(b);
   $('#rsn').onclick=()=>{draftOff();b.remove()};
-  $('#rsy').onclick=()=>{b.remove();start(d.kind,d.p);Object.assign(F,{v:d.v,sel:d.sel||[],pids:d.pids&&d.pids.length?d.pids:F.pids,slot:d.slot,loc:d.loc})}}
+  $('#rsy').onclick=()=>{b.remove();start(d.kind,d.p);Object.assign(F,{v:d.v,sel:d.sel||[],pids:d.pids&&d.pids.length?d.pids:F.pids,slot:d.slot,loc:d.loc});if($('#f1'))draw()}}
 let TESTS=null,TESTS_P=null;
 const loadTests=()=>TESTS_P||(TESTS_P=api('tests').then(d=>{TESTS=d;return d}).catch(e=>{TESTS_P=null;throw e}));
 const selTests=()=>(F.sel||[]).map(id=>(TESTS||[]).find(t=>t.id===id)).filter(Boolean);
@@ -432,20 +435,22 @@ function wireTests(){
 async function shrink(f,max,q){const i=new Image();i.src=URL.createObjectURL(f);await i.decode();const k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
 async function submitCustom(){
   const b=$('#go');b.disabled=true;b.textContent='Submitting…';err('');
-  try{F.r=await api('bookCustom',{...F.v,...(F.loc||{}),slot:F.slot,profileIds:F.pids||[],testIds:F.sel||[],prescription:F.rx||'',requestId:F.rid},true);F.step=4;draftOff();draw()}
+  const body={...F.v,...(F.loc||{}),slot:F.slot,profileIds:F.pids||[],testIds:F.sel||[],prescription:F.rx||'',requestId:F.rid};
+  try{F.r=await api('bookCustom',body,true);F.step=4;draftOff();draw()}
   catch(e){
     if(e.code==='SLOT_FULL'){F.step=1;F.slot=null;draw();err(e.message);return}
-    b.disabled=false;b.textContent='Confirm booking';err(e.message+(e.code?'':' Tapping Confirm again is safe.'))}}
+    b.disabled=false;b.textContent='Confirm booking';err(e.message+(e.code?'':' Tapping Confirm again is safe.'));if(e.net&&window.HSN)HSN.offerQueue('bookCustom',body)}}
 async function submit(){
   const u=$('#utr').value.replace(/\s/g,''),B=F.kind==='book',K=F.kind==='custom';
   if(!/^\d{12}$/.test(u))return err('Enter the 12-digit UTR shown in your UPI app.');
   const b=$('#sub');b.disabled=true;b.textContent='Submitting…';err('');
-  try{F.r=await api(K?'bookCustom':B?'book':'membership',K?{...F.v,...(F.loc||{}),slot:F.slot,profileIds:F.pids||[],testIds:F.sel||[],prescription:'',utr:u,requestId:F.rid}:{...F.v,...(B?{packageId:F.p.id,slot:F.slot,profileIds:F.pids||[],...(F.loc||{})}:{}),utr:u,requestId:F.rid},true);F.utr=u;F.step=4;draftOff();draw()}
+  const act=K?'bookCustom':B?'book':'membership',body=K?{...F.v,...(F.loc||{}),slot:F.slot,profileIds:F.pids||[],testIds:F.sel||[],prescription:'',utr:u,requestId:F.rid}:{...F.v,...(B?{packageId:F.p.id,slot:F.slot,profileIds:F.pids||[],...(F.loc||{})}:{}),utr:u,requestId:F.rid};
+  try{F.r=await api(act,body,true);F.utr=u;F.step=4;draftOff();draw()}
   catch(e){
     if(e.code==='SLOT_FULL'){F.step=1;F.slot=null;draw();err(e.message);return}
-    b.disabled=false;b.textContent='Submit '+(B||K?'Booking':'Membership');err(e.message+(e.code?'':' Tapping Submit again is safe.'))}}
+    b.disabled=false;b.textContent='Submit '+(B||K?'Booking':'Membership');err(e.message+(e.code?'':' Tapping Submit again is safe.'));if(e.net&&window.HSN)HSN.offerQueue(act,body)}}
 /* ===== Nutritional Supplements: 25% off, order via WhatsApp ===== */
-const SUPP_DISCOUNT=25, SUPP_BASE='https://hs0369.github.io/Health-Space/', SUPP_WA='919096522533';
+const SUPP_DISCOUNT=25, SUPP_BASE=window.HSN?'':'https://hs0369.github.io/Health-Space/', SUPP_WA='919096522533';
 const SUPP=[
 {
 "n": "Pre-Meal Nutrition",
@@ -640,8 +645,8 @@ $('#spc').onclick=e=>{const b=e.target.closest('[data-c]');if(b){spCat=b.dataset
 /* ===== Patient login (mobile number + password) ===== */
 const AK='hs_patient';
 try{AU=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){AU=null}
-const saveAU=()=>{try{AU?localStorage.setItem(AK,JSON.stringify(AU)):localStorage.removeItem(AK)}catch(e){}};
-const isMem=()=>!!(AU&&AU.member&&AU.member.active);
+const saveAU=()=>{if(!AU&&window.HSN)HSN.forget();try{AU?localStorage.setItem(AK,JSON.stringify(AU)):localStorage.removeItem(AK)}catch(e){}};
+const isMem=()=>!!(AU&&AU.member&&AU.member.active&&(!AU.member.validTill||AU.member.validTill>=ist()));
 const WAN='919096522533',wa=t=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(t);
 function paintAU(){
   $('#lgt').textContent=AU?String(AU.name||'Account').split(' ')[0]:'Login';
@@ -692,7 +697,7 @@ async function openReports(){const d=$('#dbody');d.innerHTML=X+'<h2>My Reports</
     $('#bkA').onclick=drawAuth;
     d.onclick=async e=>{const p=e.target.closest('[data-p]');if(p){sel=p.dataset.p;paint2();return}
       const b=e.target.closest('[data-v]');if(!b)return;b.disabled=true;b.textContent='Opening…';
-      try{const r=await api('pReportFile',{id:b.dataset.v},true),blob=await (await fetch(r.dataUrl)).blob(),u=URL.createObjectURL(blob);
+      try{const r=await api('pReportFile',{id:b.dataset.v},true);if(window.HSN){await HSN.openPdf(r);b.disabled=false;b.textContent='View';return}const blob=await (await fetch(r.dataUrl)).blob(),u=URL.createObjectURL(blob);
         b.parentNode.innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+u+'" download="'+esc(r.name)+'">Open PDF</a>';setTimeout(()=>URL.revokeObjectURL(u),300000)}
       catch(x){b.disabled=false;b.textContent='View';alert(x.message)}}};
   paint2()}
@@ -703,7 +708,7 @@ function openLead(){openDlg();const d=$('#dbody');
   $('#lf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),b=$('#lf .btn'),er=m=>$('#lerr').textContent=m;
     if((v.name||'').trim().length<2)return er('Please enter your name.');if(!/^[6-9]\d{9}$/.test(v.mobile||''))return er('Please enter a valid 10-digit mobile number.');if(!v.consent)return er('Please tick the consent box.');
     b.disabled=true;b.textContent='Please wait…';er('');
-    try{const r=await api('lead',{name:v.name,mobile:v.mobile,interest:v.interest,consent:true,source:LSRC});
+    try{const r=await api('lead',{name:v.name,mobile:v.mobile,interest:v.interest,consent:true,source:LSRC});if(r.queued)return HSN.queuedView(d);
       d.innerHTML=X+'<h2>Thank you! 🎉</h2><p>We have your details.</p>'+(r.code?`<div class="hint" style="text-align:center;font-size:1.05rem"><b>Your offer code: ${esc(r.code)}</b><br>Join HS 369 for just <b>${inr(r.price)}</b> (valid till ${esc(r.till)})</div><button class="btn full" id="lj">Join HS 369 now</button>`:'<p>Our team will contact you soon.</p>')+'<button class="btn full o2" onclick="closeDlg()">Close</button>';
       const j=$('#lj');if(j)j.onclick=()=>{closeDlg();start('mem',null,r.code)}}
     catch(x){b.disabled=false;b.textContent='Submit';er(x.message)}}}
@@ -727,7 +732,7 @@ function openIns(type){const c=insC();if(!c.on)return;openDlg();const d=$('#dbod
     const wa=id=>CFG.social.WhatsApp+'?text='+encodeURIComponent(['Insurance inquiry'+(id?' '+id:''),'Name: '+v.name,'Mobile: '+v.mobile,'Type: '+v.type+' ('+v.need+')',v.expiry&&'Expiry: '+v.expiry,v.vehicle&&'Vehicle: '+v.vehicle,v.cover&&'Cover: '+v.cover,'Company: '+v.company,v.message&&'Message: '+v.message].filter(Boolean).join('\n')),
       wb=(id,t)=>'<a class="btn full" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none" href="'+esc(wa(id))+'">'+t+'</a>';
     b.disabled=true;b.textContent='Please wait…';er('');
-    try{const r=await api('insurance',{...v,consent:true,source:LSRC},true);
+    try{const r=await api('insurance',{...v,consent:true,source:LSRC},true);if(r.queued)return HSN.queuedView(d);
       d.innerHTML=X+'<h2>Inquiry received ✅</h2><p>Your inquiry number is <b>'+esc(r.id)+'</b>. Our team will call you on '+esc(v.mobile)+'.</p>'+wb(r.id,'Also send on WhatsApp')+'<button class="btn full o2" onclick="closeDlg()">Close</button>'}
     catch(x){b.disabled=false;b.textContent='Send Inquiry';er(x.message);const o=$('#iwa');if(o)o.remove();b.insertAdjacentHTML('afterend','<div id="iwa" style="margin-top:8px">'+wb('','Send on WhatsApp instead')+'</div>')}}}
 $('#insg').onclick=e=>{const b=e.target.closest('[data-it]');if(b)openIns(b.dataset.it)};$('#insb').onclick=()=>openIns();insRender();
@@ -792,7 +797,7 @@ function suppOpen(i){
   <a class="btn" target="_blank" rel="noopener" href="${esc(msg)}">Order on WhatsApp</a>`)}
 $('#sp').onclick=e=>{if(e.target.closest('a.btn'))return;const a=e.target.closest('[data-i]');if(a)suppOpen(+a.dataset.i)};
 spDraw();paintAU();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&!window.HSN)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

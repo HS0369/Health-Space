@@ -1,0 +1,25 @@
+{
+  "name": "health-space-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "snapshot": "node scripts/snapshot.mjs",
+    "build": "node scripts/build.mjs",
+    "sync": "npm run build && cap sync",
+    "apk": "npm run sync && cd android && ./gradlew assembleRelease",
+    "test": "npm run build && node test/offline.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/file-viewer": "^3.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "qrcodejs": "^1.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

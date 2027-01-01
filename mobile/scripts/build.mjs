@@ -1,0 +1,23 @@
+// Copies the Patient app into www/ with everything it needs stored locally.
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const M = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), R = path.join(M, '..'), W = path.join(M, 'www');
+fs.rmSync(W, {recursive: true, force: true}); fs.mkdirSync(W);
+let h = fs.readFileSync(path.join(R, 'index.html'), 'utf8');
+const swap = (a, b) => { if (h.split(a).length !== 2) throw new Error('index.html changed, expected exactly one: ' + a); h = h.replace(a, () => b); };
+if (!h.includes('HSN.call(')) throw new Error('index.html has lost its window.HSN hooks (see README).');
+swap('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>', ['capacitor', 'qrcode.min', 'seed', 'offline'].map(f => `<script src="app/${f}.js"></script>`).join('\n'));
+swap('<link rel="manifest" href="manifest.json">', '');
+swap('</head>', '<link rel="stylesheet" href="app/app.css">\n</head>');
+fs.writeFileSync(path.join(W, 'index.html'), h);
+fs.mkdirSync(path.join(W, 'app'));
+const cp = (a, b) => fs.cpSync(a, path.join(W, b), {recursive: true});
+cp(path.join(M, 'node_modules/@capacitor/core/dist/capacitor.js'), 'app/capacitor.js');
+cp(path.join(M, 'node_modules/qrcodejs/qrcode.min.js'), 'app/qrcode.min.js');
+cp(path.join(M, 'src/offline.js'), 'app/offline.js'); cp(path.join(M, 'src/app.css'), 'app/app.css');
+fs.writeFileSync(path.join(W, 'app/seed.js'), 'window.HS_SEED=' + JSON.stringify(JSON.parse(fs.readFileSync(path.join(M, 'src/seed.json'), 'utf8'))) + ';\n');
+for (const f of ['supp', 'privacy.html', 'logo.png']) cp(path.join(R, f), f);
+for (const [, f] of h.matchAll(/"img": "([^"]+)"/g)) if (!fs.existsSync(path.join(W, f))) throw new Error('Missing image ' + f);
+cp(path.join(R, 'icons/apple-touch-icon.png'), 'icons/apple-touch-icon.png');
+console.log('www/ ready');

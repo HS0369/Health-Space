@@ -1,0 +1,9 @@
+{
+  "appId": "com.healthspacenashik.app",
+  "appName": "Health Space",
+  "webDir": "www",
+  "backgroundColor": "#ffffff",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover", "style": "LIGHT" }
+  }
+}

@@ -1,0 +1,1115 @@
+{
+ "config": {
+  "BusinessName": "Health Space Healthcare Services",
+  "Tagline": "We Deliver Better Health, Every Day.",
+  "Phone": "9096522533",
+  "Email": "healthspacensk@gmail.com",
+  "Address": "Shop No. 2073, Roongta Shopping Hub, Opp. Opel Blue Hospital, Indira Nagar, Nashik.",
+  "UpiId": "healthspace@ybl",
+  "UpiName": "Health Space Healthcare Services",
+  "WhatsApp": "919096522533",
+  "MaxAdvanceDays": "15",
+  "MinLeadHours": "2",
+  "AllowedPincodes": "422001,422002,422003,422004,422005,422006,422007,422008,422009,422010,422011,422012,422013",
+  "MembershipPrice": "369",
+  "MembershipDays": "365",
+  "FirstBookingOff": "50",
+  "FirstBookingMin": "500",
+  "EventCode": "NY27",
+  "EventPrice": 299,
+  "EventTill": "2027-01-31",
+  "Insurance": {
+   "on": true,
+   "types": [
+    "Health",
+    "Car",
+    "Two-wheeler",
+    "Commercial vehicle",
+    "Personal accident",
+    "Travel",
+    "Home",
+    "Shop / Business"
+   ],
+   "companies": [
+    "IndusInd General Insurance",
+    "Other company",
+    "Not sure - please suggest"
+   ],
+   "advisor": "",
+   "code": ""
+  }
+ },
+ "packages": [
+  {
+   "id": "PKG-001",
+   "title": "HS GENERAL",
+   "price": 1050,
+   "mrp": 3500,
+   "lab": "HEALTH SPACE",
+   "tests": [
+    "COMPLETE BLOOD COUNT [18 TEST]",
+    "LIPID PROFIL [7 TEST]",
+    "LIVER FUNCTION TEST [10 TEST]",
+    "KINDNEY FUNCTION TEST [7 TEST]",
+    "THYROID FUNCTION TEST [3 TEST]",
+    "FASTING BLOOD GLUCOSE [3 TEST]",
+    "URINE R/M [20 TEST]"
+   ],
+   "active": true,
+   "order": 1
+  },
+  {
+   "id": "PKG-002",
+   "title": "HS HEATHY HEART",
+   "price": 1150,
+   "mrp": 3800,
+   "lab": "HEALTH SPACE",
+   "tests": [
+    "COMPLETE BLOOD COUNT [18 TEST]",
+    "CREATININE PHOSPHOKINASE ( CPK)",
+    "LACTATE DEHYDROGENASE (LDH)",
+    "LIVER FUNCTION TEST (10 TEST )"
+   ],
+   "active": true,
+   "order": 2
+  },
+  {
+   "id": "ROW4",
+   "title": "HS MAXIMUM",
+   "price": 1800,
+   "mrp": 7200,
+   "lab": "HEALTH SPACE",
+   "tests": [
+    "COMPLETE BLOOD COUNT [18 TEST]",
+    "LIPID PROFIL [7 TEST]",
+    "LIVER FUNCTION TEST [10 TEST]",
+    "KINDNEY FUNCTION TEST [7 TEST]",
+    "THYROID FUNCTION TEST [3 TEST]",
+    "SUGAR PROFILE [5 TEST ]",
+    "URINE R/M [20 TEST]",
+    "IRON STUDIES [1 TEST]",
+    "VITAMIN B12 [1 TEST]",
+    "VITAMIN D [1 TEST]"
+   ],
+   "active": true,
+   "order": 3
+  },
+  {
+   "id": "PKG-004",
+   "title": "HS DIABETES CARE",
+   "price": 550,
+   "mrp": 1050,
+   "lab": "HEALTH SPACE",
+   "tests": [
+    "COMPLETE BLOOD COUNT [18 TEST]",
+    "BLOOD GLUCOSE LEVEL (2 TEST)",
+    "GLYCATED HEMOGLOBIN (2 TEST )"
+   ],
+   "active": true,
+   "order": 4
+  },
+  {
+   "id": "PKG-005",
+   "title": "HS ARTHRITIS CARE",
+   "price": 1000,
+   "mrp": 3000,
+   "lab": "HEALTH SPACE",
+   "tests": [
+    "COMPLE BLOOD COUNT [18 TEST]",
+    "ESR [1 TEST]",
+    "RHEUMATOID ARTHRITIS FACTOR (1 TEST)",
+    "C-REACTIVE PROTEIN (1 TEST)",
+    "ANTI NUCLEAR ANTIBODY (1 TEST )"
+   ],
+   "active": true,
+   "order": 5
+  },
+  {
+   "id": "PKG-006",
+   "title": "HS BONE CARE",
+   "price": 1660,
+   "mrp": 3500,
+   "lab": "HEALTH SPACE",
+   "tests": [
+    "COMPLE BLOOD COUNT",
+    "ESR",
+    "CALCIUM",
+    "PHOSPHORUS",
+    "TSH",
+    "ALKALINE PHOSPHATASE",
+    "VITAMIN B12",
+    "VITAMIN D"
+   ],
+   "active": true,
+   "order": 7
+  },
+  {
+   "id": "PKG-007",
+   "title": "HS HAIR CARE",
+   "price": 2200,
+   "mrp": 4000,
+   "lab": "HEALTH SPACE",
+   "tests": [
+    "COMPLETE BLOOD COUNT",
+    "SR. FERRITIN",
+    "VITAMIN B12",
+    "VITAMIN D",
+    "TSH"
+   ],
+   "active": true,
+   "order": 8
+  },
+  {
+   "id": "PKG-008",
+   "title": "HS SELF CARE",
+   "price": 1050,
+   "mrp": 2600,
+   "lab": "HEALTH SPACE",
+   "tests": [
+    "COMPLE BLOOD COUNT",
+    "LIPID PROFILE",
+    "HBA1C",
+    "TSH",
+    "VITAMIN B12"
+   ],
+   "active": true,
+   "order": 9
+  },
+  {
+   "id": "PKG-009",
+   "title": "HS PCOD CARE",
+   "price": 3300,
+   "mrp": 6800,
+   "lab": "HEALTH SPACE",
+   "tests": [
+    "COMPLETE BLOOD COUNT",
+    "FSH",
+    "LH",
+    "PROLACTIIN",
+    "TESTOSTERON",
+    "SR. FERTAIN",
+    "VITAMIN B12",
+    "VITAMIN D"
+   ],
+   "active": true,
+   "order": 10
+  },
+  {
+   "id": "PKG-010",
+   "title": "TruHealth ESSENTIAL",
+   "price": 1900,
+   "mrp": 6780,
+   "lab": "METROPOLIS",
+   "tests": [
+    "Anemia - CBC",
+    "Diabetes -  Glucose F",
+    "HbA1c",
+    "Liver- SGOT",
+    "BILIRUBIN-TOTAL",
+    "BILIRUBIN DIRECT",
+    "INFECTION-ESR",
+    "KIDNEY-CREATININE",
+    "BUN",
+    "URIC ACID",
+    "THYROID-TSH",
+    "HEART-CHOLESTEROL-",
+    "BONE-CALCIUM",
+    "PHOSPHORUS",
+    "25 OH VITAMIN DTOTAL",
+    "TRIGLYCERIDES",
+    "HDL",
+    "LDL"
+   ],
+   "active": true,
+   "order": 12
+  },
+  {
+   "id": "PKG-011",
+   "title": "TruHealth VITAL",
+   "price": 2900,
+   "mrp": 9065,
+   "lab": "METROPOLIS",
+   "tests": [
+    "ANAEMIA-CBC",
+    "VIT B-12",
+    "DIABETES-GULCOSE(F)",
+    "HBA1C",
+    "INFECTION-ESR",
+    "Liver- SGOT",
+    "BILIRUBIN-TOTAL",
+    "BILIRUBIN DIRECT",
+    "KIDNEY-CREATININE",
+    "BUN",
+    "URIC ACID",
+    "SODIUM",
+    "POTASSIUM",
+    "CHLORIDES",
+    "THYROID-TSH",
+    "FT3",
+    "FT4 HEART-LIPID PROFIL",
+    "BONE-CALCIUM",
+    "PHOSPHORUS",
+    "25 OH VITAMIN D"
+   ],
+   "active": true,
+   "order": 13
+  },
+  {
+   "id": "PKG-012",
+   "title": "TruHealth VITAL PLUS",
+   "price": 3300,
+   "mrp": 10000,
+   "lab": "METROPOLIS",
+   "tests": [
+    "ANAEMIA-CBC",
+    "VIT B-12",
+    "DIABETES-GULCOSE(F)",
+    "HBA1C",
+    "INFECTION-ESR",
+    "Liver- SGOT",
+    "BILIRUBIN-TOTAL",
+    "BILIRUBIN DIRECT",
+    "PROTEINS-TOTAL",
+    "ALBUMIN",
+    "GLOBULINE",
+    "KIDNEY-CREATINIE",
+    "URIN-ROUTINE EXAMINATION",
+    "BUN",
+    "URIC ACID",
+    "SODIUM",
+    "POTASSIUM",
+    "CHLORIDES",
+    "THYROID-TSH",
+    "FT3",
+    "FT4",
+    "HEART-LIPID PROFIL",
+    "BONE-CALCIUM",
+    "PHOSPHORUS",
+    "25 OH VITAMIN D"
+   ],
+   "active": true,
+   "order": 14
+  },
+  {
+   "id": "PKG-013",
+   "title": "TruHealth ACTIVE (M/F)",
+   "price": 4400,
+   "mrp": 15100,
+   "lab": "METROPOLIS",
+   "tests": [
+    "ANAEMIA-CBC",
+    "VIT B-12",
+    "IRON STUDIES",
+    "DIABETES-GULCOSE(F)",
+    "HBA1C",
+    "STUDIES",
+    "Liver- SGOT",
+    "BILIRUBIN-TOTAL",
+    "BILIRUBIN INDIRECT",
+    "PROTEINS-TOTAL",
+    "ALBUMIN",
+    "GLOBULINE",
+    "INFECTION-ESR",
+    "KIDNEY-CREATINIE",
+    "URIN-ROUTINE EXAMINATION",
+    "BUN",
+    "URIC ACID",
+    "SODIUM",
+    "POTASSIUM",
+    "CHLORIDES",
+    "THYROID-TSH",
+    "FT3",
+    "FT4",
+    "HEART-LIPID PROFIL CPK",
+    "APOLIPOPROTIES (A1/B)",
+    "HSCRP",
+    "HORMONE-FSH (FEMALE)",
+    "PROLACTION (FEMALE)",
+    "BONE-CALCIUM",
+    "PHOSPHORUS",
+    "25 OH VITAMIN D",
+    "CANCER-CEA",
+    "PSA (MALE)"
+   ],
+   "active": true,
+   "order": 15
+  },
+  {
+   "id": "ROW17",
+   "title": "TruHealth PROACTIVE (M/F)",
+   "price": 5400,
+   "mrp": 17985,
+   "lab": "METROPOLIS",
+   "tests": [
+    "ANAEMIA-CBC",
+    "VIT B-12",
+    "IRON STUDIES",
+    "DIABETES-GULCOSE(F)",
+    "HBA1C",
+    "STUDIES",
+    "Liver- SGOT",
+    "BILIRUBIN-TOTAL",
+    "BILIRUBIN INDIRECT",
+    "PROTEINS-TOTAL",
+    "ALBUMIN",
+    "GLOBULINE",
+    "INFECTION-ESR",
+    "KIDNEY-CREATINIE",
+    "URIN-ROUTINE EXAMINATION",
+    "BUN",
+    "URIC ACID",
+    "SODIUM",
+    "POTASSIUM",
+    "CHLORIDES",
+    "THYROID-TSH",
+    "FT3",
+    "FT4",
+    "HEART-LIPID PROFIL CPK",
+    "APOLIPOPROTIES (A1/B)",
+    "HSCRP",
+    "BONE-CALCIUM",
+    "PHOSPHORUS",
+    "25 OH VITAMIN D",
+    "RA TESTFOR ARTHRITIS",
+    "ALLERGY-IGE TOTAL",
+    "HORMONES-FSH (FEMALE)",
+    "CANCER-CEA",
+    "PSA(MALE)",
+    "PANCREASES-AMYLASE"
+   ],
+   "active": true,
+   "order": 16
+  },
+  {
+   "id": "ROW18",
+   "title": "TruHealth EXPERT (M/F)",
+   "price": 6700,
+   "mrp": 23550,
+   "lab": "METROPOLIS",
+   "tests": [
+    "ANAEMIA-CBC",
+    "VIT B-12",
+    "IRON STUDIES",
+    "DIABETES GULCOSE (F)",
+    "HBA1C",
+    "STUDIES",
+    "Liver- SGOT",
+    "BILIRUBIN-TOTAL",
+    "BILIRUBIN INDIRECT",
+    "PROTEINS-TOTAL",
+    "ALBUMIN",
+    "GLOBULINE",
+    "INFECTION-ESR",
+    "KIDNEY-CREATINIE",
+    "URIN-ROUTINE EXAMINATION",
+    "BUN",
+    "URIC ACID",
+    "SODIUM",
+    "POTASSIUM",
+    "CHLORIDES",
+    "THYROID-TSH",
+    "FT3",
+    "FT4",
+    "HEART-LIPID PROFIL CPK",
+    "APOLIPOPROTIES (A1/B)",
+    "HOMOCYSTENIA",
+    "CORTISOL",
+    "BONE-CALCIUM",
+    "PHOSPHORUS",
+    "25 OH VITAMIN D",
+    "RA TEST FOR ARTHRITIS",
+    "HORMONES-FSH (FEMALE)",
+    "CANCER-CEA",
+    "PSA(MALE)",
+    "CA-15.3(FEMALE)",
+    "PANCREASES-AMYLASE",
+    "LIPASE",
+    "ALLERGY-IGE TOTAL"
+   ],
+   "active": true,
+   "order": 17
+  },
+  {
+   "id": "ROW19",
+   "title": "TruHealth ELITE (M/F)",
+   "price": 10000,
+   "mrp": 34390,
+   "lab": "METROPOLIS",
+   "tests": [
+    "ANAEMIA-CBC",
+    "VIT B-12 FERRTIN ACID (VITB9)",
+    "IRON STUDIES",
+    "DIABETES-GULCOSE (F)",
+    "HBA1C",
+    "GULCOSE (PP) INSULIN (F)",
+    "Liver- SGOT",
+    "BILIRUBIN-TOTAL",
+    "BILIRUBIN INDIRECT",
+    "PROTEINS-TOTAL",
+    "ALBUMIN",
+    "GLOBULINE",
+    "INFECTION-ESR  CRP",
+    "KIDNEY-CREATINIE",
+    "URIN-ROUTINE EXAMINATION",
+    "BUN",
+    "URIC ACID",
+    "SODIUM",
+    "POTASSIUM",
+    "CHLORIDES",
+    "THYROID-TSH",
+    "FT3",
+    "FT4",
+    "HEART-LIPID PROFIL CPK",
+    "APOLIPOPROTIES (A1/B)",
+    "HOMOCYSTENIA",
+    "CORTISOL",
+    "BONE-CALCIUM",
+    "PHOSPHORUS",
+    "25 OH VITAMIN D",
+    "RA TEST FOR ARTHRITIS",
+    "HORMONES-FSH(FEMALE) CANCER-CEA",
+    "PSA(MALE)",
+    "CA-15.3(FEMALE)",
+    "PANCREASES-AMYLASE",
+    "LIPASE",
+    "ALLERGY-IGE TOTAL"
+   ],
+   "active": true,
+   "order": 18
+  }
+ ],
+ "testimonials": [
+  {
+   "name": "Sanjay Patil",
+   "review": "EXCELLENT HEALTH CARE SERVICES BY HEALTH SPACE.TIMELY REPORTS AND VERY PROFESSIONAL STAFF",
+   "photo": ""
+  },
+  {
+   "name": "SARSWASWASTI LONKAR",
+   "review": "GOOD SERVICES AND COOPERATIVE STAFF.HOME SAMPLE COLLECTION WAS ON TIME . OVERALL SATISFACTORY",
+   "photo": ""
+  },
+  {
+   "name": "PRAKASH PANDEKAR",
+   "review": "BEST PLACE FOR GOOD HEALTH CHECKUP. CLEAN CENTRE, RESAONABLE PACKAGES AND VERY SUPPORATIVE TEAM",
+   "photo": ""
+  },
+  {
+   "name": "AKASH JADHAV",
+   "review": "SERVICES IS GOOD AT HEALTH SPACE.BLOOD COLLECTION WAS SMOOTH, BUT WAITING TIME FOR REPORT WAS A LITILE MORE",
+   "photo": ""
+  },
+  {
+   "name": "NIRANJALI GOKHALE",
+   "review": "VERY CONVENIENT AND RELIABLE SERVICES.ONLLINE BOOKING AND HOME COLLECTION WAS HASSLE-FREE",
+   "photo": ""
+  },
+  {
+   "name": "SAYALI PATIL",
+   "review": "HEALPFUL TEAM AND GOOD EXPERIENC.THEY GUIDED PROPERLY FOR THE RIGHT HEALTH  PACKAGE",
+   "photo": ""
+  },
+  {
+   "name": "SHRADHA  PAWAR",
+   "review": "HEALTH SPACE PROVIDES DECENT HEALTH CARE SERVICES.CENTRE FAMILY CHEKCUP DONE HERE,ACCURATE REPORTS",
+   "photo": ""
+  },
+  {
+   "name": "KULBHUSHAN DESALE",
+   "review": "PROFESSIONAL AND WELL ORGANIZED HEALTH CARE CENTRE. FAMILY CHECKUP DONE HERE , ACCURATE REPORTS .",
+   "photo": ""
+  },
+  {
+   "name": "JYOTI THAKUR",
+   "review": "GOOD PLACE FOR LAB TESTS.HOME COLLECTION FACILITY IS VERY USEFUL FOR WORKING PEOPLE",
+   "photo": ""
+  },
+  {
+   "name": "GAURI AGRAWAL",
+   "review": "GOOD HEALTH CARE SERVICES WITH POLITE AND SUPPORATIVE STAFF.COMFORTABLE EXPERIENCE",
+   "photo": ""
+  },
+  {
+   "name": "VASUDHA KULKARNI",
+   "review": "OVERALL GOOD EXPREIENCE AT HEALTH SPACE SERVICES IS GOOD ,JUST REPORT DOWNLOAD  PROCESS CAN BE IMPROVED",
+   "photo": ""
+  }
+ ],
+ "tests": [
+  {
+   "id": "T-001",
+   "name": "Haemoglobin",
+   "category": "Haematology",
+   "reporting": "SAME DAY",
+   "price": 100
+  },
+  {
+   "id": "T-002",
+   "name": "CBC / Haemogram",
+   "category": "Haematology",
+   "reporting": "SAME DAY",
+   "price": 250
+  },
+  {
+   "id": "T-003",
+   "name": "CBC with MP",
+   "category": "Haematology",
+   "reporting": "SAME DAY",
+   "price": 300
+  },
+  {
+   "id": "T-004",
+   "name": "CBC with ESR",
+   "category": "Haematology",
+   "reporting": "SAME DAY",
+   "price": 300
+  },
+  {
+   "id": "T-005",
+   "name": "ESR",
+   "category": "Haematology",
+   "reporting": "SAME DAY",
+   "price": 80
+  },
+  {
+   "id": "T-006",
+   "name": "Peripheral Smear for MP",
+   "category": "Haematology",
+   "reporting": "SAME DAY",
+   "price": 100
+  },
+  {
+   "id": "T-007",
+   "name": "BT-CT",
+   "category": "Haematology",
+   "reporting": "SAME DAY",
+   "price": 80
+  },
+  {
+   "id": "T-008",
+   "name": "Blood Group",
+   "category": "Haematology",
+   "reporting": "SAME DAY",
+   "price": 100
+  },
+  {
+   "id": "T-009",
+   "name": "PT-INR",
+   "category": "Haematology",
+   "reporting": "SAME DAY",
+   "price": 300
+  },
+  {
+   "id": "T-010",
+   "name": "APTT / PTTK",
+   "category": "Haematology",
+   "reporting": "SAME DAY",
+   "price": 400
+  },
+  {
+   "id": "T-011",
+   "name": "Blood Sugar (Fasting / PP)",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 90
+  },
+  {
+   "id": "T-012",
+   "name": "Blood Sugar (Random)",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 50
+  },
+  {
+   "id": "T-013",
+   "name": "Blood Urea (BUL / BUN)",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 100
+  },
+  {
+   "id": "T-014",
+   "name": "Serum Creatinine",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 100
+  },
+  {
+   "id": "T-015",
+   "name": "Serum Uric Acid",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 100
+  },
+  {
+   "id": "T-016",
+   "name": "Serum Calcium",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 100
+  },
+  {
+   "id": "T-017",
+   "name": "Serum Phosphorus",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 350
+  },
+  {
+   "id": "T-018",
+   "name": "Serum SGPT (ALT)",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 100
+  },
+  {
+   "id": "T-019",
+   "name": "Serum SGOT (AST)",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 100
+  },
+  {
+   "id": "T-020",
+   "name": "Serum Alkaline Phosphatase",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 150
+  },
+  {
+   "id": "T-021",
+   "name": "HbA1c",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 450
+  },
+  {
+   "id": "T-022",
+   "name": "LDH",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 500
+  },
+  {
+   "id": "T-023",
+   "name": "Serum Amylase",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 500
+  },
+  {
+   "id": "T-024",
+   "name": "Serum Lipase",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 600
+  },
+  {
+   "id": "T-025",
+   "name": "Serum Electrolytes",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 450
+  },
+  {
+   "id": "T-026",
+   "name": "Serum Cholesterol",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 150
+  },
+  {
+   "id": "T-027",
+   "name": "Serum Triglyceride",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 150
+  },
+  {
+   "id": "T-028",
+   "name": "GTT (2 samples)",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 120
+  },
+  {
+   "id": "T-029",
+   "name": "GTT (3 samples)",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 180
+  },
+  {
+   "id": "T-030",
+   "name": "CRP",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 450
+  },
+  {
+   "id": "T-031",
+   "name": "RA Factor",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 500
+  },
+  {
+   "id": "T-032",
+   "name": "ASO",
+   "category": "Biochemistry",
+   "reporting": "SAME DAY",
+   "price": 400
+  },
+  {
+   "id": "T-033",
+   "name": "Urine Analysis",
+   "category": "Clinical Pathology",
+   "reporting": "SAME DAY",
+   "price": 150
+  },
+  {
+   "id": "T-034",
+   "name": "Stool Routine",
+   "category": "Clinical Pathology",
+   "reporting": "SAME DAY",
+   "price": 350
+  },
+  {
+   "id": "T-035",
+   "name": "Semen Analysis",
+   "category": "Clinical Pathology",
+   "reporting": "SAME DAY",
+   "price": 600
+  },
+  {
+   "id": "T-036",
+   "name": "Urine Pregnancy Test",
+   "category": "Clinical Pathology",
+   "reporting": "SAME DAY",
+   "price": 250
+  },
+  {
+   "id": "T-037",
+   "name": "Cortisol Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 600
+  },
+  {
+   "id": "T-038",
+   "name": "C-Peptide, Fasting",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 1150
+  },
+  {
+   "id": "T-039",
+   "name": "Ferritin Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 800
+  },
+  {
+   "id": "T-040",
+   "name": "Insulin (Fasting) ECLIA Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 850
+  },
+  {
+   "id": "T-041",
+   "name": "Progesterone (P4) ECLIA Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 600
+  },
+  {
+   "id": "T-042",
+   "name": "Prolactin Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 600
+  },
+  {
+   "id": "T-043",
+   "name": "PSA-total Prostate Specific Antigen Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 700
+  },
+  {
+   "id": "T-044",
+   "name": "PTH-Intact Molecule Parathyroid hormone Serum/ plasma",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 1600
+  },
+  {
+   "id": "T-045",
+   "name": "LH-Luteinizing Hormone ECLIA Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 500
+  },
+  {
+   "id": "T-046",
+   "name": "FSH-Follicle Stimulating Hormone ECLIA Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 500
+  },
+  {
+   "id": "T-047",
+   "name": "T3-Free Free Tri-Iodothyronine Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 300
+  },
+  {
+   "id": "T-048",
+   "name": "T3-Total Tri Iodothyronine Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 250
+  },
+  {
+   "id": "T-049",
+   "name": "T4-Free Free Thyroxine Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 300
+  },
+  {
+   "id": "T-050",
+   "name": "T4-Total Thyroxine Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 250
+  },
+  {
+   "id": "T-051",
+   "name": "Thyroid Profile (T3, T4, TSH)",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 450
+  },
+  {
+   "id": "T-052",
+   "name": "Testosterone Total Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 600
+  },
+  {
+   "id": "T-053",
+   "name": "TSH (Ultrasensitive) ECLIA Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 300
+  },
+  {
+   "id": "T-054",
+   "name": "Vitamin B12 Cyanocobalamin Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 600
+  },
+  {
+   "id": "T-055",
+   "name": "Vitamin D Total-25 Hydroxy Plasma/Serum",
+   "category": "Immunology",
+   "reporting": "SAME DAY",
+   "price": 900
+  },
+  {
+   "id": "T-056",
+   "name": "Sputum AFB / ZN Stain",
+   "category": "Microbiology",
+   "reporting": "SAME DAY",
+   "price": 350
+  },
+  {
+   "id": "T-057",
+   "name": "Sputum Gram Stain",
+   "category": "Microbiology",
+   "reporting": "SAME DAY",
+   "price": 350
+  },
+  {
+   "id": "T-058",
+   "name": "Urine Culture",
+   "category": "Microbiology",
+   "reporting": "3-4 DAYS",
+   "price": 900
+  },
+  {
+   "id": "T-059",
+   "name": "Stool Culture",
+   "category": "Microbiology",
+   "reporting": "3-4 DAYS",
+   "price": 900
+  },
+  {
+   "id": "T-060",
+   "name": "Sputum Culture",
+   "category": "Microbiology",
+   "reporting": "3-4 DAYS",
+   "price": 1000
+  },
+  {
+   "id": "T-061",
+   "name": "Pus Culture",
+   "category": "Microbiology",
+   "reporting": "3-4 DAYS",
+   "price": 1000
+  },
+  {
+   "id": "T-062",
+   "name": "COVID RT-PCR",
+   "category": "Microbiology",
+   "reporting": "SAME DAY",
+   "price": 600
+  },
+  {
+   "id": "T-063",
+   "name": "Dengue Rapid - NS1 Antigen",
+   "category": "Serology",
+   "reporting": "SAME DAY",
+   "price": 300
+  },
+  {
+   "id": "T-064",
+   "name": "Dengue Rapid - IgG",
+   "category": "Serology",
+   "reporting": "SAME DAY",
+   "price": 300
+  },
+  {
+   "id": "T-065",
+   "name": "Dengue Rapid - IgM",
+   "category": "Serology",
+   "reporting": "SAME DAY",
+   "price": 300
+  },
+  {
+   "id": "T-066",
+   "name": "Dengue ELISA - NS1 Antigen",
+   "category": "Serology",
+   "reporting": "NEXT DAY",
+   "price": 600
+  },
+  {
+   "id": "T-067",
+   "name": "Dengue ELISA - IgG",
+   "category": "Serology",
+   "reporting": "NEXT DAY",
+   "price": 600
+  },
+  {
+   "id": "T-068",
+   "name": "Dengue ELISA - IgM",
+   "category": "Serology",
+   "reporting": "NEXT DAY",
+   "price": 600
+  },
+  {
+   "id": "T-069",
+   "name": "Widal",
+   "category": "Serology",
+   "reporting": "SAME DAY",
+   "price": 150
+  },
+  {
+   "id": "T-070",
+   "name": "HIV",
+   "category": "Serology",
+   "reporting": "SAME DAY",
+   "price": 250
+  },
+  {
+   "id": "T-071",
+   "name": "HbsAg",
+   "category": "Serology",
+   "reporting": "SAME DAY",
+   "price": 200
+  },
+  {
+   "id": "T-072",
+   "name": "HCV",
+   "category": "Serology",
+   "reporting": "SAME DAY",
+   "price": 300
+  },
+  {
+   "id": "T-073",
+   "name": "VDRL",
+   "category": "Serology",
+   "reporting": "SAME DAY",
+   "price": 250
+  },
+  {
+   "id": "T-074",
+   "name": "Malaria Antigen",
+   "category": "Serology",
+   "reporting": "SAME DAY",
+   "price": 200
+  },
+  {
+   "id": "T-075",
+   "name": "COVID Antigen",
+   "category": "Serology",
+   "reporting": "SAME DAY",
+   "price": 500
+  },
+  {
+   "id": "T-085",
+   "name": "Kidney Function Test (with Electrolytes)",
+   "category": "Profiles",
+   "reporting": "SAME DAY",
+   "price": 850
+  },
+  {
+   "id": "T-086",
+   "name": "Kidney Function Test",
+   "category": "Profiles",
+   "reporting": "SAME DAY",
+   "price": 550
+  },
+  {
+   "id": "T-087",
+   "name": "Liver Function Test",
+   "category": "Profiles",
+   "reporting": "SAME DAY",
+   "price": 550
+  },
+  {
+   "id": "T-088",
+   "name": "Lipid Profile",
+   "category": "Profiles",
+   "reporting": "SAME DAY",
+   "price": 550
+  },
+  {
+   "id": "T-089",
+   "name": "Hormonal Profile (Female)",
+   "category": "Profiles",
+   "reporting": "NEXT DAY",
+   "price": 2369
+  },
+  {
+   "id": "T-090",
+   "name": "Hormonal Profile (Male)",
+   "category": "Profiles",
+   "reporting": "NEXT DAY",
+   "price": 1963
+  }
+ ],
+ "slots": [
+  "6:00 AM – 7:00 AM",
+  "7:00 AM – 8:00 AM",
+  "8:00 AM – 9:00 AM",
+  "9:00 AM – 10:00 AM",
+  "10:00 AM – 11:00 AM",
+  "11:00 AM – 12:00 PM"
+ ]
+}
