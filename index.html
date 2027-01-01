@@ -155,6 +155,7 @@ h2.t:after{content:"";display:block;width:46px;height:4px;border-radius:4px;back
 .rchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rchips button{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}.rchips button.on{background:var(--blue);color:#fff}
 .mcard{background:linear-gradient(135deg,#0b5f8a,#1e88e5 60%,#42a5f5);color:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 6px 18px rgba(11,95,138,.35)}.mcard h3{margin:0;font-size:1.05rem;letter-spacing:.5px}.mcard .nm{font-size:1.25rem;font-weight:700;margin:12px 0 2px}.mcard .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.mcard small{opacity:.85;display:block}.mcard .qrb{background:#fff;border-radius:8px;padding:6px;line-height:0}
 #net{position:fixed;left:0;right:0;top:0;background:#b43c0c;color:#fff;text-align:center;padding:7px 10px;font-size:.88rem;z-index:200}#net[hidden]{display:none}#rsm{position:fixed;left:10px;right:10px;bottom:10px;background:#0b5f8a;color:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;z-index:90;font-size:.9rem}#rsm button{border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:600;cursor:pointer}
+.fbs button{border:0;background:none;font-size:2.2rem;line-height:1;color:#f5a623;cursor:pointer;padding:6px 5px}.fbq{display:flex;gap:8px;margin:6px 0 14px}#dlg .fbq label{flex:1;margin:0;font-weight:600}.fbq input{position:absolute;opacity:0;width:1px;height:1px}.fbq span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 6px}.fbq input:checked+span{border-color:var(--blue);background:#e8f4fc;color:var(--blue)}.fbq input:focus-visible+span{outline:2px solid var(--blue)}
 .insg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.insg button{border:1px solid #e6ecf6;background:#fff;border-radius:16px;padding:16px 10px;font:inherit;font-weight:700;color:var(--navy);cursor:pointer;box-shadow:0 8px 26px #1c234012}.insg i{display:block;font-style:normal;font-size:1.8rem;margin-bottom:4px}
 [data-ins][hidden],#dlg label[hidden]{display:none!important}#if select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;font-weight:400;background:#fff}#if label{margin-top:10px}
 nav a{white-space:nowrap}@media(min-width:861px) and (max-width:1300px){nav{gap:13px}nav a{font-size:.9rem}}
@@ -707,8 +708,22 @@ function openLead(){openDlg();const d=$('#dbody');
       d.innerHTML=X+'<h2>Thank you! 🎉</h2><p>We have your details.</p>'+(r.code?`<div class="hint" style="text-align:center;font-size:1.05rem"><b>Your offer code: ${esc(r.code)}</b><br>Join HS 369 for just <b>${inr(r.price)}</b> (valid till ${esc(r.till)})</div><button class="btn full" id="lj">Join HS 369 now</button>`:'<p>Our team will contact you soon.</p>')+'<button class="btn full o2" onclick="closeDlg()">Close</button>';
       const j=$('#lj');if(j)j.onclick=()=>{closeDlg();start('mem',null,r.code)}}
     catch(x){b.disabled=false;b.textContent='Submit';er(x.message)}}}
-if((/[?&]src=/.test(location.search)&&!/^#insurance/.test(location.hash))||location.hash==='#lead')setTimeout(()=>{try{openLead()}catch(e){}},700);
+const FBK=new URLSearchParams(location.search).get('fb');
+if((!FBK&&/[?&]src=/.test(location.search)&&!/^#insurance/.test(location.hash))||location.hash==='#lead')setTimeout(()=>{try{openLead()}catch(e){}},700);
 window.addEventListener('hashchange',()=>{if(location.hash==='#lead')openLead()});
+
+/* ===== Visit feedback (signed link: ?fb=...) ===== */
+async function openFb(){openDlg();const d=$('#dbody'),T='<h2>How was your visit?</h2>';d.innerHTML=X+T+'<p class="msg">Loading…</p>';let r;
+  const end=()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}};
+  try{r=await api('feedbackInfo',{k:FBK})}catch(x){d.innerHTML=X+T+'<p class="err"></p>'+(x.code==='LINK'?'':'<button class="btn full" id="fbr">Try again</button>');d.querySelector('.err').textContent=x.message;if($('#fbr'))$('#fbr').onclick=openFb;return}
+  if(r.done){d.innerHTML=X+'<h2>Thank you 🙏</h2><p>We already have your feedback for this visit.</p>';return end()}
+  const ch=(n,l)=>'<div class="fbq">'+l.map(x=>`<label><input type="radio" name="${n}" value="${x}"><span>${x}</span></label>`).join('')+'</div>';
+  d.innerHTML=X+T+'<p class="note">Hello '+esc(r.name)+', '+esc(r.phlebo||'our phlebotomist')+' collected your sample on '+esc(r.date)+'. Your answers go to the Health Space office.</p><form id="fbf"><b>Overall rating</b><div class="fbs" id="fbs">'+[1,2,3,4,5].map(i=>`<button type="button" data-r="${i}" aria-label="${i} star">☆</button>`).join('')+'</div><b>Did we come on time?</b>'+ch('onTime',['Yes','No'])+'<b>Were gloves used?</b>'+ch('gloves',['Yes','No','Not sure'])+'<b>How was the behaviour?</b>'+ch('behaviour',['Good','Okay','Poor'])+'<label>Anything else? (optional)<textarea name="comment" rows="2" maxlength="300"></textarea></label><p class="err" id="fbe"></p><button class="btn full">Send feedback</button></form>';
+  let rt=0;$('#fbs').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rt=+b.dataset.r;$('#fbs').querySelectorAll('button').forEach((x,i)=>x.textContent=i<rt?'★':'☆')};
+  $('#fbf').onsubmit=async e=>{e.preventDefault();if(!rt)return $('#fbe').textContent='Please select a rating.';const b=$('#fbf .btn');b.disabled=true;b.textContent='Please wait…';
+    try{await api('feedback',{...Object.fromEntries(new FormData(e.target)),k:FBK,rating:rt},true);d.innerHTML=X+'<h2>Thank you 🙏</h2><p>Your feedback has been sent.</p><button class="btn full o2" onclick="closeDlg()">Close</button>';end()}
+    catch(x){b.disabled=false;b.textContent='Send feedback';$('#fbe').textContent=x.message}}}
+if(FBK)setTimeout(openFb,300);
 
 /* ===== Insurance inquiry (direct link: #insurance-form). Types, companies, advisor name and code come from the Settings tab ===== */
 const INS0={on:true,types:['Health','Car','Two-wheeler','Commercial vehicle','Personal accident','Travel','Home','Shop / Business'],companies:['IndusInd General Insurance','Other company','Not sure - please suggest'],advisor:'',code:''},
@@ -735,7 +750,7 @@ const insGo=()=>{if(location.hash==='#insurance-form')cfg().catch(()=>{}).then((
 
 if(AU)api('pMe',{},true).then(m=>{AU=Object.assign(AU,m);saveAU();paintAU()}).catch(()=>{});
 const netBar=()=>{$('#net').hidden=navigator.onLine!==false};window.addEventListener('offline',netBar);window.addEventListener('online',netBar);netBar();
-setTimeout(()=>{if(!/[?&]src=/.test(location.search)&&location.hash!=='#lead'&&location.hash!=='#insurance-form')draftAsk()},900);
+setTimeout(()=>{if(!FBK&&!/[?&]src=/.test(location.search)&&location.hash!=='#lead'&&location.hash!=='#insurance-form')draftAsk()},900);
 
 /* ===== Home banners (swipe) — put your own image in a slide with img:'banner1.jpg' ===== */
 const BANNERS=[
