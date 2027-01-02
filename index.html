@@ -156,6 +156,7 @@ h2.t:after{content:"";display:block;width:46px;height:4px;border-radius:4px;back
 .mcard{background:linear-gradient(135deg,#0b5f8a,#1e88e5 60%,#42a5f5);color:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 6px 18px rgba(11,95,138,.35)}.mcard h3{margin:0;font-size:1.05rem;letter-spacing:.5px}.mcard .nm{font-size:1.25rem;font-weight:700;margin:12px 0 2px}.mcard .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.mcard small{opacity:.85;display:block}.mcard .qrb{background:#fff;border-radius:8px;padding:6px;line-height:0}
 #net{position:fixed;left:0;right:0;top:0;background:#b43c0c;color:#fff;text-align:center;padding:7px 10px;font-size:.88rem;z-index:200}#net[hidden]{display:none}#rsm{position:fixed;left:10px;right:10px;bottom:10px;background:#0b5f8a;color:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;z-index:90;font-size:.9rem}#rsm button{border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:600;cursor:pointer}
 .fbs button{border:0;background:none;font-size:2.2rem;line-height:1;color:#f5a623;cursor:pointer;padding:6px 5px}.fbq{display:flex;gap:8px;margin:6px 0 14px}#dlg .fbq label{flex:1;margin:0;font-weight:600}.fbq input{position:absolute;opacity:0;width:1px;height:1px}.fbq span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 6px}.fbq input:checked+span{border-color:var(--blue);background:#e8f4fc;color:var(--blue)}.fbq input:focus-visible+span{outline:2px solid var(--blue)}
+.fbc{max-width:560px;margin:24px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}.fbc h3{margin:0 0 4px;color:var(--navy)}.fbc p{margin:0 0 14px;color:var(--mut)}.fbc .btn{margin:4px;display:inline-block;text-decoration:none}
 .insg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.insg button{border:1px solid #e6ecf6;background:#fff;border-radius:16px;padding:16px 10px;font:inherit;font-weight:700;color:var(--navy);cursor:pointer;box-shadow:0 8px 26px #1c234012}.insg i{display:block;font-style:normal;font-size:1.8rem;margin-bottom:4px}
 [data-ins][hidden],#dlg label[hidden]{display:none!important}#if select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;font-weight:400;background:#fff}#if label{margin-top:10px}
 nav a{white-space:nowrap}@media(min-width:861px) and (max-width:1300px){nav{gap:13px}nav a{font-size:.9rem}}
@@ -209,7 +210,7 @@ nav a{white-space:nowrap}@media(min-width:861px) and (max-width:1300px){nav{gap:
 
 <section id="reviews" style="background:var(--bg)"><div class="w"><h2 class="t">What Our Customers Say</h2><p class="sub">Real feedback from our patients</p>
 <div id="tms" class="slider"></div>
-<div class="arrows"><button aria-label="Previous" onclick="slide(-1)">‹</button><button aria-label="Next" onclick="slide(1)">›</button></div></div></section>
+<div class="arrows"><button aria-label="Previous" onclick="slide(-1)">‹</button><button aria-label="Next" onclick="slide(1)">›</button></div><div class="fbc"><h3>Your Feedback</h3><p>Used our services? Tell us how it went, or share your experience on Google to help others choose.</p><button class="btn" type="button" id="fbo">✍️ Give Feedback</button> <a class="btn o2" id="gr" target="_blank" rel="noopener">⭐ Google Reviews</a></div></div></section>
 
 
 </main>
@@ -226,7 +227,8 @@ nav a{white-space:nowrap}@media(min-width:861px) and (max-width:1300px){nav{gap:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 /* ===== CONFIG: paste your Apps Script Web App URL (ends with /exec) and social links ===== */
-const CFG={API:'https://script.google.com/macros/s/AKfycbze0YahBu--60tTj1o2OrczXfZzL-EC56hRGWn6IAHy-U9t8-OS--yjbIzA7iy4L5uc/exec',
+const CFG={googleReviews:'https://www.google.com/search?q=health+space+healthcare+services+nashik+reviews&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c-Fqx1MvVKVzt-K2bo8N1uMutNcsrrvXmWt5LkaU9wkIL_3SEEIYta3qeQ4ZZVNZFFLG-8IWSrDkwBsCTP7SLdv3lmVlvqb-aSgRtdFcSyrxENwb1g6YfGvqRmeWqO31lsuFY4U%3D',
+  API:'https://script.google.com/macros/s/AKfycbze0YahBu--60tTj1o2OrczXfZzL-EC56hRGWn6IAHy-U9t8-OS--yjbIzA7iy4L5uc/exec',
   social:{Instagram:'https://www.instagram.com/healthspace_nashik/',WhatsApp:'https://wa.me/919096522533',Facebook:'',YouTube:''}};
 
 const $=s=>document.querySelector(s),
@@ -268,6 +270,7 @@ section('pk','packages',(d,el)=>{
   el.onclick=e=>{const b=e.target.closest('[data-i]');if(b)start('book',d[b.dataset.i])}});
 section('tms','testimonials',(d,el)=>{el.innerHTML=d.map(t=>`<figure class="tm"><div class="av">${t.photo?`<img src="${url(t.photo)}" alt="" loading="lazy">`:esc((t.name||'?')[0])}</div><div class="stars">★★★★★</div><blockquote>“${esc(t.review)}”</blockquote><figcaption><b>${esc(t.name)}</b></figcaption></figure>`).join('')});
 const slide=n=>{const e=$('#tms');e.scrollBy({left:n*e.clientWidth*.9,behavior:'smooth'})};
+$('#gr').href=CFG.googleReviews;
 $('#soc').innerHTML=Object.entries(CFG.social).filter(([,u])=>u).map(([k,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
 $('.burger').onclick=()=>$('nav').classList.toggle('open');
 document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
@@ -618,7 +621,7 @@ const SUPP=[
 "c": "Ayurved",
 "d": "Ayurvedic acidity relief",
 "s": "100 ml",
-"mrp": 210,
+"mrp": 225,
 "img": "supp/klear-cdt.webp",
 "u": "An Ayurvedic proprietary medicine effective for relief from acute acidity. A rich blend of 7 Ayurvedic herbs. Does not cause constipation, has no chalky taste and is not high in sodium. Sugar-free, low-calorie formula, suitable for people with diabetes and those watching calories.",
 "k": "Pittapapda, Yashtimadhu, Patolpatra, Shunthi, Shatavari and more."
@@ -628,7 +631,7 @@ const SUPP=[
 "c": "Ayurved",
 "d": "Ayurvedic cough relief",
 "s": "100 ml",
-"mrp": 210,
+"mrp": 225,
 "img": "supp/klearkof.webp",
 "u": "An Ayurvedic proprietary medicine that can help with seasonal cough, cold and flu, throat infection and breathing difficulty, without causing drowsiness or dizziness. Pleasant honey-ginger flavour. Sugar-free, low-calorie formula, suitable for people with diabetes and those watching calories.",
 "k": "10 traditional Ayurvedic herbs incl. Shunthi, Pippali, Vasa, Kantakari and Yashtimadhu."
@@ -729,8 +732,18 @@ async function openFb(){openDlg();const d=$('#dbody'),T='<h2>How was your visit?
     try{await api('feedback',{...Object.fromEntries(new FormData(e.target)),k:FBK,rating:rt},true);d.innerHTML=X+'<h2>Thank you 🙏</h2><p>Your feedback has been sent.</p><button class="btn full o2" onclick="closeDlg()">Close</button>';end()}
     catch(x){b.disabled=false;b.textContent='Send feedback';$('#fbe').textContent=x.message}}}
 if(FBK)setTimeout(openFb,300);
+/* ===== General feedback (home page): goes to our WhatsApp. The Google option is shown to everyone, whatever the rating (Google's rule) ===== */
+function openGenFb(){openDlg();const d=$('#dbody'),G='<a class="btn full o2" target="_blank" rel="noopener" href="'+esc(CFG.googleReviews)+'">⭐ Review us on Google</a>';
+  d.innerHTML=X+'<h2>Your Feedback</h2><form id="gf" novalidate><b>Overall rating</b><div class="fbs" id="gfs">'+[1,2,3,4,5].map(i=>`<button type="button" data-r="${i}" aria-label="${i} star">☆</button>`).join('')+'</div><label>Your Name<input name="name" maxlength="60" autocomplete="name" value="'+esc(AU?AU.name:'')+'"></label><label>Your feedback<textarea name="text" rows="3" maxlength="500"></textarea></label><p class="err" id="gfe"></p><button class="btn full">Send on WhatsApp</button></form>'+G;
+  let n=0;$('#gfs').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;n=+b.dataset.r;$('#gfs').querySelectorAll('button').forEach((x,i)=>x.textContent=i<n?'★':'☆')};
+  $('#gf').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),er=m=>$('#gfe').textContent=m;
+    if(!n)return er('Please select a rating.');if(v.name.trim().length<2)return er('Please enter your name.');if(v.text.trim().length<3)return er('Please write your feedback.');
+    const u=wa('Feedback for Health Space\nRating: '+n+'/5\nName: '+v.name.trim()+'\n'+v.text.trim());
+    d.innerHTML=X+'<h2>Almost done 🙏</h2><p>Tap the button, then press Send in WhatsApp.</p><a class="btn full" target="_blank" rel="noopener" href="'+esc(u)+'">Open WhatsApp</a>'+G+'<button class="btn full o2" onclick="closeDlg()">Close</button>'}}
+$('#fbo').onclick=openGenFb;
 
 /* ===== Insurance inquiry (direct link: #insurance-form). Types, companies, advisor name and code come from the Settings tab ===== */
+const INS_PORT='Roll Over (Port your Policy)';
 const INS0={on:true,types:['Health','Car','Two-wheeler','Commercial vehicle','Personal accident','Travel','Home','Shop / Business'],companies:['IndusInd General Insurance','Other company','Not sure - please suggest'],advisor:'',code:''},
   insC=()=>(C&&C.Insurance)||INS0,
   insIc=t=>/health|medi/i.test(t)?'🩺':/two|bike|scoot/i.test(t)?'🛵':/commercial|truck/i.test(t)?'🚚':/car|motor|vehicle/i.test(t)?'🚗':/accident/i.test(t)?'🦺':/travel/i.test(t)?'✈️':/home|house/i.test(t)?'🏠':/shop|business/i.test(t)?'🏪':'🛡️',
@@ -739,15 +752,18 @@ function insRender(){const c=insC();document.querySelectorAll('[data-ins]').forE
   $('#insg').innerHTML=c.types.map(t=>`<button type="button" data-it="${esc(t)}"><i aria-hidden="true">${insIc(t)}</i>${esc(t)}</button>`).join('');
   $('#insn').textContent=(c.advisor?'Insurance advisor: '+c.advisor+(c.code?' · Code: '+c.code:'')+'. ':c.code?'Advisor code: '+c.code+'. ':'')+'Insurance is the subject matter of solicitation. Policies are issued by the insurance company, not by Health Space.'}
 function openIns(type){const c=insC();if(!c.on)return;openDlg();const d=$('#dbody'),op=(l,s)=>l.map(x=>`<option${x===s?' selected':''}>${esc(x)}</option>`).join('');
-  d.innerHTML=X+'<h2>Insurance Inquiry</h2><p class="note">Share a few details and we will call you with options.</p><form id="if" novalidate><label>Insurance type<select name="type"><option value="">Select</option>'+op(c.types,type)+'</select></label><label>What do you need?<select name="need">'+op(['New policy','Renewal','Compare quotes','Claim help'])+'</select></label><label id="iex" hidden>Current policy expiry date (optional)<input name="expiry" type="date"></label><label id="ivh" hidden>Vehicle number (optional)<input name="vehicle" maxlength="13" autocapitalize="characters" placeholder="MH15AB1234"></label><label id="icv" hidden>Who should be covered?<select name="cover">'+op(['Only me','Me and spouse','Family with children','Parents','Employees / group'])+'</select></label><label>Preferred company<select name="company">'+op(c.companies)+'</select></label><label>Your Name<input name="name" autocomplete="name" value="'+esc(AU?AU.name:'')+'"></label><label>Mobile Number<input name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" value="'+esc(AU?AU.mobile:'')+'"></label><label>Message (optional)<textarea name="message" rows="2" maxlength="300"></textarea></label><p class="note">Please do not write Aadhaar, PAN, bank or illness details here. Your lab reports are not used for this inquiry.</p><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="consent" style="width:auto;margin-top:4px"> <span>I agree that Health Space may contact me by call or WhatsApp about this inquiry, and share these details with an insurance company to get a quote.</span></label><p class="err" id="ierr"></p><button class="btn full">Send Inquiry</button></form>';
-  const f=$('#if'),sync=()=>{const t=f.elements.type.value;$('#ivh').hidden=!insVeh(t);$('#icv').hidden=!insHl(t);$('#iex').hidden=f.elements.need.value!=='Renewal'};f.elements.type.onchange=f.elements.need.onchange=sync;sync();
+  d.innerHTML=X+'<h2>Insurance Inquiry</h2><p class="note">Share a few details and we will call you with options.</p><form id="if" novalidate><label>Insurance type<select name="type"><option value="">Select</option>'+op(c.types,type)+'</select></label><label>What do you need?<select name="need">'+op(['New policy','Renewal',INS_PORT,'Compare quotes','Claim help'])+'</select></label><label id="iex" hidden>Current policy expiry date (optional)<input name="expiry" type="date"></label><label id="ivh" hidden>Vehicle number (optional)<input name="vehicle" maxlength="13" autocapitalize="characters" placeholder="MH15AB1234"></label><label id="icv" hidden>Who should be covered?<select name="cover">'+op(['Only me','Me and spouse','Family with children','Parents','Employees / group'])+'</select></label><label>Preferred company<select name="company">'+op(c.companies)+'</select></label><label>Your Name<input name="name" autocomplete="name" value="'+esc(AU?AU.name:'')+'"></label><label>Mobile Number<input name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" value="'+esc(AU?AU.mobile:'')+'"></label><label>Email (optional)<input name="email" type="email" maxlength="100" autocomplete="email" value="'+esc(AU?AU.email:'')+'"></label><label>Message (optional)<textarea name="message" rows="2" maxlength="300"></textarea></label><p class="note">Please do not write Aadhaar, PAN, bank or illness details here. Your lab reports are not used for this inquiry.</p><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="consent" style="width:auto;margin-top:4px"> <span>I agree that Health Space may contact me by call or WhatsApp about this inquiry, and share these details with an insurance company to get a quote.</span></label><p class="err" id="ierr"></p><button class="btn full">Send Inquiry</button></form>';
+  const f=$('#if'),sync=()=>{const t=f.elements.type.value;$('#ivh').hidden=!insVeh(t);$('#icv').hidden=!insHl(t);$('#iex').hidden=!['Renewal',INS_PORT].includes(f.elements.need.value)};f.elements.type.onchange=f.elements.need.onchange=sync;sync();
   f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),b=f.querySelector('.btn'),er=m=>$('#ierr').textContent=m;
     if(!v.type)return er('Please select the insurance type.');if((v.name||'').trim().length<2)return er('Please enter your name.');if(!/^[6-9]\d{9}$/.test(v.mobile||''))return er('Please enter a valid 10-digit mobile number.');if(!v.consent)return er('Please tick the consent box.');
-    if(!insVeh(v.type))v.vehicle='';if(!insHl(v.type))v.cover='';if(v.need!=='Renewal')v.expiry='';
-    const wa=id=>CFG.social.WhatsApp+'?text='+encodeURIComponent(['Insurance inquiry'+(id?' '+id:''),'Name: '+v.name,'Mobile: '+v.mobile,'Type: '+v.type+' ('+v.need+')',v.expiry&&'Expiry: '+v.expiry,v.vehicle&&'Vehicle: '+v.vehicle,v.cover&&'Cover: '+v.cover,'Company: '+v.company,v.message&&'Message: '+v.message].filter(Boolean).join('\n')),
+    if(!insVeh(v.type))v.vehicle='';if(!insHl(v.type))v.cover='';if(!['Renewal',INS_PORT].includes(v.need))v.expiry='';v.email=(v.email||'').trim();
+    if(v.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email))return er('Please enter a valid email address.');
+    /* a backend without the Email column / Roll Over option does not send Insurance.needs: put both in the message so nothing is lost */
+    const old=!insC().needs,body=!old?v:{...v,need:v.need===INS_PORT?'Compare quotes':v.need,message:[v.need===INS_PORT?INS_PORT:'',v.email?'Email: '+v.email:'',v.message].filter(Boolean).join(' | ')};
+    const wa=id=>CFG.social.WhatsApp+'?text='+encodeURIComponent(['Insurance inquiry'+(id?' '+id:''),'Name: '+v.name,'Mobile: '+v.mobile,v.email&&'Email: '+v.email,'Type: '+v.type+' ('+v.need+')',v.expiry&&'Expiry: '+v.expiry,v.vehicle&&'Vehicle: '+v.vehicle,v.cover&&'Cover: '+v.cover,'Company: '+v.company,v.message&&'Message: '+v.message].filter(Boolean).join('\n')),
       wb=(id,t)=>'<a class="btn full" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none" href="'+esc(wa(id))+'">'+t+'</a>';
     b.disabled=true;b.textContent='Please wait…';er('');
-    try{const r=await api('insurance',{...v,consent:true,source:LSRC},true);if(r.queued)return HSN.queuedView(d);
+    try{const r=await api('insurance',{...body,consent:true,source:LSRC},true);if(r.queued)return HSN.queuedView(d);
       d.innerHTML=X+'<h2>Inquiry received ✅</h2><p>Your inquiry number is <b>'+esc(r.id)+'</b>. Our team will call you on '+esc(v.mobile)+'.</p>'+wb(r.id,'Also send on WhatsApp')+'<button class="btn full o2" onclick="closeDlg()">Close</button>'}
     catch(x){b.disabled=false;b.textContent='Send Inquiry';er(x.message);const o=$('#iwa');if(o)o.remove();b.insertAdjacentHTML('afterend','<div id="iwa" style="margin-top:8px">'+wb('','Send on WhatsApp instead')+'</div>')}}}
 $('#insg').onclick=e=>{const b=e.target.closest('[data-it]');if(b)openIns(b.dataset.it)};$('#insb').onclick=()=>openIns();insRender();

@@ -134,6 +134,26 @@ const T = {
     await a.page.click('#bkA'); await a.page.click('#lo'); await a.page.waitForTimeout(200);
     const left = await a.page.evaluate(() => new Promise(ok => { const r = indexedDB.open('healthspace'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').getAllKeys(); q.onsuccess = () => ok(q.result.filter(k => k.startsWith('u:'))); }; }));
     assert.deepEqual(left, []); await a.end();
+  },
+  async 'insurance: roll over and email reach an old and an updated backend'() {
+    const a = await app(); let needs; a.answer.config = () => ({...seed.config, Insurance: {...seed.config.Insurance, ...(needs ? {needs} : {})}});
+    const go = async () => {
+      await a.open(); await a.page.waitForTimeout(300); await a.page.click('#insb'); await a.page.selectOption('#if [name=type]', 'Health');
+      await a.page.selectOption('#if [name=need]', 'Roll Over (Port your Policy)'); assert.ok(await a.page.isVisible('#iex')); await a.shot('5-insurance');
+      await a.page.fill('#if [name=name]', 'Test Patient'); await a.page.fill('#if [name=mobile]', '9000000001'); await a.page.check('#if [name=consent]');
+      await a.page.fill('#if [name=email]', 'bad'); await a.page.click('#if .btn'); assert.match(await a.page.textContent('#ierr'), /valid email/);
+      await a.page.fill('#if [name=email]', 't@example.com'); await a.page.click('#if .btn'); await a.page.waitForSelector('text=Inquiry received'); return a.sent('insurance').at(-1).data;
+    };
+    let d = await go(); assert.equal(d.need, 'Compare quotes'); assert.equal(d.message, 'Roll Over (Port your Policy) | Email: t@example.com');
+    needs = ['Roll Over (Port your Policy)']; d = await go(); assert.equal(d.need, needs[0]); assert.equal(d.email, 't@example.com'); assert.equal(d.message, ''); await a.end();
+  },
+  async 'feedback form, Google reviews link and syrup price'() {
+    const a = await app(); await a.open(); assert.match(await a.page.getAttribute('#gr', 'href'), /^https:\/\/www\.google\.com\/search\?q=health\+space/);
+    await a.page.locator('#fbo').scrollIntoViewIfNeeded(); await a.shot('6-feedback'); await a.page.click('#fbo'); await a.page.click('#gfs [data-r="2"]');
+    await a.page.fill('#gf [name=name]', 'Test Patient'); await a.page.fill('#gf [name=text]', 'Nice & quick'); await a.shot('7-feedback-form'); await a.page.click('#gf .btn');
+    const u = new URL(await a.page.getAttribute('#dbody a[href*="wa.me"]', 'href')); assert.ok(u.searchParams.get('text').includes('Rating: 2/5') && u.searchParams.get('text').includes('Nice & quick'));
+    assert.ok(await a.page.isVisible('#dbody a[href*="google.com"]')); await a.page.click('#dbody >> text=Close');
+    await a.page.click('#spc [data-c="Ayurved"]'); assert.equal(await a.page.locator('#sp article:has-text("₹225")').count(), 2); await a.page.locator('#sp').scrollIntoViewIfNeeded(); await a.shot('8-syrup'); await a.end();
   }
 };
 let bad = 0;
