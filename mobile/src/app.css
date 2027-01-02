@@ -7,4 +7,4 @@ header{top:env(safe-area-inset-top)}
 #hsq[hidden]{display:none}
 .hsi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.hsi b{display:block}.hsi small{display:block;color:var(--mut);margin:2px 0 8px}
 .hsi button{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:11px 14px;margin-right:8px;font:inherit;font-weight:600}
-body:has(#rsm) #hsq{bottom:calc(158px + env(safe-area-inset-bottom))}
+body:has(#rsm) #hsq{bottom:calc(172px + env(safe-area-inset-bottom))}

@@ -175,7 +175,7 @@ label{font-size:1rem}.note,.hint{font-size:.94rem}.hint a,nav a{color:var(--blue
 .steps{display:flex;gap:6px;list-style:none;margin:0 0 14px;padding:0}.steps li{flex:1;border-top:5px solid #d3dcea;padding-top:5px;font-size:.86rem;font-weight:600;color:var(--mut)}.steps li.on{border-color:var(--blue);color:var(--blue)}
 .pkh h3{font-size:1.1rem}.pr b{font-size:1.5rem}.pr s{font-size:.9rem;opacity:1}.lab{font-size:.9rem}.tests li{font-size:.94rem}.pk .btn{font-size:1.02rem}.pk{height:480px}
 .cats button{min-height:42px;padding:8px 15px;font-size:.94rem}.spb{font-size:.96rem}.spb .off{font-size:.88rem}
-.ti{min-height:52px;font-size:1rem}.ti small{font-size:.86rem}.chip2{font-size:.94rem}.chip2 button{min-width:36px;min-height:36px}.rchips button{min-height:42px;font-size:.94rem}.prf button{min-height:44px;padding:0 10px}.prf small,.who small{color:var(--mut);font-size:.88rem}.tabs button{min-height:46px;color:var(--ink)}.mini{min-height:40px}#rsm button{min-height:42px}
+.ti{min-height:52px;font-size:1rem}.ti small{font-size:.86rem}.chip2{font-size:.94rem}.chip2 button{min-width:36px;min-height:36px}.rchips button{min-height:42px;font-size:.94rem}.prf button{min-height:44px;padding:0 10px}.prf small,.who small{color:var(--mut);font-size:.88rem}.tabs button{min-height:46px;color:var(--ink)}.mini{min-height:40px}#rsm button{min-height:42px}#rsm span:last-child{display:flex;gap:6px;flex:none}
 .card p,.intro p{font-size:1rem}.card.sv u{font-size:1rem;padding:6px 0}.arrows button{width:48px;height:48px}.dx span,.aw span{font-size:.95rem}.hb{height:44px!important;min-width:44px!important}.burger{min-width:44px;min-height:44px}
 .intro .btn{padding:13px 20px}#hb{font-size:1.1rem}
 @media(max-width:699px){.spn{font-size:.84rem;height:3.75em;margin:5px 6px 0}.spp{margin:3px 6px 6px}.spp b{font-size:1.02rem}.spp s{font-size:.78rem}.spp small{font-size:.78rem}.off{font-size:.74rem}.sp .mp{font-size:.74rem;margin:0 6px 2px}.sp .btn{font-size:.9rem;min-height:42px;padding:8px 2px;margin:auto 6px 6px}.intro .btn{display:block;width:100%;margin:12px 0 0}}
@@ -492,7 +492,7 @@ async function submit(){
     if(e.code==='SLOT_FULL'){F.step=1;F.slot=null;draw();err(e.message);return}
     b.disabled=false;b.textContent='Submit '+(B||K?'Booking':'Membership');err(e.message+(e.code?'':' Tapping Submit again is safe.'));if(e.net&&window.HSN)HSN.offerQueue(act,body)}}
 /* ===== Nutritional Supplements: 25% off, order via WhatsApp ===== */
-const SUPP_DISCOUNT=25, SUPP_BASE=window.HSN?'':'https://hs0369.github.io/Health-Space/', SUPP_WA='919096522533';
+const SUPP_DISCOUNT=25, SUPP_BASE='', SUPP_WA='919096522533';
 const SUPP=[
 {
 "n": "Pre-Meal Nutrition",
