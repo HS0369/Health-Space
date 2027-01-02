@@ -157,7 +157,6 @@ h2.t:after{content:"";display:block;width:46px;height:4px;border-radius:4px;back
 #net{position:fixed;left:0;right:0;top:0;background:#b43c0c;color:#fff;text-align:center;padding:7px 10px;font-size:.88rem;z-index:200}#net[hidden]{display:none}#rsm{position:fixed;left:10px;right:10px;bottom:10px;background:#0b5f8a;color:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;z-index:90;font-size:.9rem}#rsm button{border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:600;cursor:pointer}
 .fbs button{border:0;background:none;font-size:2.2rem;line-height:1;color:#f5a623;cursor:pointer;padding:6px 5px}.fbq{display:flex;gap:8px;margin:6px 0 14px}#dlg .fbq label{flex:1;margin:0;font-weight:600}.fbq input{position:absolute;opacity:0;width:1px;height:1px}.fbq span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 6px}.fbq input:checked+span{border-color:var(--blue);background:#e8f4fc;color:var(--blue)}.fbq input:focus-visible+span{outline:2px solid var(--blue)}
 .fbc{max-width:560px;margin:24px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}.fbc h3{margin:0 0 4px;color:var(--navy)}.fbc p{margin:0 0 14px;color:var(--mut)}.fbc .btn{margin:4px;display:inline-block;text-decoration:none}
-.ptr label{display:block!important}.ptr label input,.ptr label select{display:block;width:100%!important;box-sizing:border-box;margin-top:4px!important;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.pt2{display:flex;gap:10px}.pt2 label{flex:1}#dlg .ptr>b{display:inline-block}#dlg .ptr .mini{display:inline-block;float:right;margin:0;padding:3px 10px}#dlg .ptr>label{clear:both}
 .insg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.insg button{border:1px solid #e6ecf6;background:#fff;border-radius:16px;padding:16px 10px;font:inherit;font-weight:700;color:var(--navy);cursor:pointer;box-shadow:0 8px 26px #1c234012}.insg i{display:block;font-style:normal;font-size:1.8rem;margin-bottom:4px}
 [data-ins][hidden],#dlg label[hidden]{display:none!important}#if select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;font-weight:400;background:#fff}#if label{margin-top:10px}
 nav a{white-space:nowrap}@media(min-width:861px) and (max-width:1300px){nav{gap:13px}nav a{font-size:.9rem}}
@@ -211,7 +210,7 @@ nav a{white-space:nowrap}@media(min-width:861px) and (max-width:1300px){nav{gap:
 
 <section id="reviews" style="background:var(--bg)"><div class="w"><h2 class="t">What Our Customers Say</h2><p class="sub">Real feedback from our patients</p>
 <div id="tms" class="slider"></div>
-<div class="arrows"><button aria-label="Previous" onclick="slide(-1)">‹</button><button aria-label="Next" onclick="slide(1)">›</button></div><div class="fbc"><h3>Your Feedback</h3><p>Used our services? Tell us how it went, or share your experience on Google to help others choose.</p><button class="btn" type="button" id="fbo">✍️ Give Feedback</button> <a class="btn o2" id="gr" target="_blank" rel="noopener">⭐ Google Reviews</a></div></div></section>
+<div class="arrows"><button aria-label="Previous" onclick="slide(-1)">‹</button><button aria-label="Next" onclick="slide(1)">›</button></div><div class="fbc"><h3>Your Feedback</h3><p>Used our services? Share your experience on Google to help others choose.</p><a class="btn" id="gr" target="_blank" rel="noopener">⭐ Review us on Google</a></div></div></section>
 
 
 </main>
@@ -291,7 +290,7 @@ const openDlg=()=>{const d=$('#dlg');if(d.open)return;d.showModal?d.showModal():
 window.addEventListener('popstate',()=>{DH=false;rawClose()});
 $('#dlg').addEventListener('close',popDlg);
 function start(kind,p,code){
-  F={kind,p,step:1,pts:[],other:false,v:Object.assign(AU?{name:AU.name||'',email:AU.email||'',mobile:AU.mobile||''}:{},code?{code}:{}),sel:[],q:null,slot:null,rid:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))};
+  F={kind,p,step:1,other:false,v:Object.assign(AU?{name:AU.name||'',email:AU.email||'',mobile:AU.mobile||''}:{},code?{code}:{}),sel:[],q:null,slot:null,rid:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))};
   if(AU&&(kind==='book'||kind==='custom')){const s=(AU.profiles||[]).find(x=>x.relation==='Self');F.pids=s?[s.id]:[]}
   openDlg();
   const pf=AU&&(kind==='book'||kind==='custom')?api('pProfiles',{},true).then(l=>{AU.profiles=l;saveAU();const s=l.find(x=>x.relation==='Self');if(!(F.pids||[]).length&&s)F.pids=[s.id]}).catch(()=>{}):0;
@@ -335,20 +334,20 @@ function draw(){
     title=B?'Book: '+esc(p.title):K?'Book Home Collection':'HS 369 Membership';
   if(step===1){
     d.innerHTML=T(title)+`${AU||kind==='mem'?'':'<p class="hint">🔐 <a href="#" id="lgh">Login / Register</a> to get your HS 369 member discounts automatically.</p>'}<form id="f1" novalidate>${FIELDS[kind].map(([n,l,t])=>`<label>${l}${t==='area'?`<textarea name="${n}" rows="2">${esc(v[n])}</textarea>`:`<input name="${n}" type="${t||'text'}" value="${esc(v[n])}"${t==='tel'?' inputmode="numeric" maxlength="10"'+(AU?' readonly':''):''}${n==='pincode'?' inputmode="numeric" maxlength="6"':''}>`}</label>`).join('')}${K?testsBlock():''}${B||K?whoBlock():''}${B||K?`<button type="button" class="btn o2 full" id="loc">📍 Share my current location</button><p class="note" id="locs">${F.loc?'✓ Location saved':'Optional, but helps our phlebotomist find you exactly.'}</p><label>Collection Date<input type="date" name="date" min="${ist()}" max="${ist(+C.MaxAdvanceDays||15)}" value="${esc(v.date)}"></label><div id="slots" class="slots"></div>`:''}<p class="err" id="ferr"></p><button class="btn full">Continue</button></form>`;
-    $('#f1').onsubmit=async e=>{e.preventDefault();F.v=Object.fromEntries(new FormData(e.target));{const m=spotApply();if(m)return err(m)}if($('.pfc'))F.pids=[...document.querySelectorAll('.pfc:checked')].map(x=>x.value);const m=check();if(m)return err(m);
+    $('#f1').onsubmit=async e=>{e.preventDefault();F.v=Object.fromEntries(new FormData(e.target));if($('.pfc'))F.pids=[...document.querySelectorAll('.pfc:checked')].map(x=>x.value);spotApply();const m=check();if(m)return err(m);
       if(kind==='mem'){const cd=(F.v.code||'').trim();F.mcode=null;
         if(cd){const b=$('#f1').querySelector('button:not([type=button])');b.disabled=true;b.textContent='Checking code…';
           try{const r=await api('checkCode',{code:cd},true);if(!r.valid){b.disabled=false;b.textContent='Continue';return err('This offer code is not valid right now.')}F.mcode=r}catch(x){b.disabled=false;b.textContent='Continue';return err(x.message)}}
         F.step=3;draw();return}
       const b=$('#f1').querySelector('button:not([type=button])');b.disabled=true;b.textContent='Checking price…';err('');
-      try{if(window.HSN){const m=await HSN.checkSlot();if(m){b.disabled=false;b.textContent='Continue';return err(m)}}F.q=await api('quote',{kind,mobile:F.v.mobile,packageId:B?p.id:'',persons:useP()?((F.pids||[]).length||1):(F.v.persons||1),profileIds:F.pids||[],testIds:F.sel||[]},true);F.step=2;draw()}
+      try{if(window.HSN){const m=await HSN.checkSlot();if(m){b.disabled=false;b.textContent='Continue';return err(m)}}F.q=await api('quote',{kind,forOther:F.v.forOther||'',mobile:F.v.mobile,packageId:B?p.id:'',persons:useP()?((F.pids||[]).length||1):(F.v.persons||1),profileIds:F.pids||[],testIds:F.sel||[]},true);F.step=2;draw()}
       catch(x){if(x.net&&window.HSN)return HSN.saveBooking();b.disabled=false;b.textContent='Continue';err(x.message)}};
     if($('.fw'))wireSpot();if(B&&$('#np'))$('#np').onchange=e=>{$('#opl').style.display=+e.target.value>1?'block':'none'};
     wireWho();draftOn();
     const lh=$('#lgh');if(lh)lh.onclick=e=>{e.preventDefault();openAuth('in',()=>start(kind,p))};
     if(K)wireTests();if(B||K){$('#f1').elements.date.onchange=()=>{F.slot=null;slots()};if(v.date)slots();$('#loc').onclick=locate}
   }else if(step===2){
-    d.innerHTML=T('Booking Summary')+`<dl class="sum">${K?`<dt>Tests</dt><dd>${esc(testsLabel())}${F.rx?' · 📄 prescription attached':''}</dd>`:`<dt>Package</dt><dd>${esc(p.title)}${+v.persons>1?' × '+esc(v.persons)+' persons':''}${v.others&&!spot()?'<br><small>Others: '+esc(v.others)+'</small>':''}</dd>`}<dt>${useP()?'For':'Patient'}</dt><dd>${useP()?esc(pidNames().join(', '))+' · '+esc(v.mobile):spot()&&F.other?esc(ptTxt())+'<br><small>Booked by '+esc(v.name)+' · '+esc(v.mobile)+'</small>':esc([v.name,spot()?ptTxt():''].filter(Boolean).join(', '))+' · '+esc(v.mobile)}</dd><dt>Address</dt><dd>${esc([v.address,v.landmark,v.pincode].filter(Boolean).join(', '))}</dd><dt>Date</dt><dd>${esc(v.date)}</dd><dt>Time</dt><dd>${esc(F.slot)}</dd><dt>Location</dt><dd>${F.loc?'✓ Shared':'Not shared'}</dd><dt>Amount</dt><dd>${priceHtml()}</dd></dl>${K?(FIX?'<p class="note">The amount is fixed. Pay by UPI (QR) on the next step to confirm your booking.</p>':'<p class="note">Our team will call you to confirm the tests and price. You can pay by cash or UPI at the time of collection.</p>'):''}<p class="err" id="ferr"></p><button class="btn full" id="go">${K&&!FIX?'Confirm booking':'Proceed to Payment'}</button><button class="btn full o2" id="bk">Edit details</button>`;
+    d.innerHTML=T('Booking Summary')+`<dl class="sum">${K?`<dt>Tests</dt><dd>${esc(testsLabel())}${F.rx?' · 📄 prescription attached':''}</dd>`:`<dt>Package</dt><dd>${esc(p.title)}${+v.persons>1?' × '+esc(v.persons)+' persons':''}${v.others&&!spot()?'<br><small>Others: '+esc(v.others)+'</small>':''}</dd>`}<dt>${useP()?'For':'Patient'}</dt><dd>${useP()?esc(pidNames().join(', '))+' · '+esc(v.mobile):spot()?forTxt(v):esc(v.name)+' · '+esc(v.mobile)}</dd><dt>Address</dt><dd>${esc([v.address,v.landmark,v.pincode].filter(Boolean).join(', '))}</dd><dt>Date</dt><dd>${esc(v.date)}</dd><dt>Time</dt><dd>${esc(F.slot)}</dd><dt>Location</dt><dd>${F.loc?'✓ Shared':'Not shared'}</dd><dt>Amount</dt><dd>${priceHtml()}</dd></dl>${K?(FIX?'<p class="note">The amount is fixed. Pay by UPI (QR) on the next step to confirm your booking.</p>':'<p class="note">Our team will call you to confirm the tests and price. You can pay by cash or UPI at the time of collection.</p>'):''}<p class="err" id="ferr"></p><button class="btn full" id="go">${K&&!FIX?'Confirm booking':'Proceed to Payment'}</button><button class="btn full o2" id="bk">Edit details</button>`;
     $('#go').onclick=K&&!FIX?submitCustom:()=>{F.step=3;draw()};$('#bk').onclick=()=>{F.step=1;draw()};
   }else if(step===3){
     const link=`upi://pay?pa=${C.UpiId}&pn=${encodeURIComponent(C.UpiName)}&am=${amt}&cu=INR&tn=${encodeURIComponent(B?p.title:K?'Selected Tests':'HS 369 Membership')}`;
@@ -372,30 +371,23 @@ const priceHtml=()=>{const q=F.q,B=F.kind==='book';if(!q)return'';
   h+=`<b>${inr(q.total)}</b>`;
   if(!B&&(((F.v.tests||'').trim())||F.rx))h+='<br><small>+ other tests / prescription (price to be confirmed)</small>';
   return h};
-/* ----- "Book for someone else" and extra patients, typed on the spot (used when the backend offers it; logged-in users pick saved family members instead) ----- */
-const spot=()=>!useP()&&F.kind!=='mem'&&!!(C&&C.Features&&C.Features.patients);
-const ptRow=(p,i,no,fix)=>`<div class="who ptr"><b>Patient ${no}</b>${fix?'':` <button type="button" class="mini" data-rm="${i}">✕ Remove</button>`}<label>Patient name<input data-k="name" maxlength="40" value="${esc(p.name)}"></label><div class="pt2"><label>Age (years)<input data-k="age" inputmode="numeric" maxlength="3" value="${esc(p.age)}"></label><label>Gender<select data-k="gender">${['','Male','Female','Other'].map(x=>`<option value="${x}"${p.gender===x?' selected':''}>${x||'Select'}</option>`).join('')}</select></label></div></div>`;
-const spotBlock=()=>{const B=F.kind==='book',o=F.other,l=F.pts||[],n=l.length+(o?0:1);
-  return `<div class="who"><b>Who is this booking for?</b><label><input type="radio" class="fw" value=""${o?'':' checked'}> <span>Myself</span></label><label><input type="radio" class="fw" value="1"${o?' checked':''}> <span>Someone else</span></label></div>${o?'<p class="note">We will call you on your own mobile number above. Please enter the patient details here.</p>':''}${l.map((p,i)=>ptRow(p,i,i+(o?1:2),o&&!i)).join('')}${B?(n<6?'<button type="button" class="mini" id="ptadd">＋ Add another patient</button>':'')+'<p class="note">2 or more persons (1+1): <b>10% OFF</b>. HS 369 members get an <b>extra 10% OFF</b>. Calculated automatically.</p>':''}`};
-const capPts=()=>{if($('.fw'))F.pts=[...document.querySelectorAll('.ptr')].map(r=>Object.fromEntries([...r.querySelectorAll('[data-k]')].map(x=>[x.dataset.k,x.value.trim()])))};
-function wireSpot(){const go=fn=>{capForm();fn();draw()},E0=()=>({name:'',age:'',gender:''});
-  document.querySelectorAll('.fw').forEach(r=>r.onchange=()=>go(()=>{F.other=!!r.value;if(F.other&&!F.pts.length)F.pts=[E0()];if(!F.other)F.pts=F.kind==='book'?F.pts.slice(1):[]}));
-  if($('#ptadd'))$('#ptadd').onclick=()=>go(()=>F.pts.push(E0()));
-  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>go(()=>F.pts.splice(+b.dataset.rm,1)))}
-function spotApply(){if(!spot())return'';capPts();const l=F.pts||[];           // adds the patients to F.v, which every submit (and the offline queue) sends
-  for(const p of l){if(p.name.length<2)return'Please enter the patient name.';if(!/^\d{1,3}$/.test(p.age)||+p.age>120)return'Please enter the age of '+p.name+'.';if(!p.gender)return'Please select the gender of '+p.name+'.'}
-  if(l.length)Object.assign(F.v,{patients:JSON.stringify(l),forOther:F.other?'yes':''});
-  if(F.kind==='book')Object.assign(F.v,{persons:l.length+(F.other?0:1),others:(F.other?l.slice(1):l).map(p=>p.name).join(', ')});return''}
-const ptTxt=()=>(F.pts||[]).map(p=>p.name+' ('+p.gender+', '+(+p.age)+' yrs)').join(', ');
-const useP=()=>!!(AU&&(AU.profiles||[]).length);
+/* ----- "Someone else": no patient details here, the phlebotomist fills them at collection (needs the updated backend) ----- */
+const spot=()=>F.kind!=='mem'&&!!(C&&C.Features&&C.Features.later),fam=()=>!!(AU&&(AU.profiles||[]).length),isOther=()=>spot()&&!!F.other;
+const useP=()=>fam()&&!isOther();
+const spotWho=()=>`<div class="who"><b>Who is this booking for?</b><label><input type="radio" class="fw" value=""${F.other?'':' checked'}> <span>${fam()?'Myself / my family':'Myself'}</span></label><label><input type="radio" class="fw" value="1"${F.other?' checked':''}> <span>Someone else</span></label></div>${F.other?'<p class="note">No need to fill their details. Our phlebotomist will note them when collecting the sample. Please give the address where we should come.'+(AU?' HS 369 member prices are only for you and your saved family.':'')+'</p>':''}`;
+const spotN=()=>{const n=+(F.v.persons||1);return F.kind!=='book'?'':`<label>Number of persons<select name="persons">${[1,2,3,4,5,6].map(i=>`<option value="${i}"${i===n?' selected':''}>${i===1?'1 person':i+' persons'}</option>`).join('')}</select></label><p class="note">2 or more persons (1+1): <b>10% OFF</b>, calculated automatically. Our phlebotomist will note the other names.</p>`};
+function wireSpot(){document.querySelectorAll('.fw').forEach(r=>r.onchange=()=>{capForm();F.other=!!r.value;const s=fam()&&AU.profiles.find(x=>x.relation==='Self');F.pids=!F.other&&s?[s.id]:[];draw()})}
+function spotApply(){if(!spot()||useP())return;const n=F.kind==='book'?+F.v.persons||1:1;if(F.other)F.pids=[];      // F.v goes with every submit, and into the offline queue
+  if(F.other||n>1)Object.assign(F.v,{later:'yes',forOther:F.other?'yes':'',others:'Details at collection'})}
+const forTxt=v=>F.other?(+v.persons>1?v.persons+' persons':'Someone else')+'<br><small>Our phlebotomist will note the details. Booked by '+esc(v.name)+' · '+esc(v.mobile)+'</small>':esc(v.name)+(+v.persons>1?' + '+(v.persons-1)+' more':'')+' · '+esc(v.mobile);
 const pidNames=()=>(F.pids||[]).map(id=>((AU&&AU.profiles)||[]).find(p=>p.id===id)).filter(Boolean).map(p=>p.name);
 const famLine=p=>esc(p.relation)+(p.ageText?' · '+esc(p.ageText):'');
 const firstNote=()=>C&&+C.FirstBookingOff>0?`<p class="note">🎉 First booking? <b>₹${esc(C.FirstBookingOff)} OFF</b> on orders of ₹${esc(C.FirstBookingMin||500)}+ (applied automatically).</p>`:'';
 const whoBlock=()=>firstNote()+whoBlock0();
-const whoBlock0=()=>{if(spot())return spotBlock();if(!useP())return F.kind==='book'?personsBlock():'';
+const whoBlock0=()=>{if(!useP()&&spot())return spotWho()+spotN();if(!useP())return F.kind==='book'?personsBlock():'';
   const L=AU.profiles||[],sel=new Set(F.pids||[]),multi=F.kind==='book';
-  return `<div class="who"><b>${multi?'Who is this for? (select one or more)':'Who is this for?'}</b>${L.map(p=>`<label><input type="${multi?'checkbox':'radio'}" name="pfr" class="pfc" value="${esc(p.id)}"${sel.has(p.id)?' checked':''}> <span>${esc(p.name)} <small>${famLine(p)}</small></span></label>`).join('')||'<p class="note">Add a family member below.</p>'}
-  <button type="button" class="mini" id="addp">＋ Book for someone else / add patient</button><div id="pform"></div></div>${multi?'<p class="note">2 or more persons (1+1): <b>10% OFF</b>. HS 369 member prices apply to the member (a corporate plan covers its listed persons).</p>':''}`};
+  return (spot()?spotWho():'')+`<div class="who"><b>${multi?'Who is this for? (select one or more)':'Who is this for?'}</b>${L.map(p=>`<label><input type="${multi?'checkbox':'radio'}" name="pfr" class="pfc" value="${esc(p.id)}"${sel.has(p.id)?' checked':''}> <span>${esc(p.name)} <small>${famLine(p)}</small></span></label>`).join('')||'<p class="note">Add a family member below.</p>'}
+  <button type="button" class="mini" id="addp">＋ Add family member</button><div id="pform"></div></div>${multi?'<p class="note">2 or more persons (1+1): <b>10% OFF</b>. HS 369 member prices apply to the member (a corporate plan covers its listed persons).</p>':''}`};
 function profileForm(p){return `<div id="pf" class="who"><label>Name<input data-k="name" value="${esc(p?p.name:'')}"></label><label>Date of birth<input data-k="dob" type="date" max="${ist()}" value="${esc(p?p.dob:'')}"></label><label>Gender<select data-k="gender">${['','Male','Female','Other'].map(x=>`<option${p&&p.gender===x?' selected':''}>${x}</option>`).join('')}</select></label>${p&&p.relation==='Self'?'':`<label>Relation<select data-k="relation">${['Spouse','Father','Mother','Son','Daughter','Brother','Sister','Other'].map(x=>`<option${p&&p.relation===x?' selected':''}>${x}</option>`).join('')}</select></label>`}<p class="err" id="perr"></p><button type="button" class="btn full" id="psave">Save</button></div>`}
 function wireProfileForm(id,done){const f=$('#pf'),b=$('#psave'),pe=m=>$('#perr').textContent=m;
   f.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
@@ -404,17 +396,17 @@ function wireProfileForm(id,done){const f=$('#pf'),b=$('#psave'),pe=m=>$('#perr'
   b.disabled=true;b.textContent='Saving…';try{AU.profiles=await api('pSaveProfile',{...v,id:id||''},true);saveAU();done()}catch(x){b.disabled=false;b.textContent='Save';pe(x.message)}}}
 function wireWho(){const a=$('#addp');if(!a)return;
   a.onclick=()=>{capForm();$('#pform').innerHTML=profileForm(null);wireProfileForm('',()=>{const n=AU.profiles[AU.profiles.length-1];if(n&&F.kind==='book')(F.pids=F.pids||[]).push(n.id);else if(n)F.pids=[n.id];draw()})}}
-function capForm(){const f=$('#f1');if(!f)return;F.v=Object.assign(F.v,Object.fromEntries(new FormData(f)));capPts();if($('.pfc'))F.pids=[...document.querySelectorAll('.pfc:checked')].map(x=>x.value)}
+function capForm(){const f=$('#f1');if(!f)return;F.v=Object.assign(F.v,Object.fromEntries(new FormData(f)));if($('.pfc'))F.pids=[...document.querySelectorAll('.pfc:checked')].map(x=>x.value)}
 /* ----- keep a half-filled booking when the page is refreshed ----- */
 const DK='hs_draft';
-function draftSave(){try{if(!F||!F.kind||F.kind==='mem'||F.step>2||!$('#dlg').open){return}capForm();sessionStorage.setItem(DK,JSON.stringify({t:Date.now(),kind:F.kind,p:F.p,v:F.v,sel:F.sel,pids:F.pids,pts:F.pts,other:F.other,slot:F.slot,loc:F.loc}))}catch(e){}}
+function draftSave(){try{if(!F||!F.kind||F.kind==='mem'||F.step>2||!$('#dlg').open){return}capForm();sessionStorage.setItem(DK,JSON.stringify({t:Date.now(),kind:F.kind,p:F.p,v:F.v,sel:F.sel,pids:F.pids,other:F.other,slot:F.slot,loc:F.loc}))}catch(e){}}
 function draftOff(){try{sessionStorage.removeItem(DK)}catch(e){}}
 function draftOn(){const f=$('#f1');if(f){f.oninput=draftSave;f.onchange=draftSave}}
 function draftAsk(){let d=null;try{d=JSON.parse(sessionStorage.getItem(DK)||'null')}catch(e){}
   if(!d||Date.now()-d.t>30*60000||!d.kind){draftOff();return}
   const b=document.createElement('div');b.id='rsm';b.innerHTML='<span>You have an unfinished booking.</span><span><button id="rsy">Resume</button> <button id="rsn">Discard</button></span>';document.body.append(b);
   $('#rsn').onclick=()=>{draftOff();b.remove()};
-  $('#rsy').onclick=()=>{b.remove();start(d.kind,d.p);Object.assign(F,{v:d.v,sel:d.sel||[],pids:d.pids&&d.pids.length?d.pids:F.pids,pts:d.pts||[],other:!!d.other,slot:d.slot,loc:d.loc});if($('#f1'))draw()}}
+  $('#rsy').onclick=()=>{b.remove();start(d.kind,d.p);Object.assign(F,{v:d.v,sel:d.sel||[],pids:d.pids&&d.pids.length?d.pids:F.pids,other:!!d.other,slot:d.slot,loc:d.loc});if($('#f1'))draw()}}
 let TESTS=null,TESTS_P=null;
 const loadTests=()=>TESTS_P||(TESTS_P=api('tests').then(d=>{TESTS=d;return d}).catch(e=>{TESTS_P=null;throw e}));
 const selTests=()=>(F.sel||[]).map(id=>(TESTS||[]).find(t=>t.id===id)).filter(Boolean);
@@ -748,16 +740,6 @@ async function openFb(){openDlg();const d=$('#dbody'),T='<h2>How was your visit?
     try{await api('feedback',{...Object.fromEntries(new FormData(e.target)),k:FBK,rating:rt},true);d.innerHTML=X+'<h2>Thank you 🙏</h2><p>Your feedback has been sent.</p><button class="btn full o2" onclick="closeDlg()">Close</button>';end()}
     catch(x){b.disabled=false;b.textContent='Send feedback';$('#fbe').textContent=x.message}}}
 if(FBK)setTimeout(openFb,300);
-/* ===== General feedback (home page): goes to our WhatsApp. The Google option is shown to everyone, whatever the rating (Google's rule) ===== */
-function openGenFb(){openDlg();const d=$('#dbody'),G='<a class="btn full o2" target="_blank" rel="noopener" href="'+esc(CFG.googleReviews)+'">⭐ Review us on Google</a>';
-  d.innerHTML=X+'<h2>Your Feedback</h2><form id="gf" novalidate><b>Overall rating</b><div class="fbs" id="gfs">'+[1,2,3,4,5].map(i=>`<button type="button" data-r="${i}" aria-label="${i} star">☆</button>`).join('')+'</div><label>Your Name<input name="name" maxlength="60" autocomplete="name" value="'+esc(AU?AU.name:'')+'"></label><label>Your feedback<textarea name="text" rows="3" maxlength="500"></textarea></label><p class="err" id="gfe"></p><button class="btn full">Send on WhatsApp</button></form>'+G;
-  let n=0;$('#gfs').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;n=+b.dataset.r;$('#gfs').querySelectorAll('button').forEach((x,i)=>x.textContent=i<n?'★':'☆')};
-  $('#gf').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),er=m=>$('#gfe').textContent=m;
-    if(!n)return er('Please select a rating.');if(v.name.trim().length<2)return er('Please enter your name.');if(v.text.trim().length<3)return er('Please write your feedback.');
-    const u=wa('Feedback for Health Space\nRating: '+n+'/5\nName: '+v.name.trim()+'\n'+v.text.trim());
-    d.innerHTML=X+'<h2>Almost done 🙏</h2><p>Tap the button, then press Send in WhatsApp.</p><a class="btn full" target="_blank" rel="noopener" href="'+esc(u)+'">Open WhatsApp</a>'+G+'<button class="btn full o2" onclick="closeDlg()">Close</button>'}}
-$('#fbo').onclick=openGenFb;
-
 /* ===== Insurance inquiry (direct link: #insurance-form). Types, companies, advisor name and code come from the Settings tab ===== */
 const INS_PORT='Roll Over (Port your Policy)';
 const INS0={on:true,types:['Health','Car','Two-wheeler','Commercial vehicle','Personal accident','Travel','Home','Shop / Business'],companies:['IndusInd General Insurance','Other company','Not sure - please suggest'],advisor:'',code:''},

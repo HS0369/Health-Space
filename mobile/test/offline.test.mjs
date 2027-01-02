@@ -147,12 +147,9 @@ const T = {
     let d = await go(); assert.equal(d.need, 'Compare quotes'); assert.equal(d.message, 'Roll Over (Port your Policy) | Email: t@example.com');
     needs = ['Roll Over (Port your Policy)']; d = await go(); assert.equal(d.need, needs[0]); assert.equal(d.email, 't@example.com'); assert.equal(d.message, ''); await a.end();
   },
-  async 'feedback form, Google reviews link and syrup price'() {
+  async 'Google reviews link and syrup price'() {
     const a = await app(); await a.open(); assert.match(await a.page.getAttribute('#gr', 'href'), /^https:\/\/www\.google\.com\/search\?q=health\+space/);
-    await a.page.locator('#fbo').scrollIntoViewIfNeeded(); await a.shot('6-feedback'); await a.page.click('#fbo'); await a.page.click('#gfs [data-r="2"]');
-    await a.page.fill('#gf [name=name]', 'Test Patient'); await a.page.fill('#gf [name=text]', 'Nice & quick'); await a.shot('7-feedback-form'); await a.page.click('#gf .btn');
-    const u = new URL(await a.page.getAttribute('#dbody a[href*="wa.me"]', 'href')); assert.ok(u.searchParams.get('text').includes('Rating: 2/5') && u.searchParams.get('text').includes('Nice & quick'));
-    assert.ok(await a.page.isVisible('#dbody a[href*="google.com"]')); await a.page.click('#dbody >> text=Close');
+    assert.equal(await a.page.locator('#fbo').count(), 0); await a.page.locator('#gr').scrollIntoViewIfNeeded(); await a.shot('6-feedback');
     await a.page.click('#spc [data-c="Ayurved"]'); assert.equal(await a.page.locator('#sp article:has-text("₹225")').count(), 2); await a.page.locator('#sp').scrollIntoViewIfNeeded(); await a.shot('8-syrup'); await a.end();
   }
 };
