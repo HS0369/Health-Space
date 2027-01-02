@@ -51,7 +51,7 @@ async function app() {
   S.open = () => page.goto('https://localhost/');
   S.sent = a => S.log.filter(x => x.action === a);
   S.shot = async n => { if (SHOT) { await page.waitForTimeout(300); await page.screenshot({path: path.join(SHOT, n + '.png')}); } };
-  S.login = async () => { await page.click('#lg'); await page.fill('#af [name=mobile]', '9000000001'); await page.fill('#af [name=password]', 'secret1'); await page.click('#af .btn'); await page.waitForFunction(() => !document.querySelector('#dlg').open); };
+  S.login = async () => { await page.click('.bnav [data-n=account]'); await page.fill('#af [name=mobile]', '9000000001'); await page.fill('#af [name=password]', 'secret1'); await page.click('#af .btn'); await page.waitForFunction(() => !document.querySelector('#dlg').open); };
   S.fill = async (d = day(2)) => {
     for (const [k, v] of Object.entries({name: 'Test Patient', email: 't@example.com', address: '12 Test Road, Nashik', pincode: '422001'})) await page.fill(`#f1 [name=${k}]`, v);
     if (await page.$eval('#f1 [name=mobile]', e => !e.readOnly)) await page.fill('#f1 [name=mobile]', '9000000001');
@@ -124,11 +124,11 @@ const T = {
     assert.equal(a.sent('insurance').length, 1); assert.equal(a.sent('insurance')[0].data.type, 'Car'); await a.end();
   },
   async 'member card and opened reports work offline; logout deletes them'() {
-    const a = await app(); await a.open(); await a.login(); await a.page.click('#lg'); await a.page.click('#mr');
+    const a = await app(); await a.open(); await a.login(); await a.page.click('.bnav [data-n=account]'); await a.page.click('#mr');
     await a.page.evaluate(() => { window.open = () => { window.opened = (window.opened || 0) + 1; }; });
     await a.page.click('[data-v="RP-1"]'); await a.page.waitForFunction(() => window.opened === 1);
     await a.net(false); await a.open(); await a.page.evaluate(() => { window.open = () => { window.opened = (window.opened || 0) + 1; }; });
-    await a.page.click('#lg'); await a.page.click('#mc'); await a.page.waitForSelector('.mcard >> text=HSM-1'); assert.ok(await a.page.locator('#cqr canvas, #cqr img').count()); await a.shot('4-card-offline');
+    await a.page.click('.bnav [data-n=account]'); await a.page.click('#mc'); await a.page.waitForSelector('.mcard >> text=HSM-1'); assert.ok(await a.page.locator('#cqr canvas, #cqr img').count()); await a.shot('4-card-offline');
     await a.page.click('#bkA'); await a.page.click('#mr'); await a.page.click('[data-v="RP-1"]'); await a.page.waitForFunction(() => window.opened === 1);
     const msg = a.page.waitForEvent('dialog'); await a.page.click('[data-v="RP-2"]'); assert.ok((await msg).message().includes('not saved on this phone'));
     await a.page.click('#bkA'); await a.page.click('#lo'); await a.page.waitForTimeout(200);
