@@ -110,7 +110,7 @@ window.HSN = (() => {
     return 'sms:+' + WAN + (ios ? '&' : '?') + 'body=' + encodeURIComponent(t);
   }
   async function saveBooking() {
-    const b = {id: F.sid || F.rid, t: Date.now(), kind: F.kind, p: F.p, v: F.v, sel: F.sel, pids: F.pids, slot: F.slot, loc: F.loc, rx: F.rx || '', tests: testsLabel(), who: useP() ? pidNames().join(', ') : ''};
+    const b = {id: F.sid || F.rid, t: Date.now(), kind: F.kind, p: F.p, v: F.v, sel: F.sel, pids: F.pids, pts: F.pts, other: F.other, slot: F.slot, loc: F.loc, rx: F.rx || '', tests: testsLabel(), who: useP() ? pidNames().join(', ') : ''};
     await put('b:' + b.id, b); draftOff(); paint(); openDlg();
     $('#dbody').innerHTML = X + `<h2>Saved on your phone</h2><p><b>This is not booked yet.</b> There is no internet, so we could not check the time slot and price.</p><dl class="sum"><dt>For</dt><dd>${esc(label(b))}</dd><dt>Date</dt><dd>${esc(b.v.date)}</dd><dt>Time</dt><dd>${esc(b.slot)}</dd></dl><p class="note">When internet is back, open <b>Saved on this phone</b> and tap Finish booking. No internet but need it now? Send the request by SMS (your SMS charges apply) or call us.</p><a class="btn full" href="${esc(smsLink(b))}">💬 Send request by SMS</a><a class="btn full o2" href="tel:${esc((C && C.Phone) || '9096522533')}">📞 Call us</a><button class="btn full o2" onclick="closeDlg()">Done</button>`;
   }
@@ -118,7 +118,7 @@ window.HSN = (() => {
     const p = b.kind === 'book' ? PKG.find(x => x.id === b.p.id) || b.p : b.p;
     start(b.kind, p);
     if (b.v.date < ist()) { b.v.date = ''; b.slot = null; }
-    Object.assign(F, {v: b.v, sel: b.sel || [], pids: b.pids && b.pids.length ? b.pids : F.pids, slot: b.slot, loc: b.loc, rx: b.rx || undefined, sid: b.id});
+    Object.assign(F, {v: b.v, sel: b.sel || [], pids: b.pids && b.pids.length ? b.pids : F.pids, pts: b.pts || [], other: !!b.other, slot: b.slot, loc: b.loc, rx: b.rx || undefined, sid: b.id});
     if ($('#f1')) draw();
   }
   function offerQueue(a, body) {             // the last step (UTR / confirm) failed because of the network
@@ -133,12 +133,13 @@ window.HSN = (() => {
   /* ---- "Saved on this phone" ---- */
   async function paint() {
     let n = 0; try { n = (await list('q:')).length + (await list('b:')).length; } catch (e) {}
-    let b = $('#hsq'); if (!b) { b = document.createElement('button'); b.id = 'hsq'; b.type = 'button'; b.onclick = openSaved; document.body.append(b); }
+    let b = $('#hsq'); if (!b) { b = document.createElement('button'); b.id = 'hsq'; b.type = 'button'; b.onclick = () => openSaved(); document.body.append(b); }
     b.hidden = !n; b.textContent = '📥 Saved on this phone (' + n + ')';
-    if ($('#hslist') && $('#dlg').open) openSaved();
+    if ($('#hslist') && $('#dlg').open) openSaved(true);
   }
-  async function openSaved() {
-    openDlg(); const d = $('#dbody'), B = await list('b:'), Q = await list('q:');
+  async function openSaved(refresh) {
+    if (!refresh) openDlg(); const d = $('#dbody'), B = await list('b:'), Q = await list('q:');
+    if (refresh && !$('#hslist')) return;          // the patient has already moved on to another screen
     const st = q => q.st === 'wait' ? '⏳ Waiting for internet' : q.st === 'done' ? '✅ Sent' + (q.ref ? ' · ' + esc(q.ref) : '') : q.st === 'check' ? '☎️ Probably received already: ' + esc(q.err) + ' Please call us to confirm.' : '⚠️ Not accepted: ' + esc(q.err) + (q.d.utr ? ' If you already paid, please call us.' : '');
     d.innerHTML = X + '<h2>Saved on this phone</h2><div id="hslist">' +
       B.map(b => `<div class="hsi"><b>${esc(label(b))}</b><small>Not booked yet · ${esc(b.v.date)} ${esc(b.slot || '')}</small><button data-fin="${esc(b.id)}">Finish booking</button><button data-db="${esc(b.id)}">Delete</button></div>`).join('') +
