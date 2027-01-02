@@ -1,0 +1,4 @@
+# GitHub Pages: folders that are source code, not part of the website
+exclude:
+  - mobile
+  - google-review-replies
